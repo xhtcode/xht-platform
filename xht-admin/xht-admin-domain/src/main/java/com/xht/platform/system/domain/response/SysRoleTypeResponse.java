@@ -47,6 +47,18 @@ public class SysRoleTypeResponse extends MetaResponse {
     private Integer typeSort;
 
     /**
+     * 最多可分配角色数（NULL:不限制）
+     */
+    @Schema(description = "最多可分配角色数（NULL:不限制）")
+    private Integer maxRoleCount;
+
+    /**
+     * 已拥有的角色数量
+     */
+    @Schema(description = "已拥有的角色数量")
+    private Integer roleCount;
+
+    /**
      * 描述
      */
     @Schema(description = "描述")

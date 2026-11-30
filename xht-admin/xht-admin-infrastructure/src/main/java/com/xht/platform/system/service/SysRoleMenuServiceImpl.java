@@ -63,8 +63,8 @@ public class SysRoleMenuServiceImpl implements ISysRoleMenuService {
             Long roleTypeId = role.getRoleTypeId();
             AssertUtils.isTrue(Objects.nonNull(roleTypeId), BusinessErrorCode.DATA_NOT_EXIST, "角色未绑定角色类型，无法分配菜单");
             List<Long> typeMenuIds = sysRoleTypeMenuDao.findMenuIdByTypeId(roleTypeId);
-            AssertUtils.isTrue(typeMenuIds.containsAll(menuIds), BusinessErrorCode.DATA_NOT_EXIST, "菜单不在角色类型的可分配范围内");
-            Boolean menuExists = sysMenuDao.existsMenuIds(menuIds);
+            AssertUtils.isTrue(typeMenuIds.size() == menuIds.size(), BusinessErrorCode.DATA_NOT_EXIST, "菜单不在角色类型的可分配范围内");
+            Boolean menuExists = sysMenuDao.existsNormalMenuIds(menuIds);
             AssertUtils.isTrue(menuExists, BusinessErrorCode.DATA_NOT_EXIST, "菜单不存在");
             for (Long item : menuIds) {
                 SysRoleMenuEntity sysRoleMenuEntity = new SysRoleMenuEntity();

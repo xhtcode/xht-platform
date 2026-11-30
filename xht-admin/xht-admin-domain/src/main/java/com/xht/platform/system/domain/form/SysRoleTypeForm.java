@@ -46,6 +46,12 @@ public class SysRoleTypeForm extends BasicForm {
     private Integer typeSort;
 
     /**
+     * 最多可分配角色数（小于0按0处理；0或NULL:不限制）
+     */
+    @Schema(description = "最多可分配角色数（小于0按0处理；0或NULL:不限制）")
+    private Integer maxRoleCount;
+
+    /**
      * 描述
      */
     @Schema(description = "描述")

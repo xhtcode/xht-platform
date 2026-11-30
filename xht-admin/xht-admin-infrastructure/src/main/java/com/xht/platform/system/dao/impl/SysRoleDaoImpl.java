@@ -130,9 +130,10 @@ public class SysRoleDaoImpl extends MapperRepositoryImpl<SysRoleMapper, SysRoleE
      * @return true：存在，false：不存在
      */
     @Override
-    public boolean existsByRoleId(List<Long> roleIds) {
+    public boolean existsAllNormalRoleByIds(List<Long> roleIds) {
         LambdaQueryWrapper<SysRoleEntity> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.in(SysRoleEntity::getId, roleIds);
+        queryWrapper.eq(SysRoleEntity::getRoleStatus, RoleStatusEnum.NORMAL);
         return count(queryWrapper) == roleIds.size();
     }
 

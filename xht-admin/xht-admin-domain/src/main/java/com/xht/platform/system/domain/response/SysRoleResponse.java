@@ -53,12 +53,6 @@ public class SysRoleResponse extends MetaResponse {
     private Long roleTypeId;
 
     /**
-     * 角色类型名称
-     */
-    @Schema(description = "角色类型名称")
-    private String roleTypeName;
-
-    /**
      * 显示顺序
      */
     @Schema(description = "显示顺序")

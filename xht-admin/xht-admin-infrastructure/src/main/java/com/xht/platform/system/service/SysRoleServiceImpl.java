@@ -5,7 +5,6 @@ import com.xht.framework.common.domain.response.PageResponse;
 import com.xht.framework.exception.core.BusinessErrorCode;
 import com.xht.framework.mybatis.utils.PageTool;
 import com.xht.framework.utils.AssertUtils;
-import com.xht.framework.utils.CollectionUtils;
 import com.xht.platform.system.converter.SysRoleConverter;
 import com.xht.platform.system.dao.SysRoleDao;
 import com.xht.platform.system.dao.SysRoleTypeDao;
@@ -23,10 +22,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 
 /**
  * 角色service实现类
@@ -55,7 +51,8 @@ public class SysRoleServiceImpl implements ISysRoleService {
     public void create(SysRoleForm form) {
         Boolean exists = sysRoleDao.existsRoleCode(null, form.getRoleCode());
         AssertUtils.isTrue(!exists, BusinessErrorCode.DATA_EXIST, "角色编码已存在");
-        checkRoleType(form.getRoleTypeId());
+        SysRoleTypeEntity roleType = getRoleType(form.getRoleTypeId());
+        checkRoleTypeLimit(roleType);
         SysRoleEntity entity = sysRoleConverter.toEntity(form);
         sysRoleDao.saveTransactional(entity);
     }
@@ -84,9 +81,13 @@ public class SysRoleServiceImpl implements ISysRoleService {
     public void updateById(Long roleId, SysRoleForm form) {
         Boolean exists = sysRoleDao.existsRoleCode(roleId, form.getRoleCode());
         AssertUtils.isTrue(!exists, BusinessErrorCode.DATA_EXIST, "角色编码已存在");
-        Boolean roleExists = sysRoleDao.exists(SysRoleEntity::getId, roleId);
-        AssertUtils.isTrue(roleExists, BusinessErrorCode.DATA_NOT_EXIST, "角色不存在");
-        checkRoleType(form.getRoleTypeId());
+        SysRoleEntity roleEntity = sysRoleDao.findOptionalById(roleId).orElse(null);
+        AssertUtils.isTrue(Objects.nonNull(roleEntity), BusinessErrorCode.DATA_NOT_EXIST, "角色不存在");
+        SysRoleTypeEntity roleType = getRoleType(form.getRoleTypeId());
+        // 仅当角色类型实际发生变化（含从无到有）时才校验目标类型的数量上限
+        if (!Objects.equals(roleEntity.getRoleTypeId(), form.getRoleTypeId())) {
+            checkRoleTypeLimit(roleType);
+        }
         sysRoleDao.updateFormRequest(roleId, form);
     }
 
@@ -112,9 +113,7 @@ public class SysRoleServiceImpl implements ISysRoleService {
     @Override
     public SysRoleResponse findById(Long roleId) {
         SysRoleEntity sysRoleEntity = sysRoleDao.findOptionalById(roleId).orElse(null);
-        SysRoleResponse response = sysRoleConverter.toResponse(sysRoleEntity);
-        fillRoleTypeName(response);
-        return response;
+        return sysRoleConverter.toResponse(sysRoleEntity);
     }
 
     /**
@@ -126,9 +125,7 @@ public class SysRoleServiceImpl implements ISysRoleService {
     @Override
     public PageResponse<SysRoleResponse> findPageList(SysRoleQuery query) {
         Page<SysRoleEntity> page = sysRoleDao.findPageList(PageTool.getPage(query), query);
-        PageResponse<SysRoleResponse> response = sysRoleConverter.toResponse(page);
-        fillRoleTypeName(response.getRecords());
-        return response;
+        return sysRoleConverter.toResponse(page);
     }
 
     /**
@@ -138,52 +135,40 @@ public class SysRoleServiceImpl implements ISysRoleService {
      */
     @Override
     public List<SysRoleResponse> list() {
-        List<SysRoleResponse> responses = sysRoleConverter.toResponse(sysRoleDao.findListByStatus(RoleStatusEnum.NORMAL));
-        fillRoleTypeName(responses);
-        return responses;
+        return sysRoleConverter.toResponse(sysRoleDao.findListByStatus(RoleStatusEnum.NORMAL));
     }
 
     /**
-     * 校验角色类型存在
+     * 获取角色类型并校验：不能为空、必须存在（含未删除）、状态必须为正常（NORMAL）
+     * <p>
+     * 注意：更新角色时无论是否变更角色类型都会调用本方法，因此若存量角色所属类型已被停用，
+     * 保存该角色同样会被拦截，此为预期行为。
      *
      * @param roleTypeId 角色类型ID
+     * @return 角色类型实体
      */
-    private void checkRoleType(Long roleTypeId) {
-        if (Objects.nonNull(roleTypeId)) {
-            Boolean typeExists = sysRoleTypeDao.exists(SysRoleTypeEntity::getId, roleTypeId);
-            AssertUtils.isTrue(typeExists, BusinessErrorCode.DATA_NOT_EXIST, "角色类型不存在");
-        }
+    private SysRoleTypeEntity getRoleType(Long roleTypeId) {
+        AssertUtils.isTrue(Objects.nonNull(roleTypeId), BusinessErrorCode.PARAM_ERROR, "角色类型不能为空");
+        SysRoleTypeEntity roleType = sysRoleTypeDao.findOptionalById(roleTypeId).orElse(null);
+        AssertUtils.isTrue(Objects.nonNull(roleType), BusinessErrorCode.DATA_NOT_EXIST, "角色类型不存在");
+        AssertUtils.isTrue(RoleStatusEnum.NORMAL.equals(roleType.getTypeStatus()), BusinessErrorCode.PARAM_ERROR,
+                String.format("角色类型【%s】已停用，不允许分配角色", roleType.getTypeName()));
+        return roleType;
     }
 
     /**
-     * 填充角色类型名称
+     * 校验角色类型可分配角色数量上限（NULL 或小于等于 0 视为不限制）
      *
-     * @param responses 角色响应集合
+     * @param roleType 角色类型实体
      */
-    private void fillRoleTypeName(List<SysRoleResponse> responses) {
-        List<Long> typeIds = responses.stream()
-                .map(SysRoleResponse::getRoleTypeId)
-                .filter(Objects::nonNull)
-                .distinct()
-                .collect(Collectors.toList());
-        if (CollectionUtils.isEmpty(typeIds)) {
+    private void checkRoleTypeLimit(SysRoleTypeEntity roleType) {
+        Integer maxRoleCount = roleType.getMaxRoleCount();
+        if (Objects.isNull(maxRoleCount) || maxRoleCount <= 0) {
             return;
         }
-        Map<Long, String> typeNameMap = sysRoleTypeDao.findListByIds(typeIds).stream()
-                .collect(Collectors.toMap(SysRoleTypeEntity::getId, SysRoleTypeEntity::getTypeName, (a, b) -> a));
-        responses.forEach(item -> item.setRoleTypeName(typeNameMap.get(item.getRoleTypeId())));
-    }
-
-    /**
-     * 填充角色类型名称
-     *
-     * @param response 角色响应
-     */
-    private void fillRoleTypeName(SysRoleResponse response) {
-        if (Objects.isNull(response) || Objects.isNull(response.getRoleTypeId())) {
-            return;
-        }
-        fillRoleTypeName(List.of(response));
+        long roleCount = sysRoleDao.count(SysRoleEntity::getRoleTypeId, roleType.getId());
+        AssertUtils.isTrue(roleCount + 1 <= maxRoleCount, BusinessErrorCode.PARAM_ERROR,
+                String.format("角色类型【%s】最多允许分配 %d 个角色", roleType.getTypeName(), maxRoleCount));
     }
 
 }

@@ -48,6 +48,7 @@ public class SysRoleForm extends BasicForm {
     /**
      * 角色类型ID
      */
+    @NotNull(message = "角色类型参数不合法", groups = {Groups.Create.class, Groups.Update.class})
     @Schema(description = "角色类型ID")
     private Long roleTypeId;
 

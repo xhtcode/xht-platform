@@ -91,25 +91,9 @@ public enum BusinessErrorCode implements ErrorCode {
 
     // ====================== 附件/文件模块 502xx ======================
     /**
-     * 文件内容为空
-     */
-    FILE_CONTENT_EMPTY(50201, "文件内容为空"),
-    /**
-     * 附件大小超出限制
-     */
-    FILE_SIZE_EXCEED(50202, "附件大小超出允许范围"),
-    /**
-     * 不支持该附件类型
-     */
-    FILE_TYPE_NOT_SUPPORT(50203, "当前附件类型不支持上传"),
-    /**
      * 非法的文件存储路径
      */
     FILE_PATH_ILLEGAL(50204, "非法的文件存储路径"),
-    /**
-     * 文件已存在
-     */
-    FILE_EXIST(50205, "同名文件已存在"),
     /**
      * 文件不存在
      */
@@ -135,29 +119,9 @@ public enum BusinessErrorCode implements ErrorCode {
      */
     FILE_ASSOCIATED(50211, "文件已关联业务，无法删除"),
     /**
-     * 文件关联业务失败
-     */
-    FILE_ASSOCIATE_FAIL(50212, "文件关联业务失败"),
-    /**
-     * 文件解关联业务失败
-     */
-    FILE_DISASSOCIATE_FAIL(50213, "文件解关联业务失败"),
-    /**
      * 未指定文件上传用户
      */
     FILE_UPLOAD_USER_ILLEGAL(50214, "未指定文件上传用户"),
-    /**
-     * 当前附件类型不支持预览
-     */
-    FILE_PREVIEW_NOT_SUPPORT(50215, "当前附件类型不支持预览，请下载后查看"),
-    /**
-     * 分片缺失，文件不完整
-     */
-    FILE_CHUNK_MISSING(50216, "分片缺失，文件不完整"),
-    /**
-     * 分片合并后文件校验失败
-     */
-    FILE_CHUNK_VERIFY_FAIL(50217, "分片合并后文件校验失败"),
     /**
      * 文件后缀已存在预览类型配置
      */
@@ -170,18 +134,6 @@ public enum BusinessErrorCode implements ErrorCode {
      * 文件预览失败
      */
     FILE_PREVIEW_FAIL(50220, "文件预览失败，请稍后重试"),
-    /**
-     * 预览会话已过期
-     */
-    PREVIEW_SESSION_EXPIRED(50221, "预览会话已过期，请重新初始化"),
-    /**
-     * 文件用途不存在或已停用
-     */
-    FILE_USED_NOT_EXIST(50229, "文件用途不存在或已停用"),
-    /**
-     * 配置不允许用户覆盖
-     */
-    FILE_CONFIG_NOT_OVERRIDABLE(50230, "该项配置不允许用户覆盖"),
     /**
      * 消息推送失败
      */

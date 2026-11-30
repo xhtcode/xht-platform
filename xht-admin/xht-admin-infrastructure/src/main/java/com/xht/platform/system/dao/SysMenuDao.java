@@ -39,7 +39,7 @@ public interface SysMenuDao extends MapperRepository<SysMenuEntity> {
      * @param menuIds 菜单ID列表
      * @return 是否存在
      */
-    Boolean existsMenuIds(List<Long> menuIds);
+    Boolean existsNormalMenuIds(List<Long> menuIds);
 
     /**
      * 查询菜单类型
