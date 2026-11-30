@@ -49,13 +49,13 @@ public class SysUserRoleServiceImpl implements ISysUserRoleService {
         AssertUtils.isTrue(userExists, BusinessErrorCode.DATA_NOT_EXIST, "账号未注册或已注销");
         List<SysUserRoleEntity> sysUserRoleEntities = new ArrayList<>();
         if (!CollectionUtils.isEmpty(roleIds)) {
-            boolean roleExists = sysRoleDao.existsByRoleId(roleIds);
+            boolean roleExists = sysRoleDao.existsAllNormalRoleByIds(roleIds);
             AssertUtils.isTrue(roleExists, BusinessErrorCode.DATA_NOT_EXIST, "角色不存在");
             roleIds.forEach(item -> {
-                SysUserRoleEntity sysUserRoleEntity = new SysUserRoleEntity();
-                sysUserRoleEntity.setRoleId(item);
-                sysUserRoleEntity.setUserId(userId);
-                sysUserRoleEntities.add(sysUserRoleEntity);
+                SysUserRoleEntity userRole = new SysUserRoleEntity();
+                userRole.setRoleId(item);
+                userRole.setUserId(userId);
+                sysUserRoleEntities.add(userRole);
             });
         }
         sysUserRoleDao.saveUserRole(userId, sysUserRoleEntities);

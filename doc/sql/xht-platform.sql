@@ -490,6 +490,7 @@ CREATE TABLE `sys_role_type`
     `type_name`   varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NOT NULL COMMENT '类型名称',
     `type_status` tinyint                                                       NULL DEFAULT 0 COMMENT '类型状态(0:正常;1:停用)',
     `type_sort`   int                                                           NULL DEFAULT NULL COMMENT '显示顺序',
+    `max_role_count` int                                                        NULL DEFAULT NULL COMMENT '最多可分配角色数(NULL:不限制)',
     `remark`      varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '描述',
     `del_flag`    tinyint                                                       NULL DEFAULT 0 COMMENT '删除标识(0:未删除;1:已删除)',
     `create_by`   varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL DEFAULT NULL COMMENT '创建人',
@@ -502,6 +503,10 @@ CREATE TABLE `sys_role_type`
   CHARACTER SET = utf8mb4
   COLLATE = utf8mb4_general_ci COMMENT = '系统管理-角色类型表'
   ROW_FORMAT = DYNAMIC;
+
+-- 增量升级（已存在 sys_role_type 表的环境可执行以下语句）：
+-- ALTER TABLE `sys_role_type` ADD COLUMN `max_role_count` int NULL DEFAULT NULL COMMENT '最多可分配角色数(NULL:不限制)' AFTER `type_sort`;
+
 -- ----------------------------
 -- Table structure for sys_role_type_menu
 -- ----------------------------

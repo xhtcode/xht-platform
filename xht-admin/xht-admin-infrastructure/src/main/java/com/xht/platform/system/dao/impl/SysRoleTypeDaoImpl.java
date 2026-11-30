@@ -45,6 +45,8 @@ public class SysRoleTypeDaoImpl extends MapperRepositoryImpl<SysRoleTypeMapper, 
         updateWrapper.set(condition(form.getTypeName()), SysRoleTypeEntity::getTypeName, form.getTypeName());
         updateWrapper.set(condition(form.getTypeStatus()), SysRoleTypeEntity::getTypeStatus, form.getTypeStatus());
         updateWrapper.set(condition(form.getTypeSort()), SysRoleTypeEntity::getTypeSort, form.getTypeSort());
+        // 支持将上限置空恢复为“不限制”，故此处不做非空条件判断
+        updateWrapper.set(SysRoleTypeEntity::getMaxRoleCount, form.getMaxRoleCount());
         updateWrapper.set(condition(form.getRemark()), SysRoleTypeEntity::getRemark, form.getRemark());
         updateWrapper.eq(SysRoleTypeEntity::getId, id);
         update(updateWrapper);

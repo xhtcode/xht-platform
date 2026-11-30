@@ -50,6 +50,12 @@ public class SysRoleTypeEntity extends BasicEntity implements Serializable {
     private Integer typeSort;
 
     /**
+     * 最多可分配角色数（NULL:不限制）
+     */
+    @TableField(value = "max_role_count")
+    private Integer maxRoleCount;
+
+    /**
      * 描述
      */
     @TableField(value = "remark")

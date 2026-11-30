@@ -71,12 +71,14 @@ public interface CrudRepository<T> extends IRepository {
 
     /**
      * 根据ID查找实体并返回Optional
+     * <p>
+     * 记录不存在（含被逻辑删除）时返回 {@link Optional#empty()}，不会抛出 NullPointerException。
      *
      * @param id 实体ID
-     * @return 实体Optional
+     * @return 实体Optional，不存在时为空
      */
     default Optional<T> findOptionalById(Serializable id) {
-        return Optional.of(findById(id));
+        return Optional.ofNullable(findById(id));
     }
 
     /**

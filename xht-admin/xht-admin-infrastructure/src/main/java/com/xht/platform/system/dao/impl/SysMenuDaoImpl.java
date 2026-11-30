@@ -80,9 +80,10 @@ public class SysMenuDaoImpl extends MapperRepositoryImpl<SysMenuMapper, SysMenuE
      * @return 是否存在
      */
     @Override
-    public Boolean existsMenuIds(List<Long> menuIds) {
+    public Boolean existsNormalMenuIds(List<Long> menuIds) {
         LambdaQueryWrapper<SysMenuEntity> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.in(SysMenuEntity::getId, menuIds);
+        queryWrapper.eq(SysMenuEntity::getMenuStatus,MenuStatusEnum.NORMAL);
         return exists(queryWrapper);
     }
 

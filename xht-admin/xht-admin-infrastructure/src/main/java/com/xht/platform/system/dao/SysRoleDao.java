@@ -64,6 +64,6 @@ public interface SysRoleDao extends MapperRepository<SysRoleEntity> {
      * @param roleIds 角色ID列表
      * @return true：存在，false：不存在
      */
-    boolean existsByRoleId(List<Long> roleIds);
+    boolean existsAllNormalRoleByIds(List<Long> roleIds);
 
 }
