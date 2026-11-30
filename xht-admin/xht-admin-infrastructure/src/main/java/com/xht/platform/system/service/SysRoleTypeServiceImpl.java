@@ -129,7 +129,10 @@ public class SysRoleTypeServiceImpl implements ISysRoleTypeService {
     @Override
     public SysRoleTypeResponse findById(Long id) {
         SysRoleTypeEntity entity = sysRoleTypeDao.findOptionalById(id).orElse(null);
-        return sysRoleTypeConverter.toResponse(entity);
+        SysRoleTypeResponse response = sysRoleTypeConverter.toResponse(entity);
+        long count = sysRoleDao.count(SysRoleEntity::getRoleTypeId, id);
+        response.setRoleCount((int) count);
+        return response;
     }
 
     /**
