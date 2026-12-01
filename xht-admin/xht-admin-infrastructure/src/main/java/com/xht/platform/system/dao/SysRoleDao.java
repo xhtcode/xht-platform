@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.xht.framework.mybatis.repository.MapperRepository;
 import com.xht.platform.system.domain.form.SysRoleForm;
 import com.xht.platform.system.domain.query.SysRoleQuery;
+import com.xht.platform.system.domain.response.SysRoleResponse;
 import com.xht.platform.system.entity.SysRoleEntity;
 import com.xht.platform.system.enums.RoleStatusEnum;
 
@@ -48,7 +49,7 @@ public interface SysRoleDao extends MapperRepository<SysRoleEntity> {
      * @param query 角色查询请求参数
      * @return 角色分页信息
      */
-    Page<SysRoleEntity> findPageList(Page<SysRoleEntity> page, SysRoleQuery query);
+    Page<SysRoleResponse> findPageList(Page<SysRoleEntity> page, SysRoleQuery query);
 
     /**
      * 根据角色状态查询角色列表

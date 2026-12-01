@@ -1,6 +1,5 @@
 package com.xht.platform.system.domain.response;
 
-import com.fasterxml.jackson.annotation.JsonInclude;
 import com.xht.framework.common.domain.response.MetaResponse;
 import com.xht.platform.system.enums.RoleStatusEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -13,7 +12,6 @@ import lombok.Data;
  **/
 @Data
 @Schema(description = "角色响应信息")
-@JsonInclude(JsonInclude.Include.NON_NULL)
 public class SysRoleResponse extends MetaResponse {
 
     /**
@@ -21,6 +19,18 @@ public class SysRoleResponse extends MetaResponse {
      */
     @Schema(name = "角色ID")
     private Long id;
+
+    /**
+     * 角色类型ID
+     */
+    @Schema(description = "角色类型ID")
+    private Long roleTypeId;
+
+    /**
+     * 角色类型名称
+     */
+    @Schema(description = "角色类型名称")
+    private String roleTypeName;
 
     /**
      * 角色编码
@@ -45,12 +55,6 @@ public class SysRoleResponse extends MetaResponse {
      */
     @Schema(description = "状态（0正常 1停用）")
     private RoleStatusEnum roleStatus;
-
-    /**
-     * 角色类型ID
-     */
-    @Schema(description = "角色类型ID")
-    private Long roleTypeId;
 
     /**
      * 显示顺序

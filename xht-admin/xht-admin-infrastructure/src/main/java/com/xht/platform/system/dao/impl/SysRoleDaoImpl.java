@@ -10,6 +10,7 @@ import com.xht.platform.system.dao.SysRoleDao;
 import com.xht.platform.system.dao.mapper.SysRoleMapper;
 import com.xht.platform.system.domain.form.SysRoleForm;
 import com.xht.platform.system.domain.query.SysRoleQuery;
+import com.xht.platform.system.domain.response.SysRoleResponse;
 import com.xht.platform.system.entity.SysRoleEntity;
 import com.xht.platform.system.enums.RoleStatusEnum;
 import lombok.extern.slf4j.Slf4j;
@@ -86,7 +87,7 @@ public class SysRoleDaoImpl extends MapperRepositoryImpl<SysRoleMapper, SysRoleE
      * @return 角色分页信息
      */
     @Override
-    public Page<SysRoleEntity> findPageList(Page<SysRoleEntity> page, SysRoleQuery query) {
+    public Page<SysRoleResponse> findPageList(Page<SysRoleEntity> page, SysRoleQuery query) {
         LambdaQueryWrapper<SysRoleEntity> queryWrapper = new LambdaQueryWrapper<>();
         if (query.isQuick()) {
             // @formatter:off
@@ -102,7 +103,7 @@ public class SysRoleDaoImpl extends MapperRepositoryImpl<SysRoleMapper, SysRoleE
             queryWrapper.eq(condition(query.getRoleStatus()), SysRoleEntity::getRoleStatus, query.getRoleStatus());
         }
         queryWrapper.eq(condition(query.getRoleTypeId()), SysRoleEntity::getRoleTypeId, query.getRoleTypeId());
-        return page(page, queryWrapper);
+        return baseMapper.findPageList(page, query);
     }
 
     /**

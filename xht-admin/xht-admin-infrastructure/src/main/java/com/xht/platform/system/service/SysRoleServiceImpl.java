@@ -124,8 +124,8 @@ public class SysRoleServiceImpl implements ISysRoleService {
      */
     @Override
     public PageResponse<SysRoleResponse> findPageList(SysRoleQuery query) {
-        Page<SysRoleEntity> page = sysRoleDao.findPageList(PageTool.getPage(query), query);
-        return sysRoleConverter.toResponse(page);
+        Page<SysRoleResponse> pageList = sysRoleDao.findPageList(PageTool.getPage(query), query);
+        return PageTool.getPageVo(pageList);
     }
 
     /**

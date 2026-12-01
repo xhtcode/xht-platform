@@ -26,6 +26,12 @@ public class SysRoleEntity extends BasicEntity implements Serializable {
     private Long id;
 
     /**
+     * 角色类型ID
+     */
+    @TableField(value = "role_type_id")
+    private Long roleTypeId;
+
+    /**
      * 角色编码
      */
     @TableField(value = "role_code")
@@ -42,12 +48,6 @@ public class SysRoleEntity extends BasicEntity implements Serializable {
      */
     @TableField(value = "role_status")
     private RoleStatusEnum roleStatus;
-
-    /**
-     * 角色类型ID
-     */
-    @TableField(value = "role_type_id")
-    private Long roleTypeId;
 
     /**
      * 显示顺序

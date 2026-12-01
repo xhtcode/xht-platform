@@ -16,7 +16,14 @@ import lombok.Data;
 @Data
 @Schema(description = "系统角色表单请求参数")
 public class SysRoleForm extends BasicForm {
-    
+
+    /**
+     * 角色类型ID
+     */
+    @NotNull(message = "角色类型参数不合法", groups = {Groups.Create.class, Groups.Update.class})
+    @Schema(description = "角色类型ID")
+    private Long roleTypeId;
+
     /**
      * 角色编码
      */
@@ -44,13 +51,6 @@ public class SysRoleForm extends BasicForm {
     @NotNull(message = "状态参数不合法", groups = {Groups.Create.class, Groups.Update.class})
     @Schema(description = "状态（0正常 1停用）")
     private RoleStatusEnum roleStatus;
-
-    /**
-     * 角色类型ID
-     */
-    @NotNull(message = "角色类型参数不合法", groups = {Groups.Create.class, Groups.Update.class})
-    @Schema(description = "角色类型ID")
-    private Long roleTypeId;
 
     /**
      * 显示顺序
