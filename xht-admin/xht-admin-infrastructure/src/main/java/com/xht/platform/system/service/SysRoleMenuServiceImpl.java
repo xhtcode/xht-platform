@@ -56,17 +56,17 @@ public class SysRoleMenuServiceImpl implements ISysRoleMenuService {
         Long roleId = bindRequest.getRoleId();
         SysRoleEntity role = sysRoleDao.findOptionalById(roleId).orElse(null);
         AssertUtils.isTrue(Objects.nonNull(role), BusinessErrorCode.DATA_NOT_EXIST, "角色不存在");
-        List<Long> menuIds = bindRequest.getMenuIds();
+        List<Long> requestMenuIds = bindRequest.getMenuIds();
         List<SysRoleMenuEntity> roleMenuEntities = new ArrayList<>();
-        if (!CollectionUtils.isEmpty(menuIds)) {
+        if (!CollectionUtils.isEmpty(requestMenuIds)) {
             // 角色类型为分配菜单的范围依据，未指定类型则不允许分配
             Long roleTypeId = role.getRoleTypeId();
             AssertUtils.isTrue(Objects.nonNull(roleTypeId), BusinessErrorCode.DATA_NOT_EXIST, "角色未绑定角色类型，无法分配菜单");
-            List<Long> typeMenuIds = sysRoleTypeMenuDao.findMenuIdByTypeId(roleTypeId);
-            AssertUtils.isTrue(typeMenuIds.size() == menuIds.size(), BusinessErrorCode.DATA_NOT_EXIST, "菜单不在角色类型的可分配范围内");
-            Boolean menuExists = sysMenuDao.existsNormalMenuIds(menuIds);
+            boolean checkMenuId = sysRoleTypeMenuDao.checkMenuIdExist(roleTypeId, requestMenuIds);
+            AssertUtils.isTrue(checkMenuId, BusinessErrorCode.DATA_NOT_EXIST, "菜单不在角色类型的可分配范围内");
+            Boolean menuExists = sysMenuDao.existsNormalMenuIds(requestMenuIds);
             AssertUtils.isTrue(menuExists, BusinessErrorCode.DATA_NOT_EXIST, "菜单不存在");
-            for (Long item : menuIds) {
+            for (Long item : requestMenuIds) {
                 SysRoleMenuEntity sysRoleMenuEntity = new SysRoleMenuEntity();
                 sysRoleMenuEntity.setRoleId(roleId);
                 sysRoleMenuEntity.setMenuId(item);

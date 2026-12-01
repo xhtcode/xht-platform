@@ -21,7 +21,19 @@
 
     <!-- 查询角色分页列表 -->
     <select id="findPageList" resultMap="BaseResultMap">
-        select *
+        select
+                t1.id,
+                t1.id as role_type_id,
+                t2.type_name as role_type_name,
+                t1.role_code,
+                t1.role_name,
+                t1.role_status,
+                t1.role_sort,
+                t1.remark,
+                t1.create_time,
+                t1.update_time,
+                t1.create_by,
+                t1.update_by
         from sys_role t1
         left join sys_role_type t2
         on t1.role_type_id = t2.id

@@ -15,8 +15,8 @@ public interface SysRoleTypeMenuDao extends MapperRepository<SysRoleTypeMenuEnti
     /**
      * 角色类型菜单绑定（先删后插）
      *
-     * @param roleTypeId            角色类型ID
-     * @param roleTypeMenuEntities  角色类型菜单关系集合
+     * @param roleTypeId           角色类型ID
+     * @param roleTypeMenuEntities 角色类型菜单关系集合
      */
     void roleTypeMenuBind(Long roleTypeId, List<SysRoleTypeMenuEntity> roleTypeMenuEntities);
 
@@ -28,4 +28,12 @@ public interface SysRoleTypeMenuDao extends MapperRepository<SysRoleTypeMenuEnti
      */
     List<Long> findMenuIdByTypeId(Long roleTypeId);
 
+    /**
+     * 校验菜单ID集合
+     *
+     * @param roleTypeId     角色类型ID
+     * @param requestMenuIds 请求菜单ID集合
+     * @return 是否通过校验
+     */
+    boolean checkMenuIdExist(Long roleTypeId, List<Long> requestMenuIds);
 }

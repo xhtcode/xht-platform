@@ -26,8 +26,8 @@ public class SysRoleTypeMenuDaoImpl extends MapperRepositoryImpl<SysRoleTypeMenu
     /**
      * 角色类型菜单绑定（先删后插）
      *
-     * @param roleTypeId            角色类型ID
-     * @param roleTypeMenuEntities  角色类型菜单关系集合
+     * @param roleTypeId           角色类型ID
+     * @param roleTypeMenuEntities 角色类型菜单关系集合
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -50,6 +50,28 @@ public class SysRoleTypeMenuDaoImpl extends MapperRepositoryImpl<SysRoleTypeMenu
     @Override
     public List<Long> findMenuIdByTypeId(Long roleTypeId) {
         return baseMapper.selectMenuIdByTypeId(MenuStatusEnum.NORMAL, roleTypeId);
+    }
+
+    /**
+     * 校验菜单ID集合
+     *
+     * @param roleTypeId     角色类型ID
+     * @param requestMenuIds 请求菜单ID集合
+     */
+    @Override
+    public boolean checkMenuIdExist(Long roleTypeId, List<Long> requestMenuIds) {
+        long count = count(SysRoleTypeMenuEntity::getRoleTypeId, roleTypeId);
+        if (count == 0) {
+            return false;
+        }
+        if (CollectionUtils.isEmpty(requestMenuIds)) {
+            return false;
+        }
+        LambdaQueryWrapper<SysRoleTypeMenuEntity> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.in(SysRoleTypeMenuEntity::getMenuId, requestMenuIds);
+        queryWrapper.eq(SysRoleTypeMenuEntity::getRoleTypeId, roleTypeId);
+        count = count(queryWrapper);
+        return count == requestMenuIds.size();
     }
 
     /**
