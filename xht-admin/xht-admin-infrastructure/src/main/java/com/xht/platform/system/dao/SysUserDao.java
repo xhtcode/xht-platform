@@ -16,11 +16,10 @@ public interface SysUserDao extends MapperRepository<SysUserEntity> {
     /**
      * 更新密码
      *
-     * @param userId            用户ID
-     * @param newPassword       新密码
-     * @param passWordPlainText 密码明文
+     * @param userId      用户ID
+     * @param newPassword 新密码
      */
-    void updatePassword(Long userId, String newPassword, String passWordPlainText);
+    void updatePassword(Long userId, String newPassword);
 
     /**
      * 更新用户状态

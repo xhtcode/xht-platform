@@ -7,9 +7,8 @@
     <insert id="insertUser" parameterType="com.xht.auth.authentication.entity.Oauth2ThirdAccountEntity">
         insert into sys_user (id, user_name,
                               nick_name,
-                              pass_word_plain_text,
                               user_status, user_avatar, del_flag)
-            value (#{entity.userId}, #{entity.nickName}, #{entity.nickName}, #{entity.passWordPlainText},
+            value (#{entity.userId}, #{entity.nickName}, #{entity.nickName},
                    #{entity.userStatus}, #{entity.userAvatar}, 0)
     </insert>
     <insert id="insertUserInfo" parameterType="com.xht.auth.authentication.entity.Oauth2ThirdAccountEntity">

@@ -29,16 +29,14 @@ public class SysUserDaoImpl extends MapperRepositoryImpl<SysUserMapper, SysUserE
     /**
      * 更新密码
      *
-     * @param userId            用户ID
-     * @param newPassword       新密码
-     * @param passWordPlainText 密码明文
+     * @param userId      用户ID
+     * @param newPassword 新密码
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void updatePassword(Long userId, String newPassword, String passWordPlainText) {
+    public void updatePassword(Long userId, String newPassword) {
         LambdaUpdateWrapper<SysUserEntity> lambdaUpdateWrapper = new LambdaUpdateWrapper<>();
         lambdaUpdateWrapper.set(SysUserEntity::getPassWord, newPassword);
-        lambdaUpdateWrapper.set(SysUserEntity::getPassWordPlainText, passWordPlainText);
         lambdaUpdateWrapper.eq(SysUserEntity::getId, userId);
         update(lambdaUpdateWrapper);
     }

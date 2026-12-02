@@ -64,12 +64,6 @@ public class Oauth2ThirdAccountEntity extends BasicEntity implements Serializabl
     private Oauth2BindStatus bindStatus;
 
     /**
-     * 明文密码
-     */
-    @TableField(exist = false)
-    private String passWordPlainText;
-
-    /**
      * 用户状态
      */
     @TableField(exist = false)

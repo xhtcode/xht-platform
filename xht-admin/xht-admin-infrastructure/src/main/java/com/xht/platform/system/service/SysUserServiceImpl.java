@@ -30,7 +30,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
 import java.util.Objects;
 
 /**
@@ -71,7 +70,6 @@ public class SysUserServiceImpl implements ISysUserService {
         String password = PassWordUtils.generatePassword();
         sysUser.setId(IdUtil.getSnowflakeNextId());
         sysUser.setPassWord(PassWordUtils.encodePassword(password));
-        sysUser.setPassWordPlainText(password);
         SysUserDetailEntity detailEntity = SysUserHelper.formatUser(detail, sysUser.getId());
         sysUserDetailDao.saveUserInfo(sysUser, detailEntity);
     }
@@ -130,7 +128,7 @@ public class SysUserServiceImpl implements ISysUserService {
     public void resetPassword(Long userId) {
         SysUserEntity sysUserEntity = sysUserDao.findOptionalById(userId).orElseThrow(() -> new BusinessException(BusinessErrorCode.DATA_NOT_EXIST, "用户不存在"));
         String password = PassWordUtils.generatePassword();
-        sysUserDao.updatePassword(userId, PassWordUtils.encodePassword(password), password);
+        sysUserDao.updatePassword(userId,password);
         String userPhone = sysUserEntity.getUserPhone();
         log.info("用户{}密码已重置为`{}`,开始向{}发送短信", userId, password, userPhone);
     }
@@ -162,7 +160,7 @@ public class SysUserServiceImpl implements ISysUserService {
         if (PassWordUtils.matchPassword(confirmPassword, sysUserEntity.getPassWord())) {
             throw new BusinessException("修改密码与原密码相同");
         }
-        sysUserDao.updatePassword(userId, PassWordUtils.encodePassword(newPassword), null);
+        sysUserDao.updatePassword(userId, PassWordUtils.encodePassword(newPassword));
     }
 
     /**

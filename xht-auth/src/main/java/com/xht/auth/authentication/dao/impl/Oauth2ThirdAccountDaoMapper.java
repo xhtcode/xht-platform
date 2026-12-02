@@ -6,7 +6,6 @@ import com.xht.auth.authentication.dao.mapper.Oauth2ThirdAccountMapper;
 import com.xht.auth.authentication.entity.Oauth2ThirdAccountEntity;
 import com.xht.framework.common.enums.UserStatusEnum;
 import com.xht.framework.mybatis.repository.impl.MapperRepositoryImpl;
-import com.xht.framework.security.utils.PassWordUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Repository;
@@ -42,7 +41,6 @@ public class Oauth2ThirdAccountDaoMapper extends MapperRepositoryImpl<Oauth2Thir
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void registerUser(Oauth2ThirdAccountEntity dbAccountEntity) {
-        dbAccountEntity.setPassWordPlainText(PassWordUtils.generatePassword(8));
         dbAccountEntity.setUserStatus(UserStatusEnum.UNACTIVATED);
         save(dbAccountEntity);
         baseMapper.insertUser(dbAccountEntity);
