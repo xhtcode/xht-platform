@@ -88,7 +88,7 @@ public class SecurityAutoConfiguration {
         // 禁用csrf
         http.csrf(AbstractHttpConfigurer::disable);
         http.authorizeHttpRequests(requestsConfigurer);
-        http.formLogin(AbstractHttpConfigurer::disable);
+        http.formLogin(Customizer.withDefaults());
         http.oauth2ResourceServer(configurer -> {
             configurer.opaqueToken(opaqueTokenConfigurer -> opaqueTokenConfigurer.introspector(opaqueTokenIntrospector));
             configurer.authenticationEntryPoint(new XhtAuthenticationEntryPoint());
@@ -96,7 +96,6 @@ public class SecurityAutoConfiguration {
         });
         http.exceptionHandling(handlingConfigurer -> {
             handlingConfigurer.accessDeniedHandler(new XhtAccessDeniedHandler());// 请求未授权的接口
-            handlingConfigurer.authenticationEntryPoint(new XhtAuthenticationEntryPoint());
         });
         http.authenticationProvider(new CustomAuthenticationProvider(basicUserDetailsService));
         http.logout(logoutConfigurer -> {

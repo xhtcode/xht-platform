@@ -67,10 +67,6 @@ xht:
       enable: true
     app-name: 授权服务
     host-name: www.xht.sso.com
-    dict:
-      key-prefix: 'xht:'
-      time-out: 3600
-      unit: seconds
   security:
     remember-me:
       cache-key: xht:rememberMe
@@ -101,8 +97,8 @@ xht:
       logout-url: /sso/logout
       form-login-url: /sso/unLogin
       phone-login-url: /sso/phoneLogin
-      login-page: http://www.xht.sso.com:5000/sso/login
-      consent-page: http://www.xht.sso.com:5000/sso/confirm_access
+      login-page: /sso/login
+      consent-page: /sso/confirm_access
     allowed-origins:
       - www.xht.sso.com
     client:

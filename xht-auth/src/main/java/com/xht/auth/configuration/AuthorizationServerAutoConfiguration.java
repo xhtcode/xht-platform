@@ -78,7 +78,7 @@ public class AuthorizationServerAutoConfiguration {
         });
         // 配置授权服务器 登录页面
         http.exceptionHandling((exceptions) -> {
-            AuthorizationServerLoginUrlAuthenticationEntryPoint loginUrlAuthenticationEntryPoint = new AuthorizationServerLoginUrlAuthenticationEntryPoint(xhtOauth2Properties.getAuthorizationServer().getLoginPage());
+            AuthorizationServerLoginUrlAuthenticationEntryPoint loginUrlAuthenticationEntryPoint = new AuthorizationServerLoginUrlAuthenticationEntryPoint("/login");
             MediaTypeRequestMatcher mediaTypeRequestMatcher = new MediaTypeRequestMatcher(MediaType.TEXT_HTML);
             exceptions.defaultAuthenticationEntryPointFor(loginUrlAuthenticationEntryPoint, mediaTypeRequestMatcher);
         });
