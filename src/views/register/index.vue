@@ -53,7 +53,7 @@ const submitForm = () => {
       })
         .then(() => {
           useMessage().success('注册成功，请登录')
-          router.push('/sso/login')
+          router.push('/login')
         })
         .catch((_) => {})
         .finally(() => {
@@ -66,7 +66,7 @@ const submitForm = () => {
 }
 
 const goLogin = () => {
-  router.push('/sso/login')
+  router.push('/login')
 }
 </script>
 

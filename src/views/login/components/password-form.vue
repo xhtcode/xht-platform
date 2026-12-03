@@ -9,6 +9,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { ssoPassWordLogin } from '@/service/api/auth.api'
 import { useUserStore } from '@/stores/modules/user.store'
 import { useMessage } from '@/hooks/use-message'
+import { confirmAgreement } from '@/views/login/agreement'
 
 defineOptions({ name: 'PasswordForm', inheritAttrs: false })
 
@@ -16,6 +17,13 @@ const loading = defineModel<boolean>('loading', {
   required: true,
   default: false,
 })
+
+// 服务协议勾选状态（由登录卡片统一维护）
+const agreement = defineModel<boolean>('agreement', {
+  required: true,
+  default: false,
+})
+
 const formData = reactive<LoginPassWordFromModel>({
   username: 'admin',
   password: '123456',
@@ -35,39 +43,58 @@ const captchaRef = useTemplateRef('captchaRef')
  *
  * 功能说明：
  * 1. 验证表单数据的合法性
- * 2. 调用SSO密码登录接口进行用户认证
- * 3. 登录成功后更新用户登录状态并跳转到目标页面
- * 4. 登录失败时刷新验证码以便用户重新输入
+ * 2. 校验服务协议：未勾选时弹出协议确认弹窗，同意后视为勾选并继续
+ * 3. 调用SSO密码登录接口进行用户认证
+ * 4. 登录成功后更新用户登录状态并跳转到目标页面
+ * 5. 登录失败时刷新验证码以便用户重新输入
  * @returns {void} 该函数无返回值
  */
 const submitPasswordForm = () => {
   ruleFormRef.value?.validate((valid: boolean) => {
-    if (valid) {
-      loading.value = true
-      ssoPassWordLogin(formData)
-        .then(() => {
-          userStore.changeLoginStatus(true)
-          if (targetUrl.value) {
-            window.location.href = targetUrl.value
-          } else {
-            router.push('/home')
-          }
-        })
-        .catch((_) => {
-          captchaRef.value.refreshCaptcha()
-        })
-        .finally(() => {
-          loading.value = false
-        })
-    } else {
+    if (!valid) {
       useMessage().error('校验未通过！')
+      return
     }
+    // 表单校验通过后再校验服务协议，未勾选时弹窗确认
+    if (!agreement.value) {
+      confirmAgreement().then((agreed) => {
+        if (!agreed) {
+          return
+        }
+        agreement.value = true
+        doSubmitPasswordForm()
+      })
+      return
+    }
+    doSubmitPasswordForm()
   })
+}
+
+/**
+ * 协议校验通过后执行的密码登录提交
+ */
+const doSubmitPasswordForm = () => {
+  loading.value = true
+  ssoPassWordLogin(formData)
+    .then(() => {
+      userStore.changeLoginStatus(true)
+      if (targetUrl.value) {
+        window.location.href = targetUrl.value
+      } else {
+        router.push('/account')
+      }
+    })
+    .catch((_) => {
+      captchaRef.value?.refreshCaptcha()
+    })
+    .finally(() => {
+      loading.value = false
+    })
 }
 </script>
 
 <template>
-  <el-form ref="ruleFormRef" :model="formData" :rules="loginPassWordFromRules" label-position="top" size="large" class="h-[260px]">
+  <el-form ref="ruleFormRef" :model="formData" :rules="loginPassWordFromRules" label-position="top" size="large">
     <el-form-item prop="username">
       <el-input v-model="formData.username" placeholder="请输入用户账号" :prefix-icon="User" autocomplete="username" />
     </el-form-item>
@@ -84,9 +111,9 @@ const submitPasswordForm = () => {
     <el-form-item prop="captchaCode">
       <captcha-img v-model:captcha-key="formData.captchaKey" v-model:captcha-code="formData.captchaCode" ref="captchaRef" />
     </el-form-item>
-    <div class="flex items-center justify-between">
+    <div class="flex items-center justify-between mb-[14px]">
       <el-checkbox v-model="formData.rememberMe" size="default">记住我</el-checkbox>
-      <button class="forgot-link">忘记密码？</button>
+      <el-link class="forgot-link" :underline="false">忘记密码？</el-link>
     </div>
     <el-button type="primary" class="login-button" :loading="loading" @click="submitPasswordForm">登 录</el-button>
   </el-form>
@@ -95,5 +122,19 @@ const submitPasswordForm = () => {
 <style scoped lang="scss">
 :deep(.el-form-item--large) {
   margin-bottom: 18px !important;
+}
+
+.forgot-link {
+  font-size: 13px;
+}
+
+.login-button {
+  width: 100%;
+  height: 44px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 6px;
+  border-radius: 6px;
+  margin-top: 2px;
 }
 </style>

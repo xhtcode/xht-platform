@@ -1,36 +1,39 @@
 import router from '@/router/index'
 import type { RouteLocationNormalized } from 'vue-router'
-import { useCheckLoginHooks } from '@/hooks/use-check-login'
+import { useUserStore } from '@/stores/modules/user.store'
 
-const whiteList = ['/sso/login', '/sso/register']
+/** 无需登录即可访问的白名单路由 */
+const whiteList = ['/login', '/sso/register']
+
+/** 会话校验标记：每次应用加载（页面刷新）后首次进入业务页时校验一次，避免每次路由跳转都请求后端 */
+let sessionChecked = false
 
 export function setupPermission() {
   router.beforeEach(async (to: RouteLocationNormalized): Promise<any> => {
-    const checkLoginHooks = useCheckLoginHooks()
-    let redirectUrl: string | null = null
-    if (checkLoginHooks.isLogin) {
-      if (whiteList.includes(to.path)) {
-        redirectUrl = '/home'
+    const userStore = useUserStore()
+    // 白名单路由（登录页/注册页）：任意登录状态均可访问，不做会话校验
+    if (whiteList.includes(to.path)) {
+      // 已登录用户访问登录页/注册页时跳控制台首页，避免重复登录
+      if (userStore.loginStatus) {
+        return '/account'
       }
-    } else {
-      if (to.path === '/sso/login' && to.query.target) {
-        return
-      }
-      if (to.query.error !== null) {
-        await checkLoginHooks.checkLoginStatus().then(() => {
-          if (whiteList.includes(to.path)) {
-            redirectUrl = '/home'
-          }
-        })
-      } else {
-        if (!whiteList.includes(to.path)) {
-          redirectUrl = '/sso/login?error'
-        }
+      return true
+    }
+    // 业务路由：未登录用户跳转登录页
+    if (!userStore.loginStatus) {
+      return '/login'
+    }
+    // 业务路由且本地标记已登录：本地标记不代表后端会话仍有效（如服务端 session 已过期）。
+    // 页面刷新后首次进入业务页时，调用 /token/info 校验会话，失效则清除登录态并跳回登录页
+    if (!sessionChecked) {
+      sessionChecked = true
+      const sessionValid = await userStore.fetchUserInfo().catch(() => false)
+      if (!sessionValid) {
+        userStore.changeLoginStatus(false)
+        return '/login'
       }
     }
-    if (redirectUrl) {
-      return redirectUrl
-    }
+    return true
   })
   router.afterEach((to: RouteLocationNormalized) => {
     document.title = (to.meta.title as string) || '小糊涂统一身份认证'

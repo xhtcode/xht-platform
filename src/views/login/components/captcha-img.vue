@@ -61,12 +61,12 @@ defineExpose({
 
   .captcha-img-wrap {
     width: 120px;
-    height: 42px;
+    height: 40px;
     padding: 1px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 8px;
+    border-radius: 6px;
     overflow: hidden;
     cursor: pointer;
     background: #f1f5f9;

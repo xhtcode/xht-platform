@@ -70,6 +70,8 @@ export const sendSmsCode = (data: SendSmsRequestType) => {
     },
     params: {
       phone: data.phone,
+      captcha_key: data.captchaKey,
+      captcha_code: data.captchaCode,
     },
   })
 }

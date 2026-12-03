@@ -7,11 +7,10 @@ const router = createRouter({
     {
       path: '/',
       name: 'oauth2Index',
-      redirect: '/sso/login',
-      component: () => import('@/layout/oauth2/index.vue'),
+      redirect: '/login',
       children: [
         {
-          path: '/sso/login',
+          path: '/login',
           name: 'login',
           component: () => import('@/views/login/index.vue'),
         },
@@ -28,15 +27,10 @@ const router = createRouter({
       ],
     },
     {
-      path: '/',
+      path: '/dashboard',
       name: 'dashboardIndex',
       component: () => import('@/layout/index.vue'),
       children: [
-        {
-          path: '/home',
-          name: 'home',
-          component: () => import('@/views/system/home/index.vue'),
-        },
         {
           path: '/account',
           name: 'account',

@@ -1,6 +1,7 @@
 import axios, { AxiosRequestConfig } from 'axios'
 import qs from 'qs'
 import { useMessage } from '@/hooks/use-message'
+import { useUserStore } from '@/stores/modules/user.store'
 
 // 默认配置
 const defaultConfig: AxiosRequestConfig = {
@@ -39,11 +40,21 @@ service.interceptors.request.use(
   }
 )
 
+/**
+ * 清除本地登录态并跳转登录页
+ *
+ * 会话过期/未认证时调用：先清 loginStatus，否则路由守卫会把 /login 弹回 /account 形成死循环
+ */
+const redirectToLogin = () => {
+  useUserStore().changeLoginStatus(false)
+  window.location.href = '/login?error'
+}
+
 service.interceptors.response.use(
   (response) => {
     if (response.data?.code !== 200) {
       if (response.data.code === 424) {
-        window.location.href = '/sso/login?error'
+        redirectToLogin()
         return
       }
       useMessage().error(response.data.msg || '请求失败')
@@ -54,7 +65,7 @@ service.interceptors.response.use(
   (error: any) => {
     console.log(error.response)
     if (error.response.data && error.response.data.code === 424) {
-      window.location.href = '/sso/login?error'
+      redirectToLogin()
       return
     } else {
       // 对响应错误做点什么

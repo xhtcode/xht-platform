@@ -39,6 +39,8 @@ export interface SmsLoginRequestType {
  */
 export interface SendSmsRequestType {
   phone: string // 手机号
+  captchaKey: string // 图形验证码key
+  captchaCode: string // 图形验证码
 }
 
 /**

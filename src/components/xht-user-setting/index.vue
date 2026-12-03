@@ -30,7 +30,7 @@ const handleLogout = () => {
       userStore
         .clearUserInfo()
         .then(() => {
-          router.push('/sso/login')
+          router.push('/login')
           useMessage().success('退出登录成功')
         })
         .catch(() => {
@@ -46,7 +46,7 @@ const handleLogout = () => {
     <el-avatar src="https://picsum.photos/48/48"></el-avatar>
     <template #dropdown>
       <el-dropdown-menu class="w-[180px]">
-        <el-dropdown-item @click="pushUrl('/home')">
+        <el-dropdown-item @click="pushUrl('/account')">
           <el-avatar src="https://picsum.photos/48/48" size="small"></el-avatar>
           <div class="flex-1 text-center">系统管理员</div>
         </el-dropdown-item>
