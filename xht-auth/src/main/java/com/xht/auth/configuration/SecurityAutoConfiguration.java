@@ -4,7 +4,6 @@ import com.xht.auth.captcha.service.ICaptchaService;
 import com.xht.auth.configuration.properties.RememberMeProperties;
 import com.xht.auth.configuration.properties.XhtOauth2Properties;
 import com.xht.auth.security.authentication.dao.CustomAuthenticationProvider;
-import com.xht.auth.security.oauth2.client.CustomOAuth2LoginConfigurer;
 import com.xht.auth.security.web.authentication.AuthorizationServerFailureHandler;
 import com.xht.auth.security.web.authentication.AuthorizationServerSuccessHandler;
 import com.xht.auth.security.web.authentication.form.XhtFormLoginConfigurer;
@@ -27,6 +26,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
@@ -35,9 +36,12 @@ import org.springframework.security.oauth2.server.resource.web.BearerTokenResolv
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.AuthenticationFailureHandler;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
+import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.rememberme.PersistentTokenRepository;
+import org.springframework.security.web.savedrequest.RequestCache;
 import org.springframework.security.web.session.DisableEncodeUrlFilter;
 import org.springframework.security.web.session.HttpSessionEventPublisher;
+import org.springframework.security.web.util.matcher.MediaTypeRequestMatcher;
 
 /**
  * 描述: spring security 自动配置
@@ -88,7 +92,10 @@ public class SecurityAutoConfiguration {
         // 禁用csrf
         http.csrf(AbstractHttpConfigurer::disable);
         http.authorizeHttpRequests(requestsConfigurer);
-        http.formLogin(Customizer.withDefaults());
+        // 默认 /logout 会占用 GET /logout，与 Vue 路由冲突，统一改由 /api/logout 与 /connect/logout 处理
+        http.logout(AbstractHttpConfigurer::disable);
+        http.formLogin(AbstractHttpConfigurer::disable);
+        http.httpBasic(AbstractHttpConfigurer::disable);
         http.oauth2ResourceServer(configurer -> {
             configurer.opaqueToken(opaqueTokenConfigurer -> opaqueTokenConfigurer.introspector(opaqueTokenIntrospector));
             configurer.authenticationEntryPoint(new XhtAuthenticationEntryPoint());
@@ -97,6 +104,17 @@ public class SecurityAutoConfiguration {
         http.exceptionHandling(handlingConfigurer -> {
             handlingConfigurer.accessDeniedHandler(new XhtAccessDeniedHandler());// 请求未授权的接口
         });
+        http.exceptionHandling(exceptions -> exceptions
+                // SPA 的 XHR 请求返回 401，由前端跳转登录页；
+                // 用路径判断而不是 Accept 头，避免请求头缺失时被 302 成 HTML
+                .defaultAuthenticationEntryPointFor(
+                        new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED),
+                        request -> request.getRequestURI().startsWith("/api/"))
+                // 浏览器直接访问授权端点时跳转登录页，原始请求由 RequestCache 保存。
+                // 用相对路径实现，避免反代/端口映射下跳到后端自身地址（见类注释）
+                .defaultAuthenticationEntryPointFor(
+                        new SpaLoginAuthenticationEntryPoint("/login"),
+                        new MediaTypeRequestMatcher(MediaType.TEXT_HTML)));
         http.authenticationProvider(new CustomAuthenticationProvider(basicUserDetailsService));
         http.logout(logoutConfigurer -> {
             logoutConfigurer.logoutUrl(authorizationServer.getLogoutUrl());
@@ -140,7 +158,7 @@ public class SecurityAutoConfiguration {
             configurer.setUserDetailsService(basicUserDetailsService);
             configurer.setICaptchaService(iCaptchaService);
         });
-        http.oauth2Login(new CustomOAuth2LoginConfigurer());
+        http.oauth2Login(AbstractHttpConfigurer::disable);
         http.addFilterBefore(new TraceIdRequestFilter(), DisableEncodeUrlFilter.class);
         return http.build();
     }
@@ -149,5 +167,17 @@ public class SecurityAutoConfiguration {
     public HttpSessionEventPublisher httpSessionEventPublisher() {
         return new HttpSessionEventPublisher();
     }
-
+    /**
+     * 请求缓存：保存被拦截的原始授权请求，供登录成功后回跳。
+     *
+     * <p>两个必要的定制见 {@link SpaRequestCache}：
+     * 跳过 {@code /api/**} 这类接口请求，并关闭 Spring Security 6.4 起默认追加的
+     * {@code continue} 参数（否则回跳的授权地址会带脏参数）。
+     *
+     * @return 请求缓存
+     */
+    @Bean
+    public RequestCache requestCache() {
+        return new SpaRequestCache();
+    }
 }

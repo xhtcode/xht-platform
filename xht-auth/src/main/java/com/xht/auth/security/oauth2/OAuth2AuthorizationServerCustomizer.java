@@ -75,7 +75,7 @@ public class OAuth2AuthorizationServerCustomizer implements Customizer<OAuth2Aut
      */
     private Customizer<OAuth2AuthorizationEndpointConfigurer> authorizationEndpoint() {
         return authorizationEndpoint -> {
-            authorizationEndpoint.consentPage(authorizationServerProperties.getConsentPage());
+            authorizationEndpoint.consentPage("/consent");
             authorizationEndpoint.authorizationResponseHandler(new AuthorizationEndpointSuccessHandler());
             authorizationEndpoint.errorResponseHandler(new AuthorizationEndpointFailureHandler());
             authorizationEndpoint.authenticationProvider(new OAuth2AuthorizationCancelApproveAuthenticationProvider(authorizationService));

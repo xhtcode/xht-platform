@@ -14,7 +14,6 @@ import com.xht.auth.security.oauth2.server.authorization.token.JwtTokenCustomize
 import com.xht.auth.security.oauth2.server.authorization.token.OpaqueTokenClaimsCustomizer;
 import com.xht.auth.security.oauth2.server.authorization.token.XhtOAuth2AccessTokenGenerator;
 import com.xht.auth.security.oauth2.server.authorization.token.XhtOAuth2RefreshTokenGenerator;
-import com.xht.auth.security.web.authentication.AuthorizationServerLoginUrlAuthenticationEntryPoint;
 import com.xht.framework.security.core.userdetails.BasicUserDetailsService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -70,7 +69,6 @@ public class AuthorizationServerAutoConfiguration {
         authorizationServerCustomizer.setAuthorizationService(authorizationService);
         authorizationServerCustomizer.setAuthorizationServerProperties(authorizationServerProperties);
         http.securityMatcher(authorizationServerConfigurer.getEndpointsMatcher()).with(authorizationServerConfigurer, authorizationServerCustomizer);
-        // 配置授权服务器 扩展
         XhtAuthorizationServerConfigurer xhtAuthorizationServerConfigurer = XhtAuthorizationServerConfigurer.authorizationServer(authorizationServerConfigurer);
         http.with(xhtAuthorizationServerConfigurer, (authorizationServer) -> {
             authorizationServer.setCaptchaService(iCaptchaService);
@@ -78,9 +76,12 @@ public class AuthorizationServerAutoConfiguration {
         });
         // 配置授权服务器 登录页面
         http.exceptionHandling((exceptions) -> {
-            AuthorizationServerLoginUrlAuthenticationEntryPoint loginUrlAuthenticationEntryPoint = new AuthorizationServerLoginUrlAuthenticationEntryPoint("/login");
+            // 浏览器访问授权端点未登录时跳转 Vue 登录页，原始请求由 RequestCache 保存。
+            // 用相对路径实现：反代/端口映射下后端拿到的 Host 不是浏览器实际访问的地址，
+            // 拼绝对 URL 会把用户带到后端自身端口（实测经 Vite 代理时跳到了 9000）
+            SpaLoginAuthenticationEntryPoint entryPoint = new SpaLoginAuthenticationEntryPoint("/login");
             MediaTypeRequestMatcher mediaTypeRequestMatcher = new MediaTypeRequestMatcher(MediaType.TEXT_HTML);
-            exceptions.defaultAuthenticationEntryPointFor(loginUrlAuthenticationEntryPoint, mediaTypeRequestMatcher);
+            exceptions.defaultAuthenticationEntryPointFor(entryPoint, mediaTypeRequestMatcher);
         });
         // 配置授权服务器 认证
         http.authorizeHttpRequests((authorize) -> authorize.anyRequest().authenticated());
