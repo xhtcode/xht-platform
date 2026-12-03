@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import static com.xht.framework.security.constant.SecurityConstant.REQUEST_CAPTCHA_CODE;
 import static com.xht.framework.security.constant.SecurityConstant.REQUEST_CAPTCHA_CODE_KEY;
 
 /**
@@ -49,13 +50,18 @@ public class CaptchaController {
      * 验证码会通过短信服务发送到目标手机号。
      * </p>
      *
-     * @param phone 需要接收验证码的手机号码，不能为空
+     * @param phone       需要接收验证码的手机号码，不能为空
+     * @param captchaKey  图形验证码key，用于校验图形验证码
+     * @param captchaCode 图形验证码内容，用于校验图形验证码
      * @return R<Void> 操作结果响应，成功时不包含具体数据内容
      */
     @IgnoreAuth(aop = false)
     @PostMapping("/sso/login/smsCode")
     @Operation(summary = "生成sso手机号验证码", description = "生成sso手机号验证码")
-    public R<Void> ssoPhoneCaptcha(@RequestParam(value = "phone") String phone) {
+    public R<Void> ssoPhoneCaptcha(@RequestParam(value = "phone") String phone,
+                                   @RequestParam(value = REQUEST_CAPTCHA_CODE_KEY) String captchaKey,
+                                   @RequestParam(value = REQUEST_CAPTCHA_CODE) String captchaCode) {
+        captchaService.checkCaptcha(captchaKey, captchaCode, CaptchaBusinessTypeEnum.SSO);
         captchaService.getPhoneCaptcha(phone, CaptchaBusinessTypeEnum.SSO);
         return R.ok().build();
     }
