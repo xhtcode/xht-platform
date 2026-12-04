@@ -13,9 +13,9 @@ export function setupPermission() {
     const userStore = useUserStore()
     // 白名单路由（登录页/注册页）：任意登录状态均可访问，不做会话校验
     if (whiteList.includes(to.path)) {
-      // 已登录用户访问登录页/注册页时跳控制台首页，避免重复登录
+      // 已登录用户访问登录页/注册页时跳首页（我的应用），避免重复登录
       if (userStore.loginStatus) {
-        return '/account'
+        return '/'
       }
       return true
     }

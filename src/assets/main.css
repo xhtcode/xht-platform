@@ -36,7 +36,9 @@ body,
 }
 
 .el-menu--horizontal {
-    --el-menu-horizontal-height: 100px;
+    --el-menu-horizontal-height: 50px;
+    height: 50px;
+    background-color: transparent;
 }
 
 .el-menu-item.is-active {
@@ -52,21 +54,4 @@ body,
     border: 1px solid var(--el-border-color-light);
     overflow: hidden;
     color: var(--el-text-color-primary);
-}
-
-/* ========== 面板过渡动画 ========== */
-
-.panel-fade-enter-active,
-.panel-fade-leave-active {
-    transition: all 0.3s ease;
-}
-
-.panel-fade-enter-from {
-    opacity: 0;
-    transform: translateY(10px);
-}
-
-.panel-fade-leave-to {
-    opacity: 0;
-    transform: translateY(-10px);
 }

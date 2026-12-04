@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { storeToRefs } from 'pinia'
 import { useMessage } from '@/hooks/use-message'
 import { useRouter } from 'vue-router'
 import { useUserStore } from '@/stores/modules/user.store'
@@ -8,14 +9,7 @@ defineOptions({
 })
 const router = useRouter()
 const userStore = useUserStore()
-
-/**
- * 跳转
- * @param path 路径
- */
-const pushUrl = (path: string) => {
-  router.push(path)
-}
+const { userInfo } = storeToRefs(userStore)
 
 /**
  * 退出登录
@@ -43,19 +37,11 @@ const handleLogout = () => {
 </script>
 
 <template>
-  <el-dropdown trigger="click" placement="bottom-end" size="large">
-    <el-avatar src="https://picsum.photos/48/48"></el-avatar>
-    <template #dropdown>
-      <el-dropdown-menu class="w-[180px]">
-        <el-dropdown-item @click="pushUrl('/account')">
-          <el-avatar src="https://picsum.photos/48/48" size="small"></el-avatar>
-          <div class="flex-1 text-center">系统管理员</div>
-        </el-dropdown-item>
-        <el-dropdown-item divided @click="pushUrl('/login-log')">登录日志</el-dropdown-item>
-        <el-dropdown-item divided @click="handleLogout">退出登录</el-dropdown-item>
-      </el-dropdown-menu>
-    </template>
-  </el-dropdown>
+  <div class="flex items-center gap-2">
+    <el-avatar :src="userInfo?.userAvatar || 'https://picsum.photos/48/48'"></el-avatar>
+    <span>{{ userInfo?.nickName }}({{ userInfo?.userName }})</span>
+    <el-button link type="primary" @click="handleLogout">退出系统</el-button>
+  </div>
 </template>
 
 <style scoped></style>

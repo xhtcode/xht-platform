@@ -161,7 +161,7 @@ const doSubmitSmsForm = () => {
       if (targetUrl.value) {
         window.location.href = targetUrl.value
       } else {
-        router.push('/account')
+        router.push('/')
       }
     })
     .finally(() => {

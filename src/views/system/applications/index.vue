@@ -5,7 +5,7 @@ defineOptions({
 </script>
 
 <template>
-  <div class="xht-layout-body"></div>
+  <div class="xht-layout-body">ApplicationsIndex</div>
 </template>
 
 <style scoped></style>
