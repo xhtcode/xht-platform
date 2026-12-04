@@ -16,6 +16,7 @@ const userStore = useUserStore()
 const pushUrl = (path: string) => {
   router.push(path)
 }
+
 /**
  * 退出登录
  */
@@ -50,6 +51,7 @@ const handleLogout = () => {
           <el-avatar src="https://picsum.photos/48/48" size="small"></el-avatar>
           <div class="flex-1 text-center">系统管理员</div>
         </el-dropdown-item>
+        <el-dropdown-item divided @click="pushUrl('/login-log')">登录日志</el-dropdown-item>
         <el-dropdown-item divided @click="handleLogout">退出登录</el-dropdown-item>
       </el-dropdown-menu>
     </template>

@@ -1,6 +1,6 @@
 import type { AxiosPromise } from 'axios'
 import request from '@/utils/request'
-import type { CaptchaResponseType, RegisterRequestType, SendSmsRequestType } from '@/service/model/api.model'
+import type { CaptchaResponseType, LoginLogResponseType, RegisterRequestType, SendSmsRequestType } from '@/service/model/api.model'
 import { LoginPassWordFromModel, LoginPhoneFromModel } from '@/service/model/system/login.model'
 
 const baseURL = '/api'
@@ -13,6 +13,7 @@ enum Api {
   SMS_SEND_CODE = '/sso/login/smsCode',
   SMS_LOGIN = '/sso/phoneLogin',
   TOKEN_USER_INFO = '/token/info',
+  TOKEN_LOGIN_LOG = '/token/login_log',
   CONFIRM_ACCESS = '/oauth2/authorization/consent/info',
 }
 
@@ -119,6 +120,17 @@ export const getTokenUserInfo = () => {
     method: 'get',
     baseURL: baseURL,
     url: Api.TOKEN_USER_INFO,
+  })
+}
+
+/**
+ * 获取当前用户最近10条登录日志
+ */
+export const getUserLoginLog = (): AxiosPromise<LoginLogResponseType[]> => {
+  return request({
+    method: 'get',
+    baseURL: baseURL,
+    url: Api.TOKEN_LOGIN_LOG,
   })
 }
 

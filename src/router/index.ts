@@ -38,6 +38,12 @@ const router = createRouter({
           meta: { title: '账号设置' },
         },
         {
+          path: '/login-log',
+          name: 'loginLog',
+          component: () => import('@/views/system/login-log/index.vue'),
+          meta: { title: '登录日志' },
+        },
+        {
           path: '/applications',
           name: 'applications',
           component: () => import('@/views/system/applications/index.vue'),

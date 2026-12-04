@@ -57,3 +57,17 @@ export interface TokenUserInfoResponse {
   deptName: string
   registerDate: string
 }
+
+/**
+ * 登录日志返回类型
+ */
+export interface LoginLogResponseType {
+  id: number // 主键ID
+  userName: string // 登录账号
+  loginType: string // 登录类型
+  loginIp: string // 登录IP地址
+  userAgent: string // 浏览器/客户端标识
+  loginTime: string // 登录时间
+  loginStatus: number // 登录状态：0-其他 1-正常 2-错误
+  loginFailReason: string // 登录失败原因
+}
