@@ -3,6 +3,7 @@ package com.xht.auth.security.web.authentication.phone.token;
 import com.xht.auth.security.web.authentication.AbstractXhtAuthenticationToken;
 import com.xht.framework.common.enums.LoginTypeEnum;
 import lombok.Getter;
+import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.util.Assert;
@@ -37,6 +38,12 @@ public class XhtPhoneLoginToken extends AbstractXhtAuthenticationToken {
      * 用户凭证信息，通常是密码或其他认证凭据
      */
     private Object credentials;
+
+    /**
+     * 是否已阅读并同意服务协议及隐私政策
+     */
+    @Setter
+    private boolean agreement;
 
     /**
      * 构造未认证的表单登录令牌

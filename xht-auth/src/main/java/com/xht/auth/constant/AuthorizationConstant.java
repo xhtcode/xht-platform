@@ -61,6 +61,11 @@ public interface AuthorizationConstant {
     String SPRING_SECURITY_FORM_PHONE_CODE = "phoneCode";
 
     /**
+     * Spring Security 表单登录服务协议勾选字段名
+     */
+    String SPRING_SECURITY_FORM_AGREEMENT = "agreement";
+
+    /**
      * OAuth2 授权缓存键
      */
     String AUTHORIZATION_TOKEN_KEY_PREFIX = "oauth2:authorization:token";

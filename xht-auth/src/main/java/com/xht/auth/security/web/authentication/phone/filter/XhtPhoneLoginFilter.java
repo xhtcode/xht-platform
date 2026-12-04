@@ -29,6 +29,11 @@ public class XhtPhoneLoginFilter extends AbstractXhtAuthenticationFilter<XhtPhon
     private String phoneCodeParameter;
 
     /**
+     * 服务协议勾选字段参数名
+     */
+    private String agreementParameter;
+
+    /**
      * 构造函数，初始化表单登录过滤器的登录处理URL
      * @param loginUrl 表单登录的登录处理URL，不能为空
      */
@@ -50,7 +55,9 @@ public class XhtPhoneLoginFilter extends AbstractXhtAuthenticationFilter<XhtPhon
     protected XhtPhoneLoginToken createAuthenticationToken(HttpServletRequest request) {
         String phone = obtainParameter(request, phoneParameter);
         String phoneCode = obtainParameter(request, phoneCodeParameter);
-        return XhtPhoneLoginToken.unauthenticated(phone, phoneCode);
+        XhtPhoneLoginToken unauthenticated = XhtPhoneLoginToken.unauthenticated(phone, phoneCode);
+        unauthenticated.setAgreement(Boolean.parseBoolean(obtainParameter(request, agreementParameter)));
+        return unauthenticated;
     }
 
     /**
@@ -70,6 +77,7 @@ public class XhtPhoneLoginFilter extends AbstractXhtAuthenticationFilter<XhtPhon
         String phoneCode = StringUtils.str(authenticationToken.getCredentials());
         AssertUtils.hasText(phone, () -> new BasicAuthenticationException("参数错误：手机号不能为空"));
         AssertUtils.hasText(phoneCode, () -> new BasicAuthenticationException("参数错误：手机验证码不能为空"));
+        AssertUtils.isTrue(authenticationToken.isAgreement(), () -> new BasicAuthenticationException("请先阅读并同意服务协议及隐私政策"));
         iCaptchaService.checkPhoneCode(phone, phoneCode, CaptchaBusinessTypeEnum.SSO);
     }
 

@@ -52,6 +52,12 @@ public class XhtFormLoginToken extends AbstractXhtAuthenticationToken {
     private String captchaCode;
 
     /**
+     * 是否已阅读并同意服务协议及隐私政策
+     */
+    @Setter
+    private boolean agreement;
+
+    /**
      * 构造未认证的表单登录令牌
      * <p>
      * 该构造函数创建一个未认证状态的令牌，用于存储用户提交的登录信息。

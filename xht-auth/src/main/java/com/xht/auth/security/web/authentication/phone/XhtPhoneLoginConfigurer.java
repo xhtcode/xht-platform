@@ -38,6 +38,11 @@ public class XhtPhoneLoginConfigurer extends AbstractXhtLoginConfigurer<XhtPhone
     private String phoneCodeParameter = AuthorizationConstant.SPRING_SECURITY_FORM_PHONE_CODE;
 
     /**
+     * 服务协议勾选字段参数名
+     */
+    private String agreementParameter = AuthorizationConstant.SPRING_SECURITY_FORM_AGREEMENT;
+
+    /**
      * 使用指定登录处理URL构造配置器
      *
      * @param loginProcessingUrl 登录请求处理的URL地址，不能为空
@@ -64,6 +69,7 @@ public class XhtPhoneLoginConfigurer extends AbstractXhtLoginConfigurer<XhtPhone
         AssertUtils.hasText(this.loginProcessingUrl, "loginProcessingUrl can not be null");
         AssertUtils.hasText(this.phoneParameter, "phoneParameter can not be null");
         AssertUtils.hasText(this.phoneCodeParameter, "phoneCodeParameter can not be null");
+        AssertUtils.hasText(this.agreementParameter, "agreementParameter can not be null");
         XhtPhoneLoginAuthenticationProvider xhtPhoneLoginAuthenticationProvider = new XhtPhoneLoginAuthenticationProvider();
         xhtPhoneLoginAuthenticationProvider.setUserDetailsService(userDetailsService);
         xhtPhoneLoginAuthenticationProvider.setPreAuthenticationChecks(new XhtPreAuthenticationChecks());
@@ -87,6 +93,7 @@ public class XhtPhoneLoginConfigurer extends AbstractXhtLoginConfigurer<XhtPhone
         XhtPhoneLoginFilter phoneLoginFilter = new XhtPhoneLoginFilter(this.loginProcessingUrl);
         phoneLoginFilter.setPhoneParameter(phoneParameter);
         phoneLoginFilter.setPhoneCodeParameter(phoneCodeParameter);
+        phoneLoginFilter.setAgreementParameter(agreementParameter);
         authenticationFilterAddInformation(http, phoneLoginFilter);
         http.addFilterBefore(postProcess(phoneLoginFilter), UsernamePasswordAuthenticationFilter.class);
     }

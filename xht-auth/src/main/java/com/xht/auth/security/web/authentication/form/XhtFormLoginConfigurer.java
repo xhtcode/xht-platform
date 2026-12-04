@@ -48,6 +48,11 @@ public class XhtFormLoginConfigurer extends AbstractXhtLoginConfigurer<XhtFormLo
     private String captchaCodeParameter = AuthorizationConstant.SPRING_SECURITY_FORM_CAPTCHA_CODE;
 
     /**
+     * 服务协议勾选字段参数名
+     */
+    private String agreementParameter = AuthorizationConstant.SPRING_SECURITY_FORM_AGREEMENT;
+
+    /**
      * 使用指定登录处理URL构造配置器
      *
      * @param loginProcessingUrl 登录请求处理的URL地址，不能为空
@@ -78,6 +83,7 @@ public class XhtFormLoginConfigurer extends AbstractXhtLoginConfigurer<XhtFormLo
         AssertUtils.hasText(this.passwordParameter, "passwordParameter can not be null");
         AssertUtils.hasText(this.captchaKeyParameter, "captchaKeyParameter can not be null");
         AssertUtils.hasText(this.captchaCodeParameter, "captchaCodeParameter can not be null");
+        AssertUtils.hasText(this.agreementParameter, "agreementParameter can not be null");
         XhtFormLoginAuthenticationProvider xhtFormLoginAuthenticationProvider = new XhtFormLoginAuthenticationProvider();
         xhtFormLoginAuthenticationProvider.setUserDetailsService(userDetailsService);
         xhtFormLoginAuthenticationProvider.setPreAuthenticationChecks(new XhtPreAuthenticationChecks());
@@ -103,6 +109,7 @@ public class XhtFormLoginConfigurer extends AbstractXhtLoginConfigurer<XhtFormLo
         formLoginFilter.setPasswordParameter(passwordParameter);
         formLoginFilter.setCaptchaKeyParameter(captchaKeyParameter);
         formLoginFilter.setCaptchaCodeParameter(captchaCodeParameter);
+        formLoginFilter.setAgreementParameter(agreementParameter);
         authenticationFilterAddInformation(http, formLoginFilter);
         http.addFilterBefore(postProcess(formLoginFilter), UsernamePasswordAuthenticationFilter.class);
     }

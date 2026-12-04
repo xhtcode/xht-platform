@@ -39,6 +39,11 @@ public class XhtFormLoginFilter extends AbstractXhtAuthenticationFilter<XhtFormL
     private String captchaCodeParameter;
 
     /**
+     * 服务协议勾选字段参数名
+     */
+    private String agreementParameter;
+
+    /**
      * 表单登录过滤器
      * @param loginUrl 登录URL
      */
@@ -63,6 +68,7 @@ public class XhtFormLoginFilter extends AbstractXhtAuthenticationFilter<XhtFormL
         XhtFormLoginToken unauthenticated = XhtFormLoginToken.unauthenticated(username, password);
         unauthenticated.setCaptchaKey(obtainParameter(request, captchaKeyParameter));
         unauthenticated.setCaptchaCode(obtainParameter(request, captchaCodeParameter));
+        unauthenticated.setAgreement(Boolean.parseBoolean(obtainParameter(request, agreementParameter)));
         return unauthenticated;
     }
 
@@ -87,6 +93,7 @@ public class XhtFormLoginFilter extends AbstractXhtAuthenticationFilter<XhtFormL
         AssertUtils.hasText(password, () -> new BasicAuthenticationException("参数错误：密码不能为空"));
         AssertUtils.hasText(captchaKey, () -> new BasicAuthenticationException("参数错误：验证码key不能为空"));
         AssertUtils.hasText(captchaCode, () -> new BasicAuthenticationException("参数错误：验证码不能为空"));
+        AssertUtils.isTrue(authenticationToken.isAgreement(), () -> new BasicAuthenticationException("请先阅读并同意服务协议及隐私政策"));
         iCaptchaService.checkCaptcha(captchaKey, captchaCode, CaptchaBusinessTypeEnum.SSO);
     }
 
