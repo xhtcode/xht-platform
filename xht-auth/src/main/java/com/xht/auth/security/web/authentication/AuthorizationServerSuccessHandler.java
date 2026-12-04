@@ -1,9 +1,11 @@
 package com.xht.auth.security.web.authentication;
 
 import com.xht.auth.security.LoginLogUtils;
+import com.xht.auth.security.loginlock.ILoginLockService;
 import com.xht.framework.common.domain.R;
 import com.xht.framework.utils.ServletUtils;
 import com.xht.framework.utils.StringUtils;
+import com.xht.framework.utils.spring.SpringContextUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.Setter;
@@ -50,6 +52,8 @@ public class AuthorizationServerSuccessHandler extends SimpleUrlAuthenticationSu
         clearAuthenticationAttributes(request);
         Map<String, Object> targetUrlMap = new HashMap<>();
         targetUrlMap.put("targetUrl", getRedirectUrl(redirectUrl));
+        // 登录成功后清除该账号的失败次数与锁定状态
+        SpringContextUtils.getBean(ILoginLockService.class).clear(authentication.getName());
         LoginLogUtils.saveSuccessLog(request, authentication);
         ServletUtils.writeJson(response, R.ok().msg("登录成功").build(targetUrlMap));
     }

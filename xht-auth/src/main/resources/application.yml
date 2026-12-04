@@ -73,6 +73,14 @@ xht:
       cookie-name: xht-token
       parameter: rememberMe
       token-validity-seconds: 1209600
+    # 登录失败锁定策略：按「失败次数-锁定时长（分钟）」映射锁定账号
+    login-lock:
+      enable: true
+      lock-minutes-map:          # key=第几次失败，value=锁定时长（分钟）
+        5: 10                    # 第5次失败锁10分钟
+        6: 11                    # 第6次失败锁11分钟
+        7: 12                    # 第7次失败锁12分钟，未配置的更多次数按已配置的最大档位封顶
+      key-prefix: xht:login:lock # Redis key 前缀
     whitelist:
       add-default-ignore-urls: true
       add-swagger-ignore-urls: true

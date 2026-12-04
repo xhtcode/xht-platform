@@ -1,13 +1,21 @@
 package com.xht.auth.authentication.service.impl;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.xht.auth.authentication.converter.LoginLogPageConverter;
 import com.xht.auth.authentication.dao.IAuthenticationDao;
+import com.xht.auth.authentication.dao.SysLoginLogDao;
 import com.xht.auth.authentication.domain.response.TokenUserInfoResponse;
+import com.xht.auth.authentication.domain.response.UserLoginLogResponse;
+import com.xht.auth.authentication.entity.SysLoginLogEntity;
 import com.xht.auth.authentication.service.ITokenService;
 import com.xht.auth.constant.AuthorizationConstant;
 import com.xht.framework.cache.repository.RedisRepository;
 import com.xht.framework.cache.utils.Keys;
 import com.xht.framework.exception.BusinessException;
 import com.xht.framework.exception.core.GlobalErrorStatusCode;
+import com.xht.framework.mybatis.utils.PageTool;
+import com.xht.framework.oauth2.utils.SecurityUtils;
 import com.xht.framework.utils.StringUtils;
 import com.xht.framework.utils.spring.SpringContextUtils;
 import com.xht.framework.oauth2.token.TokenInfoLightningCache;
@@ -20,6 +28,7 @@ import org.springframework.security.oauth2.server.authorization.OAuth2TokenType;
 import org.springframework.security.web.authentication.preauth.PreAuthenticatedAuthenticationToken;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
@@ -40,6 +49,10 @@ public class TokenServiceImpl implements ITokenService {
 
     private final IAuthenticationDao authenticationDao;
 
+    private final SysLoginLogDao sysLoginLogDao;
+
+    private final LoginLogPageConverter loginLogPageConverter;
+
     private final RedisRepository redisRepository;
 
     /**
@@ -59,6 +72,18 @@ public class TokenServiceImpl implements ITokenService {
             return tokenUserInfoResponse;
         }
         return redisRepository.get(userInfoKey);
+    }
+
+    /**
+     * 获取当前登录用户最近登录日志
+     *
+     * @return 登录日志列表（最近10条）
+     */
+    @Override
+    public List<UserLoginLogResponse> getUserLoginLog() {
+        Page<SysLoginLogEntity> page = PageTool.getPage(1, 10);
+        IPage<SysLoginLogEntity> loginLogPage = sysLoginLogDao.findPageByUserName(page, SecurityUtils.getUserName());
+        return loginLogPageConverter.toResponse(loginLogPage.getRecords());
     }
 
 
