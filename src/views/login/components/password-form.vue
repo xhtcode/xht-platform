@@ -30,6 +30,7 @@ const formData = reactive<LoginPassWordFromModel>({
   rememberMe: false,
   captchaKey: '',
   captchaCode: '',
+  agreement: false,
 })
 
 const route = useRoute()
@@ -75,6 +76,8 @@ const submitPasswordForm = () => {
  * 协议校验通过后执行的密码登录提交
  */
 const doSubmitPasswordForm = () => {
+  // 协议勾选状态随登录请求提交，供后端二次校验
+  formData.agreement = agreement.value
   loading.value = true
   ssoPassWordLogin(formData)
     .then(() => {

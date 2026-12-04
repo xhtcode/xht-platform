@@ -38,6 +38,7 @@ const formData = reactive<LoginPhoneFromModel>({
   phoneCode: '',
   rememberMe: false,
   captchaCode: '',
+  agreement: false,
 })
 
 let timer: ReturnType<typeof setInterval> | null = null
@@ -151,6 +152,8 @@ const submitSmsForm = () => {
  * 协议校验通过后执行的短信登录提交
  */
 const doSubmitSmsForm = () => {
+  // 协议勾选状态随登录请求提交，供后端二次校验
+  formData.agreement = agreement.value
   loading.value = true
   ssoPhoneLogin(formData)
     .then(() => {

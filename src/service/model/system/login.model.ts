@@ -7,6 +7,7 @@ export interface LoginPassWordFromModel {
   rememberMe: boolean // 记住我
   captchaKey: string // 验证码key
   captchaCode: string // 验证码
+  agreement: boolean // 是否同意服务协议及隐私政策
 }
 
 /**
@@ -18,6 +19,7 @@ export interface LoginPhoneFromModel {
   rememberMe: boolean // 记住我
   captchaKey?: string // 验证码key
   captchaCode: string // 验证码
+  agreement: boolean // 是否同意服务协议及隐私政策
 }
 
 /**
