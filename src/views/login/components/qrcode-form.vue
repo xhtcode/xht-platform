@@ -40,7 +40,8 @@ const fetchQrCodeInfo = (qrCodeId: string) => {
       const { qrCodeStatus, beforeLoginRequestUri, beforeLoginQueryString } = res.data
       qrStatus.value = qrCodeStatus
       if (qrCodeStatus === 'waiting' || qrCodeStatus === 'scanned') {
-        fetchQrCodeInfo(qrCodeId)
+        // 每 3 秒轮询一次，避免请求过于频繁
+        setTimeout(() => fetchQrCodeInfo(qrCodeId), 3000)
       }
     })
     .catch((err) => {

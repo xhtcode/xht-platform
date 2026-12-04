@@ -31,6 +31,7 @@ const formData = reactive<LoginPassWordFromModel>({
   captchaKey: '',
   captchaCode: '',
 })
+
 const route = useRoute()
 const router = useRouter()
 const userStore = useUserStore()
