@@ -35,48 +35,18 @@ defineExpose({
 </script>
 
 <template>
-  <div class="captcha-row-container">
-    <el-input v-model="captchaCode" placeholder="图形验证码" class="captcha-input" v-bind="{ ...attrs }">
+  <div class="w-full flex items-center gap-3">
+    <el-input v-model="captchaCode" placeholder="图形验证码" class="flex-1" v-bind="{ ...attrs }">
       <template #prefix>
         <div class="i-login-code h-1rem w-1rem color-[var(--color)]" />
       </template>
     </el-input>
-    <div class="captcha-img-wrap" v-loading="captchaLoading" @click="refreshCaptcha">
-      <el-image :src="captchaImage" alt="验证码" fit="fill" style="width: 100%; height: 100%; object-fit: cover" />
+    <div
+      class="h-[40px] w-[120px] flex-center shrink-0 cursor-pointer overflow-hidden border border-[#e2e8f0] rounded-[6px] border-solid bg-[#f1f5f9] p-px transition-all duration-250 hover:border-[color:var(--el-text-color-disabled)]"
+      v-loading="captchaLoading"
+      @click="refreshCaptcha"
+    >
+      <el-image :src="captchaImage" alt="验证码" fit="fill" class="h-full w-full object-cover" />
     </div>
   </div>
 </template>
-
-<style lang="scss" scoped>
-.captcha-row-container {
-  display: flex;
-  width: 100%;
-  gap: 12px;
-  align-items: center;
-  justify-items: center;
-
-  .captcha-input {
-    flex: 1;
-  }
-
-  .captcha-img-wrap {
-    width: 120px;
-    height: 40px;
-    padding: 1px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 6px;
-    overflow: hidden;
-    cursor: pointer;
-    background: #f1f5f9;
-    border: 1px solid #e2e8f0;
-    transition: all 0.25s;
-    flex-shrink: 0;
-  }
-
-  .captcha-img-wrap:hover {
-    border-color: var(--el-text-color-disabled);
-  }
-}
-</style>

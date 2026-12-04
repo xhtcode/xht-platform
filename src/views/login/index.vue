@@ -51,93 +51,105 @@ const goRegister = () => {
 </script>
 
 <template>
-  <div class="login-page select-none">
+  <div class="login-page relative box-border min-h-screen flex flex-col select-none bg-white">
     <!-- 顶部品牌横幅（通栏吸顶，非卡片） -->
-    <header class="brand-banner">
-      <div class="banner-inner flex-y-center">
-        <el-image :src="logoSrc" alt="系统Logo" class="brand-logo" />
-        <span class="brand-name">小糊涂统一身份认证</span>
-        <span class="banner-slogan">安全 · 便捷 · 高效的一站式身份服务</span>
+    <header class="brand-banner sticky top-0 z-5 box-border h-[52px] w-full flex items-center bg-white px-9">
+      <div class="banner-inner w-full flex-y-center gap-3">
+        <el-image :src="logoSrc" alt="系统Logo" class="h-[30px] w-[30px]" />
+        <span class="text-[17px] text-[#1f2d3d] font-600 tracking-[0.5px]">小糊涂统一身份认证</span>
+        <span class="banner-slogan ml-8 text-[13px] text-[color:var(--el-color-primary)] tracking-[1px]">安全 · 便捷 · 高效的一站式身份服务</span>
       </div>
     </header>
 
     <!-- 登录主体：左右分栏 -->
-    <main class="login-main">
-      <div class="login-layout">
+    <main class="login-main box-border min-h-[calc(100vh-52px)] w-full flex flex-1 items-center justify-center bg-white p-[40px_32px]">
+      <div class="login-layout max-w-[860px] w-full flex items-stretch">
         <!-- ========== 左侧：二维码 + 第三方登录（大屏显示，小屏整块隐藏） ========== -->
-        <aside class="left-panel">
-          <div class="left-desc">
-            <h2 class="desc-title">统一身份认证</h2>
+        <aside class="left-panel box-border w-[320px] flex flex-none flex-col items-center justify-center gap-5 p-[20px_28px]">
+          <div class="text-center">
+            <h2 class="m-0 text-[22px] text-[#1f2d3d] font-600 tracking-[1px]">统一身份认证</h2>
           </div>
 
           <!-- 二维码常驻 -->
-          <div class="qr-area">
+          <div class="w-full flex-center">
             <QrCodeLogin />
           </div>
 
           <!-- 第三方登录（大屏在左侧） -->
-          <div class="third-party">
-            <div class="third-party-divider"><span>第三方登录</span></div>
-            <div class="third-party-icons">
+          <div class="third-party w-full">
+            <div class="third-party-divider mb-4 flex items-center gap-3">
+              <span class="whitespace-nowrap text-[12px] text-[#a0a8b8]">第三方登录</span>
+            </div>
+            <div class="flex-center gap-6">
               <div
                 v-for="method in thirdPartyMethods"
                 :key="method.type"
-                class="third-party-item"
+                class="third-party-item flex flex-col cursor-pointer items-center gap-1.5"
                 :title="method.label"
                 @click="handleLoginMethod(method.label)"
               >
-                <div class="third-party-icon flex-center"><div :class="method.icon" /></div>
-                <span class="third-party-label">{{ method.label }}</span>
+                <div class="third-party-icon h-9 w-9 flex-center rounded-full bg-white text-[19px] text-[#8a94a6]"><div :class="method.icon" /></div>
+                <span class="third-party-label text-[11px] text-[#a0a8b8]">{{ method.label }}</span>
               </div>
             </div>
           </div>
         </aside>
 
         <!-- 中间分隔线 -->
-        <div class="layout-divider" />
+        <div class="layout-divider w-px self-stretch bg-[var(--el-color-primary-light-8)]" />
 
         <!-- ========== 右侧：欢迎语 + 登录方式切换 + 表单 + 协议 ========== -->
-        <section class="right-panel">
-          <div class="right-head">
-            <h1 class="welcome-title">欢迎登录</h1>
-            <el-link class="go-register" type="primary" :underline="false" @click="goRegister">去注册</el-link>
+        <section class="right-panel box-border flex flex-1 flex-col p-[20px_40px]">
+          <div class="mb-5 flex items-start justify-between">
+            <h1 class="m-0 text-[28px] text-[#1f2d3d] font-700 tracking-[2px]">欢迎登录</h1>
+            <el-link class="mt-1 text-[13px]" type="primary" :underline="false" @click="goRegister">去注册</el-link>
           </div>
 
           <!-- 登录方式切换：账号密码 / 短信登录 -->
-          <div class="login-tabs">
-            <div v-for="tab in loginTabs" :key="tab.key" class="login-tab" :class="{ active: activeTab === tab.key }" @click="activeTab = tab.key">
+          <div class="login-tabs mb-6 flex">
+            <div
+              v-for="tab in loginTabs"
+              :key="tab.key"
+              class="login-tab relative flex-1 cursor-pointer pb-3 text-center text-[15px] text-[#7c8a99]"
+              :class="{ active: activeTab === tab.key }"
+              @click="activeTab = tab.key"
+            >
               {{ tab.label }}
             </div>
           </div>
 
           <!-- 表单区：按登录方式切换渲染，随面板高度垂直分布 -->
-          <div class="form-area">
+          <div class="form-area flex flex-1 flex-col justify-center">
             <PasswordLogin v-if="activeTab === 'password'" v-model:agreement="agreement" v-model:loading="loading" />
             <PhoneLogin v-else v-model:agreement="agreement" v-model:loading="loading" />
 
             <!-- 服务协议勾选 -->
-            <div class="agreement-row">
+            <div class="agreement-row mt-[2px] flex-center">
               <el-checkbox v-model="agreement" size="small">
-                <span class="agreement-text">已阅读并同意</span>
-                <el-link class="agreement-link" type="primary" :underline="false">《服务协议》</el-link>
-                <span class="agreement-text">和</span>
-                <el-link class="agreement-link" type="primary" :underline="false">《隐私政策》</el-link>
+                <span class="agreement-text text-[12px] text-[#8a94a6]">已阅读并同意</span>
+                <el-link class="agreement-link align-baseline text-[12px]" type="primary" :underline="false">《服务协议》</el-link>
+                <span class="agreement-text text-[12px] text-[#8a94a6]">和</span>
+                <el-link class="agreement-link align-baseline text-[12px]" type="primary" :underline="false">《隐私政策》</el-link>
               </el-checkbox>
             </div>
 
             <!-- 第三方登录（仅小屏：登录按钮下方显示；大屏隐藏，用左侧那份） -->
-            <div class="third-party third-party-in-form">
-              <div class="third-party-divider"><span>第三方登录</span></div>
-              <div class="third-party-icons">
+            <div class="third-party third-party-in-form mt-7 hidden w-full">
+              <div class="third-party-divider mb-4 flex items-center gap-3">
+                <span class="whitespace-nowrap text-[12px] text-[#a0a8b8]">第三方登录</span>
+              </div>
+              <div class="flex-center gap-6">
                 <div
                   v-for="method in thirdPartyMethods"
                   :key="method.type"
-                  class="third-party-item"
+                  class="third-party-item flex flex-col cursor-pointer items-center gap-1.5"
                   :title="method.label"
                   @click="handleLoginMethod(method.label)"
                 >
-                  <div class="third-party-icon flex-center"><div :class="method.icon" /></div>
-                  <span class="third-party-label">{{ method.label }}</span>
+                  <div class="third-party-icon h-9 w-9 flex-center rounded-full bg-white text-[19px] text-[#8a94a6]">
+                    <div :class="method.icon" />
+                  </div>
+                  <span class="third-party-label text-[11px] text-[#a0a8b8]">{{ method.label }}</span>
                 </div>
               </div>
             </div>
@@ -147,132 +159,55 @@ const goRegister = () => {
     </main>
 
     <!-- 底部版权 -->
-    <footer class="page-footer">Copyright © 2099-永久 · 小糊涂统一身份认证</footer>
+    <footer
+      class="page-footer w-full bg-[color:var(--el-color-info-light-8)] py-5 text-center text-[12px] text-[color:var(--el-text-color-secondary)] tracking-[0.5px]"
+    >
+      Copyright © 2099-永久 · 小糊涂统一身份认证
+    </footer>
   </div>
 </template>
 
 <style lang="scss" scoped>
-/* ========== 页面整体：纯色背景，顶部横幅 + 左右分栏 ========== */
+/* ========== 页面整体：主题变量（主色跟随全局，不在登录页另设） ========== */
 .login-page {
-  /* 主色跟随项目全局主题（var(--el-color-primary)），不在登录页另设 */
   --el-border-radius-base: 8px;
   --el-text-color-primary: #1f2d3d;
   --el-text-color-regular: #4a5568;
-
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  box-sizing: border-box;
-  background: #ffffff;
 }
 
-/* ========== 顶部品牌横幅：通栏吸顶 + 底部细线，不做成卡片 ========== */
-.brand-banner {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  width: 100%;
-  height: 52px;
-  box-sizing: border-box;
-  padding: 0 36px;
-  display: flex;
-  align-items: center;
-  background: #ffffff;
-  border-bottom: 1px solid var(--el-color-primary-light-8);
+/* ========== 第三方登录：图标内阴影 + hover 联动 ========== */
+.third-party-icon {
+  box-shadow: 0 0 0 1px rgba(124, 138, 153, 0.15) inset;
+  transition: all 0.25s ease;
+}
 
-  .banner-inner {
-    width: 100%;
-    gap: 12px;
-  }
+.third-party-label {
+  transition: color 0.25s ease;
+}
 
-  .brand-logo {
-    width: 30px;
-    height: 30px;
-  }
-
-  .brand-name {
-    font-size: 17px;
-    font-weight: 600;
-    color: #1f2d3d;
-    letter-spacing: 0.5px;
-  }
-
-  .banner-slogan {
-    margin-left: 32px;
-    font-size: 13px;
+.third-party-item:hover {
+  .third-party-icon {
+    background: var(--el-color-primary-light-8);
     color: var(--el-color-primary);
-    letter-spacing: 1px;
+    transform: translateY(-2px);
+  }
+
+  .third-party-label {
+    color: var(--el-color-primary);
   }
 }
 
-/* ========== 登录主体：左右分栏居中 ========== */
-.login-main {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  /* 首屏（视口 - 横幅 52px）内登录区域正好居中；底栏落在首屏之外，需下拉才能看到 */
-  min-height: calc(100vh - 52px);
-  padding: 40px 32px;
-  box-sizing: border-box;
-  background: #ffffff;
+/* ========== 横幅/底栏细线（CSS 变量颜色，unocss 不便表达） ========== */
+.brand-banner {
+  border-bottom: 1px solid var(--el-color-primary-light-8);
 }
 
-.login-layout {
-  display: flex;
-  align-items: stretch;
-  width: 100%;
-  max-width: 860px;
+.page-footer {
+  border-top: 1px solid var(--el-color-primary-light-8);
 }
 
-/* ========== 左侧面板 ========== */
-.left-panel {
-  flex: 0 0 320px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  padding: 20px 28px;
-  box-sizing: border-box;
-}
-
-.left-desc {
-  text-align: center;
-
-  .desc-title {
-    margin: 0;
-    font-size: 22px;
-    font-weight: 600;
-    color: #1f2d3d;
-    letter-spacing: 1px;
-  }
-}
-
-.qr-area {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-}
-
-.third-party {
-  width: 100%;
-}
-
-/* 右侧那份默认隐藏（大屏用左侧那份），仅小屏显示 */
-.third-party-in-form {
-  display: none;
-  margin-top: 28px;
-}
-
+/* ========== 分隔线伪元素（两侧细线，unocss 无法表达） ========== */
 .third-party-divider {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
-
   &::before,
   &::after {
     content: '';
@@ -280,144 +215,40 @@ const goRegister = () => {
     height: 1px;
     background: rgba(124, 138, 153, 0.2);
   }
-
-  span {
-    font-size: 12px;
-    color: #a0a8b8;
-    white-space: nowrap;
-  }
 }
 
-.third-party-icons {
-  display: flex;
-  justify-content: center;
-  gap: 24px;
-
-  .third-party-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    cursor: pointer;
-
-    .third-party-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: #ffffff;
-      color: #8a94a6;
-      font-size: 19px;
-      box-shadow: 0 0 0 1px rgba(124, 138, 153, 0.15) inset;
-      transition: all 0.25s ease;
-    }
-
-    .third-party-label {
-      font-size: 11px;
-      color: #a0a8b8;
-      transition: color 0.25s ease;
-    }
-
-    &:hover {
-      .third-party-icon {
-        background: var(--el-color-primary-light-8);
-        color: var(--el-color-primary);
-        transform: translateY(-2px);
-      }
-
-      .third-party-label {
-        color: var(--el-color-primary);
-      }
-    }
-  }
-}
-
-/* ========== 中间分隔线 ========== */
-.layout-divider {
-  width: 1px;
-  align-self: stretch;
-  background: var(--el-color-primary-light-8);
-}
-
-/* ========== 右侧面板：纵向分布，表单区填满剩余高度 ========== */
-.right-panel {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  padding: 20px 40px;
-  box-sizing: border-box;
-}
-
-/* 表单区：占据剩余高度并垂直居中，保证左右面板底端对齐 */
-.form-area {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.right-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  margin-bottom: 20px;
-
-  .welcome-title {
-    margin: 0;
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: #1f2d3d;
-  }
-}
-
-.go-register {
-  font-size: 13px;
-  margin-top: 4px;
-}
-
-/* ========== 登录方式切换：下划线 tab，非卡片 ========== */
+/* ========== 登录方式切换：容器底边 + 下划线伪元素 + hover/active ========== */
 .login-tabs {
-  display: flex;
-  margin-bottom: 24px;
   border-bottom: 1px solid rgba(124, 138, 153, 0.2);
+}
 
-  .login-tab {
-    flex: 1;
-    text-align: center;
-    position: relative;
-    padding-bottom: 12px;
-    font-size: 15px;
-    color: #7c8a99;
-    cursor: pointer;
-    transition: color 0.25s ease;
+.login-tab {
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: transparent;
+    transition: background 0.25s ease;
+  }
+
+  &:hover {
+    color: var(--el-color-primary);
+  }
+
+  &.active {
+    color: var(--el-color-primary);
+    font-weight: 600;
 
     &::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -1px;
-      height: 2px;
-      background: transparent;
-      transition: background 0.25s ease;
-    }
-
-    &:hover {
-      color: var(--el-color-primary);
-    }
-
-    &.active {
-      color: var(--el-color-primary);
-      font-weight: 600;
-
-      &::after {
-        background: var(--el-color-primary);
-      }
+      background: var(--el-color-primary);
     }
   }
 }
 
-/* 输入框统一为白底、细边框、无硬阴影 */
+/* ========== 输入框：深度穿透 + 内阴影，unocss 无法表达 ========== */
 :deep(.el-input__wrapper) {
   background: #ffffff;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1) inset;
@@ -435,56 +266,25 @@ const goRegister = () => {
   }
 }
 
-/* ========== 服务协议 ========== */
-.agreement-row {
-  display: flex;
-  justify-content: center;
-  margin-top: 2px;
-
-  .agreement-text {
-    font-size: 12px;
-    color: #8a94a6;
-  }
-
-  .agreement-link {
-    font-size: 12px;
-    vertical-align: baseline;
-  }
-
-  :deep(.el-checkbox__label) {
-    display: inline;
-    line-height: normal;
-    padding-left: 6px;
-  }
+/* ========== 服务协议：深度穿透复选框标签 ========== */
+.agreement-row :deep(.el-checkbox__label) {
+  display: inline;
+  line-height: normal;
+  padding-left: 6px;
 }
 
-/* ========== 底部版权 ========== */
-.page-footer {
-  width: 100%;
-  padding: 20px 0;
-  text-align: center;
-  font-size: 12px;
-  letter-spacing: 0.5px;
-  color: var(--el-text-color-secondary);
-  background: var(--el-color-info-light-8);
-  border-top: 1px solid var(--el-color-primary-light-8);
-}
-
-/* ========== 响应式 ========== */
+/* ========== 响应式：unocss 默认只支持 min-width，max-width 断点保留原生 ========== */
 @media (max-width: 900px) {
   .login-layout {
     flex-direction: column;
     max-width: 420px;
-    min-height: auto;
   }
 
-  /* 小屏隐藏左侧整块（二维码 + 第三方登录）及分隔线 */
   .left-panel,
   .layout-divider {
     display: none;
   }
 
-  /* 小屏在登录按钮下方显示第三方登录 */
   .third-party-in-form {
     display: block;
   }

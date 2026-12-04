@@ -55,29 +55,29 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="qr-wrapper">
-    <div class="qr-border">
-      <div v-if="qrCodeImage" class="qr-image-wrap cursor-pointer">
-        <img :src="qrCodeImage" alt="扫码登录" class="qr-image" />
-        <div v-if="qrStatus !== 'waiting'" class="qr-overlay" @click="refreshQrCode">
-          <div v-if="qrStatus === 'scanned'" class="qr-status scanned-status">
-            <div class="status-icon scanned-icon">&#10003;</div>
-            <p>已扫描</p>
-            <span>请在手机上确认登录</span>
+  <div class="box-border h-[260px] w-full flex flex-col items-center">
+    <div class="relative h-[220px] w-[220px] flex-center overflow-hidden border border-[#cbd5e1] rounded-[14px] border-dashed bg-[#fafbfc]">
+      <div v-if="qrCodeImage" class="relative h-[220px] w-[220px] cursor-pointer overflow-hidden rounded-[8px] p-[5px]">
+        <img :src="qrCodeImage" alt="扫码登录" class="h-full w-full rounded-[8px] object-contain" />
+        <div v-if="qrStatus !== 'waiting'" class="qr-overlay absolute inset-0 flex-center rounded-[10px]" @click="refreshQrCode">
+          <div v-if="qrStatus === 'scanned'" class="text-center">
+            <div class="m-[0_auto_10px] h-9 w-9 flex-center rounded-full bg-[#dbeafe] text-[20px] text-[#3b82f6] font-700">&#10003;</div>
+            <p class="m-[0_0_4px] text-[13px] text-[#1e293b] font-600">已扫描</p>
+            <span class="text-[12px] text-[#94a3b8]">请在手机上确认登录</span>
           </div>
-          <div v-else-if="qrStatus === 'expired'" class="qr-status expired-status">
-            <div class="status-icon expired-icon">&#x2718;</div>
-            <p>已过期</p>
-            <span>点击刷新</span>
+          <div v-else-if="qrStatus === 'expired'" class="text-center">
+            <div class="m-[0_auto_10px] h-9 w-9 flex-center rounded-full bg-[#fef2f2] text-[20px] text-[#ef4444] font-700">&#x2718;</div>
+            <p class="m-[0_0_4px] text-[13px] text-[#1e293b] font-600">已过期</p>
+            <span class="text-[12px] text-[#94a3b8]">点击刷新</span>
           </div>
         </div>
       </div>
-      <div v-else class="qr-loading">
-        <div class="qr-spinner"></div>
+      <div v-else class="qr-loading flex flex-col items-center gap-3 text-[13px] text-[#94a3b8]">
+        <div class="qr-spinner" />
         <span>二维码生成中...</span>
       </div>
     </div>
-    <p class="qr-hint">
+    <p class="mt-6 text-center text-[12px] text-[#64748b]">
       <template v-if="qrStatus === 'waiting'">打开对应App，扫描二维码登录</template>
       <template v-else-if="qrStatus === 'scanned'">扫描成功，请在手机确认</template>
       <template v-else-if="qrStatus === 'confirmed'">登录成功，正在跳转...</template>
@@ -87,100 +87,10 @@ onMounted(() => {
 </template>
 
 <style lang="scss" scoped>
-.qr-wrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  height: 260px;
-  box-sizing: border-box;
-}
-
-.qr-border {
-  width: 220px;
-  height: 220px;
-  border-radius: 14px;
-  border: 1px dashed #cbd5e1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  position: relative;
-  background: #fafbfc;
-}
-
-.qr-image-wrap {
-  position: relative;
-  padding: 5px;
-  width: 220px;
-  height: 220px;
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.qr-image {
-  width: 100%;
-  height: 100%;
-  border-radius: 8px;
-  object-fit: contain;
-}
-
+/* 遮罩毛玻璃 + spinner 旋转动画：unocss 不便表达，保留原生 */
 .qr-overlay {
-  position: absolute;
-  inset: 0;
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 10px;
-}
-
-.qr-status {
-  text-align: center;
-}
-
-.status-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  margin: 0 auto 10px;
-  font-weight: 700;
-}
-
-.scanned-icon {
-  background: #dbeafe;
-  color: #3b82f6;
-}
-
-.expired-icon {
-  background: #fef2f2;
-  color: #ef4444;
-}
-
-.qr-status p {
-  font-size: 13px;
-  font-weight: 600;
-  color: #1e293b;
-  margin: 0 0 4px;
-}
-
-.qr-status span {
-  font-size: 12px;
-  color: #94a3b8;
-}
-
-.qr-loading {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  color: #94a3b8;
-  font-size: 13px;
 }
 
 .qr-spinner {
@@ -196,12 +106,5 @@ onMounted(() => {
   to {
     transform: rotate(360deg);
   }
-}
-
-.qr-hint {
-  margin-top: 24px;
-  font-size: 12px;
-  color: #64748b;
-  text-align: center;
 }
 </style>

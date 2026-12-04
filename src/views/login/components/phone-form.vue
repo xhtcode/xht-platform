@@ -176,54 +176,34 @@ const doSubmitSmsForm = () => {
       <captcha-img v-model:captcha-key="formData.captchaKey" v-model:captcha-code="formData.captchaCode" ref="captchaRef" />
     </el-form-item>
     <el-form-item prop="phoneCode">
-      <div class="sms-row">
-        <el-input v-model="formData.phoneCode" placeholder="请输入短信验证码" :prefix-icon="Message" class="sms-input" maxlength="6" />
-        <el-button class="sms-send-btn" :disabled="countdown > 0" @click="sendPhoneCode">
+      <div class="w-full flex items-start gap-3">
+        <el-input v-model="formData.phoneCode" placeholder="请输入短信验证码" :prefix-icon="Message" class="flex-1" maxlength="6" />
+        <el-button
+          class="shrink-0 h-[40px]! w-[110px]! rounded-[6px]! px-[14px]! text-[13px]! font-500!"
+          :disabled="countdown > 0"
+          @click="sendPhoneCode"
+        >
           {{ countdown > 0 ? `${countdown}s 后重发` : '获取验证码' }}
         </el-button>
       </div>
     </el-form-item>
-    <div class="flex items-center mb-[14px]">
+    <div class="mb-[14px] flex items-center">
       <el-checkbox v-model="formData.rememberMe" size="default">记住我</el-checkbox>
     </div>
-    <el-button type="primary" class="login-button" :loading="loading" @click="submitSmsForm">登 录</el-button>
+    <el-button
+      type="primary"
+      class="mt-[2px]! h-[44px]! w-full! rounded-[6px]! text-[15px]! font-500! tracking-[6px]!"
+      :loading="loading"
+      @click="submitSmsForm"
+    >
+      登 录
+    </el-button>
   </el-form>
 </template>
 
 <style lang="scss" scoped>
+/* 深度穿透：调整 Element Plus 表单项间距，unocss 无法表达 */
 :deep(.el-form-item--large) {
   margin-bottom: 18px !important;
-}
-
-.sms-row {
-  display: flex;
-  width: 100%;
-  gap: 12px;
-  align-items: flex-start;
-}
-
-.sms-input {
-  flex: 1;
-}
-
-.sms-send-btn {
-  width: 110px;
-  flex-shrink: 0;
-  height: 40px !important;
-  padding: 0 14px !important;
-  border-radius: 6px !important;
-  font-size: 13px !important;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.login-button {
-  width: 100%;
-  height: 44px;
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 6px;
-  border-radius: 6px;
-  margin-top: 2px;
 }
 </style>

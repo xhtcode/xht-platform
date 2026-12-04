@@ -112,30 +112,24 @@ const doSubmitPasswordForm = () => {
     <el-form-item prop="captchaCode">
       <captcha-img v-model:captcha-key="formData.captchaKey" v-model:captcha-code="formData.captchaCode" ref="captchaRef" />
     </el-form-item>
-    <div class="flex items-center justify-between mb-[14px]">
+    <div class="mb-[14px] flex items-center justify-between">
       <el-checkbox v-model="formData.rememberMe" size="default">记住我</el-checkbox>
-      <el-link class="forgot-link" :underline="false">忘记密码？</el-link>
+      <el-link class="text-[13px]" :underline="false">忘记密码？</el-link>
     </div>
-    <el-button type="primary" class="login-button" :loading="loading" @click="submitPasswordForm">登 录</el-button>
+    <el-button
+      type="primary"
+      class="mt-[2px]! h-[44px]! w-full! rounded-[6px]! text-[15px]! font-500! tracking-[6px]!"
+      :loading="loading"
+      @click="submitPasswordForm"
+    >
+      登 录
+    </el-button>
   </el-form>
 </template>
 
 <style scoped lang="scss">
+/* 深度穿透：调整 Element Plus 表单项间距，unocss 无法表达 */
 :deep(.el-form-item--large) {
   margin-bottom: 18px !important;
-}
-
-.forgot-link {
-  font-size: 13px;
-}
-
-.login-button {
-  width: 100%;
-  height: 44px;
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 6px;
-  border-radius: 6px;
-  margin-top: 2px;
 }
 </style>
