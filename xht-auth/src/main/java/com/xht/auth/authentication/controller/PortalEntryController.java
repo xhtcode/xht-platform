@@ -45,7 +45,7 @@ public class PortalEntryController {
      * @param request 当前请求
      * @return 302 到前端入口；同源请求返回 404
      */
-    @GetMapping({"/", "/login", "/consent", "/logout", "/welcome"})
+    @GetMapping({"/", "/login", "/consent", "/sso/confirm_access", "/logout", "/welcome"})
     public ResponseEntity<Void> redirectToPortal(HttpServletRequest request) {
         String origin = ServletUriComponentsBuilder.fromCurrentContextPath().build().toUriString();
         if (origin.equals(issuer)) {
@@ -54,6 +54,10 @@ public class PortalEntryController {
 
         String path = "/".equals(request.getRequestURI()) ? "/login" : request.getRequestURI();
         String query = request.getQueryString();
+        if (query != null) {
+            // 上游若把查询串中的 & 转义成 &amp;，浏览器会解析出 amp;client_id 之类的错误参数名，这里还原
+            query = query.replaceAll("(?i)&amp(?:%3B|;)?", "&");
+        }
         String target = issuer + path + (query != null ? "?" + query : "");
         return ResponseEntity.status(HttpStatus.FOUND).location(URI.create(target)).build();
     }

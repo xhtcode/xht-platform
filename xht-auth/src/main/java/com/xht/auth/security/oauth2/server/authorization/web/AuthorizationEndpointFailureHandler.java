@@ -1,6 +1,7 @@
 package com.xht.auth.security.oauth2.server.authorization.web;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.xht.auth.security.oauth2.server.utils.OAuth2ErrorMsgUtil;
 import com.xht.framework.common.domain.R;
 import com.xht.framework.common.domain.response.BasicResponse;
 import com.xht.framework.exception.core.GlobalErrorStatusCode;
@@ -45,9 +46,11 @@ public class AuthorizationEndpointFailureHandler implements AuthenticationFailur
         OAuth2AuthorizationCodeRequestAuthenticationToken authenticationToken = authenticationException.getAuthorizationCodeRequestAuthentication();
         if (authenticationToken == null || !StringUtils.hasText(authenticationToken.getRedirectUri())) {
             String errorMsg = StringUtils.emptyToDefault(error.getDescription(), "Invalid or missing redirect_uri");
+            String errorCode = error.getErrorCode();
+            String message = OAuth2ErrorMsgUtil.getMessage(errorCode, errorMsg);
             log.error("  oauth2 授权失败 {} ", errorMsg, authenticationException);
             //  // 第二次点击“拒绝”会因为之前取消时删除授权申请记录而找不到对应的数据，导致抛出 [invalid_request] OAuth 2.0 Parameter: state
-            ServletUtils.writeJson(response, R.error().msg("授权失败，暂时无法登录，请稍后重试！").build());
+            ServletUtils.writeJson(response, R.error().msg(message).build());
             return;
         }
         AuthorizationEndpointFailureResponse failureResponse = new AuthorizationEndpointFailureResponse();
