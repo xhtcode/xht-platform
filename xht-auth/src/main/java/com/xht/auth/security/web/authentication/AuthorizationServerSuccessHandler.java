@@ -2,6 +2,8 @@ package com.xht.auth.security.web.authentication;
 
 import com.xht.auth.security.LoginLogUtils;
 import com.xht.auth.security.loginlock.ILoginLockService;
+import com.xht.auth.security.web.authentication.qr.enums.QrCodeStatusEnum;
+import com.xht.auth.security.web.authentication.qr.filter.QrCodeQueryAuthenticationFilter;
 import com.xht.framework.common.domain.R;
 import com.xht.framework.utils.ServletUtils;
 import com.xht.framework.utils.StringUtils;
@@ -52,6 +54,10 @@ public class AuthorizationServerSuccessHandler extends SimpleUrlAuthenticationSu
         clearAuthenticationAttributes(request);
         Map<String, Object> targetUrlMap = new HashMap<>();
         targetUrlMap.put("targetUrl", getRedirectUrl(redirectUrl));
+        // 二维码轮询登录完成时回传 confirmed 状态，供前端停止轮询并跳转（其他登录方式不受影响）
+        if (Boolean.TRUE.equals(request.getAttribute(QrCodeQueryAuthenticationFilter.QR_LOGIN_CONFIRMED_ATTR))) {
+            targetUrlMap.put("qrCodeStatus", QrCodeStatusEnum.CONFIRMED.getValue());
+        }
         // 登录成功后清除该账号的失败次数与锁定状态
         SpringContextUtils.getBean(ILoginLockService.class).clear(authentication.getName());
         LoginLogUtils.saveSuccessLog(request, authentication);
@@ -67,7 +73,7 @@ public class AuthorizationServerSuccessHandler extends SimpleUrlAuthenticationSu
         boolean absoluteUrl = UrlUtils.isAbsoluteUrl(redirectUrl);
         if (absoluteUrl) {
             URL uri = new URL(redirectUrl);
-            if (StringUtils.startsWithIgnoreCase(uri.getPath(), "/oauth/authorize")) {
+            if (StringUtils.startsWithIgnoreCase(uri.getPath(), "/oauth2/authorize")) {
                 return redirectUrl;
             }
         }

@@ -112,7 +112,7 @@ public final class OAuth2AuthorizationWrapper implements Serializable {
     public OAuth2AuthorizationWrapper state(Consumer<AuthorizationCacheInfo> consumer) {
         String state = oAuth2Authorization.getAttribute(AuthorizationConstant.STATE);
         if (Objects.nonNull(state)) {
-            AuthorizationCacheInfo authorizationCacheInfo = new AuthorizationCacheInfo(AuthorizationConstant.CODE, state, null);
+            AuthorizationCacheInfo authorizationCacheInfo = new AuthorizationCacheInfo(AuthorizationConstant.STATE, state, null);
             this.maxTimeout = authorizationCacheInfo.getMaxTimeout(this.maxTimeout);
             consumer.accept(authorizationCacheInfo);
         }

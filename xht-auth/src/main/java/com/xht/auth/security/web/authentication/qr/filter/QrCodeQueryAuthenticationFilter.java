@@ -27,6 +27,11 @@ import java.util.Objects;
 @Slf4j
 public class QrCodeQueryAuthenticationFilter extends QrCodeAbstractAuthenticationFilter {
 
+    /**
+     * 二维码登录确认标记（请求域），成功处理器据此在响应中回传 confirmed 状态
+     */
+    public static final String QR_LOGIN_CONFIRMED_ATTR = "qrLoginConfirmed";
+
     @Setter
     private RememberMeServices rememberMeServices;
 
@@ -80,6 +85,8 @@ public class QrCodeQueryAuthenticationFilter extends QrCodeAbstractAuthenticatio
             sessionStrategy.onAuthentication(authenticationToken, request, response);
             rememberMeServices.loginSuccess(request, response, authenticationToken);
             qrDataManager.removeQrInfo(qrCodeInfo);
+            // 标记本次轮询已完成登录，供成功处理器在响应体中回传 confirmed 状态，前端据此停止轮询
+            request.setAttribute(QR_LOGIN_CONFIRMED_ATTR, Boolean.TRUE);
             successHandler.onAuthenticationSuccess(request, response, authenticationToken);
         } catch (Exception e) {
             log.error("二维码登录失败: {}", e.getMessage(), e);
