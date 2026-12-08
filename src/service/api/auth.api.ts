@@ -101,11 +101,11 @@ export const ssoLogout = () => {
 }
 
 /**
- * 获取授权参数
+ * 获取授权确认信息
  */
 export const findConsentByParameters = (data: any) => {
   return request({
-    method: 'post',
+    method: 'get',
     baseURL: baseURL,
     url: Api.CONFIRM_ACCESS,
     params: { ...data },

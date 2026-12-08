@@ -12,6 +12,10 @@ interface ImportMetaEnv {
    * API基础路径(反向代理)
    */
   VITE_BASE_API: string
+  /**
+   * 文件资源基础地址(头像等静态资源由管理服务提供)
+   */
+  VITE_FILE_BASE_URL: string
 }
 
 export interface ImportMeta {

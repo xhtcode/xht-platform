@@ -76,12 +76,38 @@ const submitApprove = (cancel: boolean): void => {
 }
 
 /**
+ * 构造同意信息查询参数
+ *
+ * 兼容查询串中的 & 被 HTML 转义成 &amp; 的情况：
+ * 此时浏览器会把 &amp;client_id 解析成名为 amp;client_id 的参数，
+ * 导致后端缺少 client_id / state。这里以原始查询串为准还原后再解析。
+ *
+ * @returns 规范化后的查询参数
+ */
+const buildConsentParams = () => {
+  // 同时兼容 &amp; 与 &amp%3B 两种转义形态
+  const normalizedSearch = window.location.search.replace(/&amp(?:%3B|;)?/gi, '&')
+  const params = new URLSearchParams(normalizedSearch)
+  const query: Record<string, string> = {}
+  params.forEach((value, key) => {
+    query[key] = value
+  })
+  // 原始查询串缺失时才回退到 vue-router 解析结果
+  Object.entries(route.query).forEach(([key, value]) => {
+    if (!(key in query) && typeof value === 'string') {
+      query[key] = value
+    }
+  })
+  return query
+}
+
+/**
  * 获取授权信息
  */
 const getConsentInfo = async () => {
   try {
     state.loading = true
-    const res = await findConsentByParameters(route.query)
+    const res = await findConsentByParameters(buildConsentParams())
     if (res.data) {
       state.consentInfo = res.data
       modelValue.value = (res.data.scopes || []).filter((scope: any) => scope.value).map((scope: any) => scope.scopeName)

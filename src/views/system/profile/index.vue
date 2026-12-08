@@ -9,7 +9,7 @@ defineOptions({
   name: 'ProfileIndex',
 })
 
-const { userInfo } = storeToRefs(useUserStore())
+const { userInfo, avatarUrl } = storeToRefs(useUserStore())
 
 /**
  * 可编辑表单数据（进入页面即以当前用户信息初始化）
@@ -72,7 +72,8 @@ const handleReset = () => {
   <div class="xht-layout-body profile-page">
     <!-- 左侧：个人名片 -->
     <div class="profile-card user-select-none">
-      <el-avatar :src="userInfo?.userAvatar || 'https://picsum.photos/100/100'" :size="100" />
+      <!-- 头像加载失败时展示昵称首字，避免出现裂图 -->
+      <el-avatar :src="avatarUrl" :size="100">{{ displayName.slice(0, 1) }}</el-avatar>
       <h2 class="profile-name">{{ displayName }}</h2>
       <el-divider />
       <el-descriptions :column="1" label-width="76px" class="w-full">

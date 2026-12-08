@@ -24,8 +24,9 @@ export function setupPermission() {
       return '/login'
     }
     // 业务路由且本地标记已登录：本地标记不代表后端会话仍有效（如服务端 session 已过期）。
-    // 页面刷新后首次进入业务页时，调用 /token/info 校验会话，失效则清除登录态并跳回登录页
-    if (!sessionChecked) {
+    // 页面刷新后首次进入业务页时，调用 /token/info 校验会话，失效则清除登录态并跳回登录页；
+    // userInfo 为空说明尚未拉取（如退出后在同一 SPA 内重新登录），同样需要重新拉取
+    if (!sessionChecked || !userStore.userInfo) {
       sessionChecked = true
       const sessionValid = await userStore.fetchUserInfo().catch(() => false)
       if (!sessionValid) {

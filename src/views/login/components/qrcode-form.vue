@@ -1,10 +1,9 @@
 <script lang="ts" setup>
-import { onMounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 import { QrCodeStatusType } from '@/service/model/system/login.model'
 import { useUserStore } from '@/stores/modules/user.store'
 import { useRouter } from 'vue-router'
 import { generateQrCode, queryQrCodeByID } from '@/service/api/QrCodeLogin'
-import { useMessage } from '@/hooks/use-message'
 
 defineOptions({
   name: 'QrCodeForm',
@@ -15,6 +14,18 @@ const userStore = useUserStore()
 const qrCodeId = ref<string>()
 const qrCodeImage = ref<string>()
 const qrStatus = ref<QrCodeStatusType>('expired')
+// 轮询定时器句柄，用于登录成功或组件卸载时取消轮询
+let pollTimer: ReturnType<typeof setTimeout> | undefined
+
+/**
+ * 取消二维码轮询定时器
+ */
+const stopPolling = () => {
+  if (pollTimer !== undefined) {
+    clearTimeout(pollTimer)
+    pollTimer = undefined
+  }
+}
 
 /**
  * 生成二维码
@@ -30,6 +41,23 @@ const refreshQrCode = () => {
     })
   }
 }
+
+/**
+ * 处理二维码登录成功：停止轮询、更新登录状态并跳转
+ * @param targetUrl 后端返回的目标跳转地址
+ */
+const handleLoginSuccess = (targetUrl?: string) => {
+  // 登录已确认，立即取消轮询，避免继续请求
+  stopPolling()
+  qrStatus.value = 'confirmed'
+  userStore.changeLoginStatus(true)
+  if (targetUrl) {
+    window.location.href = targetUrl
+  } else {
+    router.push('/')
+  }
+}
+
 /**
  * 根据二维码id轮询二维码信息
  * @param qrCodeId 二维码id
@@ -37,11 +65,16 @@ const refreshQrCode = () => {
 const fetchQrCodeInfo = (qrCodeId: string) => {
   queryQrCodeByID(qrCodeId)
     .then((res) => {
-      const { qrCodeStatus, beforeLoginRequestUri, beforeLoginQueryString } = res.data
+      const { qrCodeStatus, targetUrl } = res.data
+      // confirmed 为登录成功终态，后端已完成认证，前端停止轮询并跳转
+      if (qrCodeStatus === 'confirmed') {
+        handleLoginSuccess(targetUrl)
+        return
+      }
       qrStatus.value = qrCodeStatus
       if (qrCodeStatus === 'waiting' || qrCodeStatus === 'scanned') {
         // 每 3 秒轮询一次，避免请求过于频繁
-        setTimeout(() => fetchQrCodeInfo(qrCodeId), 3000)
+        pollTimer = setTimeout(() => fetchQrCodeInfo(qrCodeId), 3000)
       }
     })
     .catch((err) => {
@@ -51,6 +84,10 @@ const fetchQrCodeInfo = (qrCodeId: string) => {
 onMounted(() => {
   qrStatus.value = 'expired'
   refreshQrCode()
+})
+onUnmounted(() => {
+  // 组件卸载时清理定时器，避免离开登录页后仍继续轮询
+  stopPolling()
 })
 </script>
 

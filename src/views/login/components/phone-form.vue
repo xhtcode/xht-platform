@@ -140,7 +140,8 @@ const submitSmsForm = () => {
           return
         }
         agreement.value = true
-        doSubmitSmsForm()
+        // defineModel 的赋值是异步回传父组件，立即读取仍为旧值，这里显式传入已同意
+        doSubmitSmsForm(true)
       })
       return
     }
@@ -151,15 +152,17 @@ const submitSmsForm = () => {
 /**
  * 协议校验通过后执行的短信登录提交
  */
-const doSubmitSmsForm = () => {
+const doSubmitSmsForm = (agreed: boolean = agreement.value) => {
   // 协议勾选状态随登录请求提交，供后端二次校验
-  formData.agreement = agreement.value
+  formData.agreement = agreed
   loading.value = true
   ssoPhoneLogin(formData)
-    .then(() => {
+    .then((res: any) => {
       userStore.changeLoginStatus(true)
-      if (targetUrl.value) {
-        window.location.href = targetUrl.value
+      // 优先使用后端从 RequestCache 还原的授权请求地址，其次使用显式 target 参数
+      const redirectUrl = res.data?.targetUrl || targetUrl.value
+      if (redirectUrl) {
+        window.location.href = redirectUrl
       } else {
         router.push('/')
       }
