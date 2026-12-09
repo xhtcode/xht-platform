@@ -132,12 +132,6 @@ public class SysMessageInfoDaoImpl extends MapperRepositoryImpl<SysMessageInfoMa
     public Page<SysMessageInfoEntity> findAdminSendPageList(Page<SysMessageInfoEntity> page, SysMessageInfoQuery query) {
         LambdaQueryWrapper<SysMessageInfoEntity> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(SysMessageInfoEntity::getMessageId, query.getMessageId());
-        // @formatter:off
-        queryWrapper.and(
-                condition(query.getKeyWord()), wrapper -> wrapper.or()
-                        .like(SysMessageInfoEntity::getRecipientName, query.getKeyWord())
-        );
-        // @formatter:on
         return page(page, queryWrapper);
     }
 

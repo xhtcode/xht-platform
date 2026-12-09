@@ -92,19 +92,9 @@ public class SysRoleTypeDaoImpl extends MapperRepositoryImpl<SysRoleTypeMapper, 
     @Override
     public Page<SysRoleTypeEntity> findPageList(Page<SysRoleTypeEntity> page, SysRoleTypeQuery query) {
         LambdaQueryWrapper<SysRoleTypeEntity> queryWrapper = new LambdaQueryWrapper<>();
-        if (query.isQuick()) {
-            // @formatter:off
-            queryWrapper.and(condition(query.getKeyWord()), wrapper -> wrapper.or()
-                    .like(SysRoleTypeEntity::getTypeCode, query.getKeyWord())
-                    .or()
-                    .like(SysRoleTypeEntity::getTypeName, query.getKeyWord())
-            );
-            // @formatter:on
-        } else {
-            queryWrapper.like(condition(query.getTypeCode()), SysRoleTypeEntity::getTypeCode, query.getTypeCode());
-            queryWrapper.like(condition(query.getTypeName()), SysRoleTypeEntity::getTypeName, query.getTypeName());
-            queryWrapper.eq(Objects.nonNull(query.getTypeStatus()), SysRoleTypeEntity::getTypeStatus, query.getTypeStatus());
-        }
+        queryWrapper.like(condition(query.getTypeCode()), SysRoleTypeEntity::getTypeCode, query.getTypeCode());
+        queryWrapper.like(condition(query.getTypeName()), SysRoleTypeEntity::getTypeName, query.getTypeName());
+        queryWrapper.eq(Objects.nonNull(query.getTypeStatus()), SysRoleTypeEntity::getTypeStatus, query.getTypeStatus());
         return page(page, queryWrapper);
     }
 

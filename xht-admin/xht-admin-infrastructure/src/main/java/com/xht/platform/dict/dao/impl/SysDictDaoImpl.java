@@ -93,11 +93,6 @@ public class SysDictDaoImpl extends MapperRepositoryImpl<SysDictMapper, SysDictE
     @Override
     public Page<SysDictEntity> findPageList(Page<SysDictEntity> page, SysDictQuery query) {
         LambdaQueryWrapper<SysDictEntity> queryWrapper = new LambdaQueryWrapper<>();
-        queryWrapper.and(condition(query.getKeyWord()), wrapper -> wrapper
-                .like(SysDictEntity::getDictCode, query.getKeyWord())
-                .or()
-                .like(SysDictEntity::getDictName, query.getKeyWord())
-        );
         queryWrapper.like(condition(query.getDictCode()), SysDictEntity::getDictCode, query.getDictCode());
         queryWrapper.like(condition(query.getDictName()), SysDictEntity::getDictName, query.getDictName());
         queryWrapper.eq(condition(query.getStatus()), SysDictEntity::getStatus, query.getStatus());

@@ -42,26 +42,11 @@ public class BLogDaoImpl extends MapperRepositoryImpl<BLogMapper, BLogEntity> im
                 BLogEntity::getExecuteCost,
                 BLogEntity::getExecuteStatus
         );
-        if (query.isQuick()) {
-            // @formatter:off
-            queryWrapper.and(
-                    condition(query.getKeyWord()), wrapper -> wrapper.or()
-                            .like(BLogEntity::getTitle, query.getKeyWord())
-                            .or()
-                            .like(BLogEntity::getTraceId, query.getKeyWord())
-                            .or()
-                            .like(BLogEntity::getLogDesc, query.getKeyWord())
-                            .or()
-                            .like(BLogEntity::getServiceName, query.getKeyWord())
-            );
-            // @formatter:on
-        } else {
-            queryWrapper.like(condition(query.getTitle()), BLogEntity::getTitle, query.getTitle());
-            queryWrapper.like(condition(query.getTraceId()), BLogEntity::getTraceId, query.getTraceId());
-            queryWrapper.like(condition(query.getLogDesc()), BLogEntity::getLogDesc, query.getLogDesc());
-            queryWrapper.like(condition(query.getServiceName()), BLogEntity::getServiceName, query.getServiceName());
-            queryWrapper.eq(condition(query.getExecuteStatus()), BLogEntity::getExecuteStatus, query.getExecuteStatus());
-        }
+        queryWrapper.like(condition(query.getTitle()), BLogEntity::getTitle, query.getTitle());
+        queryWrapper.like(condition(query.getTraceId()), BLogEntity::getTraceId, query.getTraceId());
+        queryWrapper.like(condition(query.getLogDesc()), BLogEntity::getLogDesc, query.getLogDesc());
+        queryWrapper.like(condition(query.getServiceName()), BLogEntity::getServiceName, query.getServiceName());
+        queryWrapper.eq(condition(query.getExecuteStatus()), BLogEntity::getExecuteStatus, query.getExecuteStatus());
         return page(page, queryWrapper);
     }
 

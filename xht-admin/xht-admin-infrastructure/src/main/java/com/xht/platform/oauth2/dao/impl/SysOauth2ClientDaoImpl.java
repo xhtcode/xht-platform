@@ -111,19 +111,8 @@ public class SysOauth2ClientDaoImpl extends MapperRepositoryImpl<SysOauth2Client
                 SysOauth2ClientEntity::getRemark
         );
         // @formatter:on
-        if (query.isQuick()) {
-            // @formatter:off
-            queryWrapper.and(
-                    condition(query.getKeyWord()), wrapper -> wrapper.or()
-                            .like(SysOauth2ClientEntity::getClientId, query.getKeyWord())
-                            .or()
-                            .like(SysOauth2ClientEntity::getClientName, query.getKeyWord())
-            );
-            // @formatter:on
-        } else {
-            queryWrapper.like(condition(query.getClientId()), SysOauth2ClientEntity::getClientId, query.getClientId());
-            queryWrapper.like(condition(query.getClientName()), SysOauth2ClientEntity::getClientName, query.getClientName());
-        }
+        queryWrapper.like(condition(query.getClientId()), SysOauth2ClientEntity::getClientId, query.getClientId());
+        queryWrapper.like(condition(query.getClientName()), SysOauth2ClientEntity::getClientName, query.getClientName());
         return page(page, queryWrapper);
     }
 

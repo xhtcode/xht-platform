@@ -84,23 +84,10 @@ public class SysDictItemDaoImpl extends MapperRepositoryImpl<SysDictItemMapper, 
     @Override
     public Page<SysDictItemEntity> findPageList(Page<SysDictItemEntity> page, SysDictItemQuery query) {
         LambdaQueryWrapper<SysDictItemEntity> queryWrapper = new LambdaQueryWrapper<>();
-        if (query.isQuick()) {
-            // @formatter:off
-            queryWrapper
-                    .and(condition(query.getKeyWord()), wrapper -> wrapper
-                            .like(SysDictItemEntity::getDictCode, query.getKeyWord())
-                            .or()
-                            .like(SysDictItemEntity::getItemLabel, query.getKeyWord())
-                            .or()
-                            .like(SysDictItemEntity::getItemValue, query.getKeyWord())
-                    );
-            // @formatter:on
-        } else {
-            queryWrapper.like(condition(query.getDictCode()), SysDictItemEntity::getDictCode, query.getDictCode());
-            queryWrapper.like(condition(query.getItemLabel()), SysDictItemEntity::getItemLabel, query.getItemLabel());
-            queryWrapper.like(condition(query.getItemValue()), SysDictItemEntity::getItemValue, query.getItemValue());
-            queryWrapper.eq(condition(query.getStatus()), SysDictItemEntity::getStatus, query.getStatus());
-        }
+        queryWrapper.like(condition(query.getDictCode()), SysDictItemEntity::getDictCode, query.getDictCode());
+        queryWrapper.like(condition(query.getItemLabel()), SysDictItemEntity::getItemLabel, query.getItemLabel());
+        queryWrapper.like(condition(query.getItemValue()), SysDictItemEntity::getItemValue, query.getItemValue());
+        queryWrapper.eq(condition(query.getStatus()), SysDictItemEntity::getStatus, query.getStatus());
         queryWrapper.eq(condition(query.getDictId()), SysDictItemEntity::getDictId, query.getDictId());
         return page(page, queryWrapper);
     }

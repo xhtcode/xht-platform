@@ -40,18 +40,9 @@ public class SysFileDaoImpl extends MapperRepositoryImpl<SysFileMapper, SysFileE
     @Override
     public Page<SysFileEntity> findPageList(Page<SysFileEntity> page, SysFileQuery query) {
         LambdaQueryWrapper<SysFileEntity> wrapper = new LambdaQueryWrapper<>();
-        // 关键字模糊匹配文件原始名称、文件存储key与文件存储名称
-        wrapper.and(condition(query.getKeyWord()), queryWrapper -> queryWrapper
-                .like(SysFileEntity::getFileOriginalName, query.getKeyWord())
-                .or()
-                .like(SysFileEntity::getFileStorageKey, query.getKeyWord())
-                .or()
-                .like(SysFileEntity::getFileStorageName, query.getKeyWord())
-        );
         wrapper.like(condition(query.getFileStorageName()), SysFileEntity::getFileStorageName, query.getFileStorageName());
         wrapper.eq(condition(query.getFileStorageKey()), SysFileEntity::getFileStorageKey, query.getFileStorageKey());
         wrapper.eq(Objects.nonNull(query.getFileStatus()), SysFileEntity::getFileStatus, query.getFileStatus());
-        // @formatter:on
         return page(page, wrapper);
     }
 

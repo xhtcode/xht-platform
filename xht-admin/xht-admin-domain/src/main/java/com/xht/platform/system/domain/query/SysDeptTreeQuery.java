@@ -15,12 +15,6 @@ import lombok.Data;
 public class SysDeptTreeQuery extends BasicQuery {
 
     /**
-     * 关键字
-     */
-    @Schema(name = "keyWord", description = "关键字")
-    private String keyWord;
-
-    /**
      * 父部门id
      */
     @Schema(description = "父部门ID")

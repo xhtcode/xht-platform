@@ -17,15 +17,17 @@ public enum Oauth2ClientAutoApproveEnum implements XhtEnum<Integer> {
     /**
      * 停用
      */
-    NO(0),
+    NO(0, false),
     /**
      * 正常
      */
-    YES(1),
+    YES(1, true),
     ;
 
     @JsonValue
     private final Integer value;
+
+    private final Boolean autoApprove;
 
     public static Oauth2ClientAutoApproveEnum of(Integer code) {
         for (Oauth2ClientAutoApproveEnum value : values()) {
@@ -35,4 +37,5 @@ public enum Oauth2ClientAutoApproveEnum implements XhtEnum<Integer> {
         }
         return null;
     }
+
 }

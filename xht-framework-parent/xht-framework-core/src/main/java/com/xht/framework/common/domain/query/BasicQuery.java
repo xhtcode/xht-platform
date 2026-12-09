@@ -22,18 +22,6 @@ public abstract class BasicQuery implements XhtQuery, XhtRequest, Serializable {
     private static final long serialVersionUID = 1L;
 
     /**
-     * 是否快速查询
-     */
-    @Schema(name = "quick", description = "是否快速查询")
-    private boolean quick;
-
-    /**
-     * 关键字
-     */
-    @Schema(name = "keyWord", description = "关键字")
-    private String keyWord;
-
-    /**
      * 正序排序的字段名
      */
     @Schema(name = "ascName", description = "正序排序的字段名")

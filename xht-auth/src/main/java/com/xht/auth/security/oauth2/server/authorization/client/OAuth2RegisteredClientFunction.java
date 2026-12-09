@@ -66,7 +66,7 @@ class OAuth2RegisteredClientFunction implements Function<Oauth2ClientDTO, Regist
                 .authorizationGrantTypes((authorizationGrantTypes) -> authorizationGrantTypes
                         .addAll(formatAuthorizationGrantTypes(clientDTO.getAuthorizationGrantTypes())))
                 .clientSettings(ClientSettings.builder()
-                        .requireAuthorizationConsent(true)
+                        .requireAuthorizationConsent(clientDTO.getAutoApprove().getAutoApprove())
                         .build())
                 .tokenSettings(tokenSettings(clientDTO));
         return registeredClientBuilder.build();

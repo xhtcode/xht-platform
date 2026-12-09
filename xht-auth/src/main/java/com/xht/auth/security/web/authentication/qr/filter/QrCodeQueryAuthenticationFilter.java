@@ -5,15 +5,14 @@ import com.xht.auth.security.web.authentication.qr.domain.response.QrCodeLoginFe
 import com.xht.auth.security.web.authentication.qr.enums.QrCodeStatusEnum;
 import com.xht.auth.security.web.authentication.qr.exception.QyLoginException;
 import com.xht.framework.common.domain.R;
-import com.xht.framework.utils.ServletUtils;
 import com.xht.framework.security.core.userdetails.BasicUserDetails;
+import com.xht.framework.utils.ServletUtils;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.core.log.LogMessage;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -50,7 +49,7 @@ public class QrCodeQueryAuthenticationFilter extends QrCodeAbstractAuthenticatio
     @Override
     protected void doFilter(HttpServletRequest request, HttpServletResponse response, FilterChain chain) throws ServletException, IOException {
         String username = "测试";
-        this.logger.debug(LogMessage.format("Creating new persistent login for user %s", username));
+        log.debug("Creating new persistent login for user {}", username);
         String qrCodeId = request.getParameter("qrCodeId");
         try {
             QrCodeInfo qrCodeInfo = qrDataManager.getQrCodeInfo(qrCodeId).orElse(null);

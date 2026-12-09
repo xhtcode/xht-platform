@@ -61,20 +61,9 @@ public class SysMessageDaoImpl extends MapperRepositoryImpl<SysMessageMapper, Sy
                 SysMessageEntity::getUpdateBy
         );
         // @formatter:on
-        if (query.isQuick()) {
-            // @formatter:off
-            queryWrapper.and(
-                    condition(query.getKeyWord()), wrapper -> wrapper.or()
-                            .like(SysMessageEntity::getSenderName, query.getKeyWord())
-                            .or()
-                            .like(SysMessageEntity::getMessageTitle, query.getKeyWord())
-            );
-            // @formatter:on
-        } else {
-            queryWrapper.like(condition(query.getSenderName()), SysMessageEntity::getSenderName, query.getSenderName());
-            queryWrapper.eq(condition(query.getMessageType()), SysMessageEntity::getMessageType, query.getMessageType());
-            queryWrapper.like(condition(query.getMessageTitle()), SysMessageEntity::getMessageTitle, query.getMessageTitle());
-        }
+        queryWrapper.like(condition(query.getSenderName()), SysMessageEntity::getSenderName, query.getSenderName());
+        queryWrapper.eq(condition(query.getMessageType()), SysMessageEntity::getMessageType, query.getMessageType());
+        queryWrapper.like(condition(query.getMessageTitle()), SysMessageEntity::getMessageTitle, query.getMessageTitle());
         return page(page, queryWrapper);
     }
 
