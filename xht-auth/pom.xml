@@ -16,7 +16,7 @@
 
     <properties>
         <!-- 前端工程目录：与后端仓库同级，构建单 jar 时用于集成前端产物 -->
-        <frontend.dir>${project.basedir}/../../xht-platform-auth-ui</frontend.dir>
+        <frontend.dir>${project.basedir}/../xht-auth-ui</frontend.dir>
     </properties>
 
     <dependencies>
@@ -100,11 +100,34 @@
             <id>frontend-bundle</id>
             <activation>
                 <file>
-                    <exists>${project.basedir}/../../xht-platform-auth-ui/package.json</exists>
+                    <exists>${project.basedir}/../xht-auth-ui/package.json</exists>
                 </file>
             </activation>
             <build>
                 <plugins>
+                    <!-- 清理上一次构建残留的 target/classes/static：
+                         前端产物结构变化（如分目录）后，process-resources 只覆盖不删除，
+                         不清理会把旧结构文件一并打进 jar -->
+                    <plugin>
+                        <artifactId>maven-clean-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>clean-stale-frontend-assets</id>
+                                <phase>generate-resources</phase>
+                                <goals>
+                                    <goal>clean</goal>
+                                </goals>
+                                <configuration>
+                                    <excludeDefaultDirectories>true</excludeDefaultDirectories>
+                                    <filesets>
+                                        <fileset>
+                                            <directory>${project.build.outputDirectory}/static</directory>
+                                        </fileset>
+                                    </filesets>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
                     <plugin>
                         <groupId>org.codehaus.mojo</groupId>
                         <artifactId>exec-maven-plugin</artifactId>
