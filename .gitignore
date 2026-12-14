@@ -64,3 +64,6 @@ xht-logs/
 /.lingma/
 /.workbuddy/
 /data/file/
+
+### 前端构建产物（单 jar 模式下由 xht-auth 同源托管，构建时生成） ###
+/xht-auth/src/main/resources/static/

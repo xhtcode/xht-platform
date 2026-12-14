@@ -35,11 +35,6 @@ public class XhtOauth2Properties {
     public static class AuthorizationServer {
 
         /**
-         * 登录页
-         */
-        private String loginPage;
-
-        /**
          * 退出登录地址
          */
         private String logoutUrl;
@@ -53,11 +48,6 @@ public class XhtOauth2Properties {
          * 手机号登录地址
          */
         private String phoneLoginUrl;
-
-        /**
-         * 授权页面
-         */
-        private String consentPage;
 
     }
 

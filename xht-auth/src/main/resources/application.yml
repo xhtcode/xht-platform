@@ -88,6 +88,18 @@ xht:
         - /sso/phoneLogin
         - /sso/unLogin
         - /qrcode/query
+        # 单 jar 部署：前端构建产物与 history 路由由本服务托管，须允许匿名访问
+        # 根路径 / 不放行：未认证访问会 302 到 /login，符合 SSO 入口语义
+        - /index.html
+        - /assets/**
+        - /login
+        - /register
+        - /consent
+        - /applications
+        - /login-log
+        - /profile
+        - /social
+        - /password
     xss:
       enable: true
     header:
@@ -102,15 +114,17 @@ xht:
       pass-word: 123456
     issuer: http://www.xht.sso.com:9000
     authorization-server:
-      login-page: http://www.xht.sso.com:5173
+      # 登录页路径由 AuthorizationConstant.LOGIN_PAGE_URL_PATH 统一管理（相对路径 /login），
+      # 安全链的 IdpAuthenticationEntryPoint 直接使用该常量，此处不再单独配置
       logout-url: /sso/logout
       form-login-url: /sso/unLogin
       phone-login-url: /sso/phoneLogin
-      consent-page: /sso/confirm_access
+      # 授权确认页路径由 AuthorizationConstant.CONSENT_PAGE_URL_PATH 统一管理（相对路径 /consent，
+      # 与前端路由一致），OAuth2AuthorizationServerCustomizer 直接使用该常量，此处不再单独配置
     allowed-origins:
-      - www.xht.sso.com
-      - http://localhost:5173
-      - http://127.0.0.1:5173
+      - http://www.xht.sso.com:9000
+      - http://localhost:9000
+      - http://127.0.0.1:9000
 mybatis-plus:
   configuration:
     default-executor-type: batch

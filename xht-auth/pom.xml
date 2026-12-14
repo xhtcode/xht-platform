@@ -14,6 +14,11 @@
     <packaging>jar</packaging>
     <description>xht-auth 认证模块</description>
 
+    <properties>
+        <!-- 前端工程目录：与后端仓库同级，构建单 jar 时用于集成前端产物 -->
+        <frontend.dir>${project.basedir}/../../xht-platform-auth-ui</frontend.dir>
+    </properties>
+
     <dependencies>
         <dependency>
             <groupId>com.google.zxing</groupId>
@@ -87,4 +92,46 @@
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <!-- 单 jar 构建：前端产物内置到 classpath:/static，由认证服务同源托管 -->
+        <!-- 仅在检测到前端工程时激活，前端仓库缺失时自动跳过，不影响后端单独构建 -->
+        <profile>
+            <id>frontend-bundle</id>
+            <activation>
+                <file>
+                    <exists>${project.basedir}/../../xht-platform-auth-ui/package.json</exists>
+                </file>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
+                        <version>3.1.0</version>
+                        <executions>
+                            <!-- 在 process-resources 之前完成前端构建，产物写入 src/main/resources/static -->
+                            <execution>
+                                <id>build-frontend</id>
+                                <phase>generate-resources</phase>
+                                <goals>
+                                    <goal>exec</goal>
+                                </goals>
+                                <configuration>
+                                    <workingDirectory>${frontend.dir}</workingDirectory>
+                                    <executable>node</executable>
+                                    <arguments>
+                                        <argument>node_modules/vite/bin/vite.js</argument>
+                                        <argument>build</argument>
+                                        <argument>--mode</argument>
+                                        <argument>jar</argument>
+                                    </arguments>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>
