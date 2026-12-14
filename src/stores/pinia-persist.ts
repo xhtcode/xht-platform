@@ -10,8 +10,8 @@ import type { PersistenceOptions } from 'pinia-plugin-persistedstate'
 const pInIaPersistConfig = (key: string, pick?: string[]) => {
   const persist: PersistenceOptions = {
     key: `xht_${key}`,
-    //storage: window.localStorage,
-    storage: window.sessionStorage,
+    storage: window.localStorage,
+    // storage: window.sessionStorage,
     debug: false,
     pick: pick,
   }

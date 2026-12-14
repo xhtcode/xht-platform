@@ -120,7 +120,7 @@ const doSubmitPasswordForm = (agreed: boolean = agreement.value) => {
     </el-form-item>
     <div class="mb-[14px] flex items-center justify-between">
       <el-checkbox v-model="formData.rememberMe" size="default">记住我</el-checkbox>
-      <el-link class="text-[13px]" :underline="false">忘记密码？</el-link>
+      <el-link class="text-[13px]" underline="never">忘记密码？</el-link>
     </div>
     <el-button
       type="primary"

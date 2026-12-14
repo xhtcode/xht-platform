@@ -102,7 +102,7 @@ const goRegister = () => {
         <section class="right-panel box-border flex flex-1 flex-col p-[20px_40px]">
           <div class="mb-5 flex items-start justify-between">
             <h1 class="m-0 text-[28px] text-[#1f2d3d] font-700 tracking-[2px]">欢迎登录</h1>
-            <el-link class="mt-1 text-[13px]" type="primary" :underline="false" @click="goRegister">去注册</el-link>
+            <el-link class="mt-1 text-[13px]" type="primary" underline="never" @click="goRegister">去注册</el-link>
           </div>
 
           <!-- 登录方式切换：账号密码 / 短信登录 -->
@@ -127,9 +127,9 @@ const goRegister = () => {
             <div class="agreement-row mt-[2px] flex-center">
               <el-checkbox v-model="agreement" size="small">
                 <span class="agreement-text text-[12px] text-[#8a94a6]">已阅读并同意</span>
-                <el-link class="agreement-link align-baseline text-[12px]" type="primary" :underline="false">《服务协议》</el-link>
+                <el-link class="agreement-link align-baseline text-[12px]" type="primary" underline="never">《服务协议》</el-link>
                 <span class="agreement-text text-[12px] text-[#8a94a6]">和</span>
-                <el-link class="agreement-link align-baseline text-[12px]" type="primary" :underline="false">《隐私政策》</el-link>
+                <el-link class="agreement-link align-baseline text-[12px]" type="primary" underline="never">《隐私政策》</el-link>
               </el-checkbox>
             </div>
 

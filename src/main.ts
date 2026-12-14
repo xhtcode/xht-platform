@@ -13,7 +13,7 @@ import { setupPermission } from '@/plugin/permission'
 
 setupPermission()
 const app = createApp(App)
-setupStore(app)
 app.use(router)
+setupStore(app)
 
 app.mount('#app')
