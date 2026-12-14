@@ -13,7 +13,6 @@
     "build:dev": "vite build --mode development",
     "build:test": "vite build --mode test",
     "build:prod": "vite build --mode production",
-    "build:jar": "vite build --mode jar",
     "type-check": "vue-tsc --build",
     "preview": "vite preview",
     "lint": "run-s \"lint:*\"",

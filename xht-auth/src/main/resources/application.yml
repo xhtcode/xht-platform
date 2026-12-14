@@ -9,7 +9,7 @@ spring:
       namespace: xht:sso
       repository-type: default
   profiles:
-    active: @profiles.active@
+    active: @profiles.active@,@frontend.bundle@
   application:
     name: xht-auth
   security:
@@ -76,7 +76,7 @@ xht:
     # 登录失败锁定策略：按「失败次数-锁定时长（分钟）」映射锁定账号
     login-lock:
       enable: true
-      lock-minutes-map:          # key=第几次失败，value=锁定时长（分钟）
+      lock-minutes-map: # key=第几次失败，value=锁定时长（分钟）
         5: 10                    # 第5次失败锁10分钟
         6: 11                    # 第6次失败锁11分钟
         7: 12                    # 第7次失败锁12分钟，未配置的更多次数按已配置的最大档位封顶
@@ -88,18 +88,9 @@ xht:
         - /sso/phoneLogin
         - /sso/unLogin
         - /qrcode/query
-        # 单 jar 部署：前端构建产物与 history 路由由本服务托管，须允许匿名访问
-        # 根路径 / 不放行：未认证访问会 302 到 /login，符合 SSO 入口语义
-        - /index.html
         - /assets/**
+        - /index.html
         - /login
-        - /register
-        - /consent
-        - /applications
-        - /login-log
-        - /profile
-        - /social
-        - /password
     xss:
       enable: true
     header:

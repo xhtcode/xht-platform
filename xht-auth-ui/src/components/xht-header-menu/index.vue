@@ -22,34 +22,22 @@ const activeMenu = computed(() => (route.path === '/applications' ? '/' : route.
       <el-icon><Grid /></el-icon>
       <span>我的应用</span>
     </el-menu-item>
-    <el-sub-menu index="personal-center">
-      <template #title>
-        <el-icon><User /></el-icon>
-        <span>个人中心</span>
-      </template>
-      <el-menu-item index="/profile">
-        <el-icon><Document /></el-icon>
-        <span>我的资料</span>
-      </el-menu-item>
-      <el-menu-item index="/password">
-        <el-icon><Lock /></el-icon>
-        <span>密码修改</span>
-      </el-menu-item>
-      <el-menu-item index="/social">
-        <el-icon><Link /></el-icon>
-        <span>社交关联</span>
-      </el-menu-item>
-    </el-sub-menu>
-    <el-sub-menu index="audit">
-      <template #title>
-        <el-icon><Monitor /></el-icon>
-        <span>审计</span>
-      </template>
-      <el-menu-item index="/login-log">
-        <el-icon><Tickets /></el-icon>
-        <span>登录日志</span>
-      </el-menu-item>
-    </el-sub-menu>
+    <el-menu-item index="/profile">
+      <el-icon><Document /></el-icon>
+      <span>我的资料</span>
+    </el-menu-item>
+    <el-menu-item index="/password">
+      <el-icon><Lock /></el-icon>
+      <span>密码修改</span>
+    </el-menu-item>
+    <el-menu-item index="/social">
+      <el-icon><Link /></el-icon>
+      <span>第三方应用</span>
+    </el-menu-item>
+    <el-menu-item index="/login-log">
+      <el-icon><Tickets /></el-icon>
+      <span>登录日志</span>
+    </el-menu-item>
   </el-menu>
 </template>
 

@@ -33,7 +33,7 @@ export const useUserStore = defineStore(
       if (!avatar) {
         return ''
       }
-      return /^https?:\/\//i.test(avatar) ? avatar : `${fileBaseUrl}${avatar}`
+      return avatar
     })
 
     /**

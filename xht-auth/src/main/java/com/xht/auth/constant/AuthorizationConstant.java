@@ -10,6 +10,16 @@ import org.springframework.security.oauth2.core.endpoint.OAuth2ParameterNames;
 public interface AuthorizationConstant {
 
     /**
+     * 前端构建产物随 jar 无需内置到 classpath:/static
+     */
+    String FRONTEND_NO_BUNDLE = "frontend-no-bundle";
+
+    /**
+     * 前端构建产物随 jar 内置到 classpath:/static
+     */
+    String FRONTEND_BUNDLE = "frontend-bundle";
+
+    /**
      * 登录页 地址
      */
     String LOGIN_PAGE_URL_PATH = "/login";

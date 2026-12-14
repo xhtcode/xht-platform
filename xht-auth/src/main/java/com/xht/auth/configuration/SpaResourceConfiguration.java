@@ -1,7 +1,10 @@
 package com.xht.auth.configuration;
 
+import com.xht.auth.constant.AuthorizationConstant;
+import com.xht.auth.filter.SpaHistoryFallbackFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
 
 /**
  * 单 jar 部署下的前端静态资源托管配置
@@ -11,6 +14,7 @@ import org.springframework.context.annotation.Configuration;
  *
  * @author xht
  */
+@Profile(AuthorizationConstant.FRONTEND_BUNDLE)
 @Configuration(proxyBeanMethods = false)
 public class SpaResourceConfiguration {
 
@@ -23,4 +27,5 @@ public class SpaResourceConfiguration {
     public SpaHistoryFallbackFilter spaHistoryFallbackFilter() {
         return new SpaHistoryFallbackFilter();
     }
+
 }

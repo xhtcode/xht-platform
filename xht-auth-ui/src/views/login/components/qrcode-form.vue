@@ -83,7 +83,7 @@ const fetchQrCodeInfo = (qrCodeId: string) => {
 }
 onMounted(() => {
   qrStatus.value = 'expired'
- // refreshQrCode()
+  // refreshQrCode()
 })
 onUnmounted(() => {
   // 组件卸载时清理定时器，避免离开登录页后仍继续轮询

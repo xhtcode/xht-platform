@@ -17,6 +17,7 @@
     <properties>
         <!-- 前端工程目录：与后端仓库同级，构建单 jar 时用于集成前端产物 -->
         <frontend.dir>${project.basedir}/../xht-auth-ui</frontend.dir>
+        <frontend.bundle>frontend-no-bundle</frontend.bundle>
     </properties>
 
     <dependencies>
@@ -98,6 +99,9 @@
         <!-- 仅在检测到前端工程时激活，前端仓库缺失时自动跳过，不影响后端单独构建 -->
         <profile>
             <id>frontend-bundle</id>
+            <properties>
+                <frontend.bundle>frontend-bundle</frontend.bundle>
+            </properties>
             <activation>
                 <file>
                     <exists>${project.basedir}/../xht-auth-ui/package.json</exists>
@@ -147,7 +151,7 @@
                                         <argument>node_modules/vite/bin/vite.js</argument>
                                         <argument>build</argument>
                                         <argument>--mode</argument>
-                                        <argument>jar</argument>
+                                        <argument>production</argument>
                                     </arguments>
                                 </configuration>
                             </execution>
