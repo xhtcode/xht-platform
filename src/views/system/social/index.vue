@@ -8,4 +8,4 @@ defineOptions({
   <div class="xht-layout-body">SocialIndex</div>
 </template>
 
-<style scoped></style>
+<style lang="scss" scoped></style>

@@ -1,9 +1,7 @@
-import '@/assets/main.css'
+import '@/styles/index.scss'
 import 'element-plus/theme-chalk/dark/css-vars.css'
 import 'virtual:uno.css'
 import '@unocss/reset/normalize.css'
-import 'animate.css/animate.min.css'
-import '@/styles/index.scss'
 import { createApp } from 'vue'
 import { setupStore } from '@/stores'
 

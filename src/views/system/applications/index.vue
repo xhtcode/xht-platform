@@ -8,4 +8,4 @@ defineOptions({
   <div class="xht-layout-body">ApplicationsIndex</div>
 </template>
 
-<style scoped></style>
+<style lang="scss" scoped></style>

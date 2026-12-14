@@ -53,4 +53,4 @@ const activeMenu = computed(() => (route.path === '/applications' ? '/' : route.
   </el-menu>
 </template>
 
-<style scoped></style>
+<style lang="scss" scoped></style>

@@ -13,9 +13,21 @@ interface ImportMetaEnv {
    */
   VITE_BASE_API: string
   /**
+   * 认证服务地址(OAuth2 授权端点与 SSO 接口，直连认证服务)
+   */
+  VITE_AUTH_API: string
+  /**
+   * 网关地址(业务服务统一入口)
+   */
+  VITE_GATEWAY_API: string
+  /**
    * 文件资源基础地址(头像等静态资源由管理服务提供)
    */
   VITE_FILE_BASE_URL: string
+  /**
+   * 构建产物输出目录(单 jar 模式下指向后端静态资源目录)
+   */
+  VITE_OUT_DIR: string
 }
 
 export interface ImportMeta {

@@ -107,7 +107,7 @@ const handleReset = () => {
   </div>
 </template>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 .profile-page {
   display: flex;
   gap: 16px;

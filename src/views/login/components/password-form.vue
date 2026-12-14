@@ -133,7 +133,7 @@ const doSubmitPasswordForm = (agreed: boolean = agreement.value) => {
   </el-form>
 </template>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 /* 深度穿透：调整 Element Plus 表单项间距，unocss 无法表达 */
 :deep(.el-form-item--large) {
   margin-bottom: 18px !important;

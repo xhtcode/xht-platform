@@ -3,7 +3,11 @@ import request from '@/utils/request'
 import type { CaptchaResponseType, LoginLogResponseType, RegisterRequestType, SendSmsRequestType } from '@/service/model/api.model'
 import { LoginPassWordFromModel, LoginPhoneFromModel } from '@/service/model/system/login.model'
 
-const baseURL = '/api'
+/**
+ * 接口基础路径
+ * 取值来自环境变量：开发/测试经 Vite 代理（/api），单 jar 部署为空串（同源直连）
+ */
+const baseURL = import.meta.env.VITE_BASE_API
 
 enum Api {
   GENERATE_CAPTCHA = '/sso/login/captcha',
@@ -14,7 +18,7 @@ enum Api {
   SMS_LOGIN = '/sso/phoneLogin',
   TOKEN_USER_INFO = '/token/info',
   TOKEN_LOGIN_LOG = '/token/login_log',
-  CONFIRM_ACCESS = '/oauth2/authorization/consent/info',
+  CONFIRM_ACCESS = '/consent/info',
 }
 
 /**
@@ -145,13 +149,5 @@ export const submitOauth2Authorize = (data: FormData) => {
     baseURL: baseURL,
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     data,
-  })
-}
-
-export const gateWayToken = () => {
-  return request({
-    method: 'get',
-    url: '/admin/get/token',
-    baseURL: 'gateway',
   })
 }
