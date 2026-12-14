@@ -23,7 +23,7 @@ import java.util.Collections;
 @Slf4j
 @Component
 @RequiredArgsConstructor
-public class IdpUserDetailsService extends BasicUserDetailsService {
+public class XhtUserDetailsService extends BasicUserDetailsService {
 
     private final IdpAccountDao idpAccountDao;
 
