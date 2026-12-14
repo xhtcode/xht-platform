@@ -1,7 +1,7 @@
 package com.xht.auth.security.oauth2.server.authorization;
 
-import com.xht.auth.consent.dao.ISysOauth2AuthorizationConsentDao;
-import com.xht.auth.consent.entity.SysOauth2AuthorizationConsentEntity;
+import com.xht.auth.authentication.dao.IdpAuthorizationConsentDao;
+import com.xht.auth.authentication.entity.IdpAuthorizationConsentEntity;
 import com.xht.auth.security.oauth2.server.authorization.client.Oauth2RegisteredClientRepository;
 import com.xht.framework.utils.CollectionUtils;
 import lombok.extern.slf4j.Slf4j;
@@ -29,13 +29,13 @@ import java.util.Set;
 @Service
 public class MyBatisOAuth2AuthorizationConsentService implements OAuth2AuthorizationConsentService {
 
-    private final ISysOauth2AuthorizationConsentDao iSysOauth2AuthorizationConsentDao;
+    private final IdpAuthorizationConsentDao idpAuthorizationConsentDao;
 
     private final Oauth2RegisteredClientRepository oauth2RegisteredClientRepository;
 
 
-    public MyBatisOAuth2AuthorizationConsentService(ISysOauth2AuthorizationConsentDao iSysOauth2AuthorizationConsentDao, Oauth2RegisteredClientRepository oauth2RegisteredClientRepository) {
-        this.iSysOauth2AuthorizationConsentDao = iSysOauth2AuthorizationConsentDao;
+    public MyBatisOAuth2AuthorizationConsentService(IdpAuthorizationConsentDao idpAuthorizationConsentDao, Oauth2RegisteredClientRepository oauth2RegisteredClientRepository) {
+        this.idpAuthorizationConsentDao = idpAuthorizationConsentDao;
         this.oauth2RegisteredClientRepository = oauth2RegisteredClientRepository;
     }
 
@@ -48,7 +48,7 @@ public class MyBatisOAuth2AuthorizationConsentService implements OAuth2Authoriza
     @Transactional(rollbackFor = Exception.class)
     public void save(OAuth2AuthorizationConsent authorizationConsent) {
         Assert.notNull(authorizationConsent, "授权确认信息 不能是空的");
-        SysOauth2AuthorizationConsentEntity entity = new SysOauth2AuthorizationConsentEntity();
+        IdpAuthorizationConsentEntity entity = new IdpAuthorizationConsentEntity();
         String registeredClientId = authorizationConsent.getRegisteredClientId();
         RegisteredClient registeredClient = oauth2RegisteredClientRepository.findByClientId(registeredClientId);
         entity.setRegisteredClientId(registeredClientId);
@@ -64,7 +64,7 @@ public class MyBatisOAuth2AuthorizationConsentService implements OAuth2Authoriza
             }
         }
         entity.setAuthorities(dbAuthorities);
-        iSysOauth2AuthorizationConsentDao.save(entity);
+        idpAuthorizationConsentDao.save(entity);
     }
 
     /**
@@ -76,7 +76,7 @@ public class MyBatisOAuth2AuthorizationConsentService implements OAuth2Authoriza
     @Transactional(rollbackFor = Exception.class)
     public void remove(OAuth2AuthorizationConsent authorizationConsent) {
         Assert.notNull(authorizationConsent, "授权确认信息 不能是空的");
-        iSysOauth2AuthorizationConsentDao.removeByRegisteredClientIdAndPrincipalName(
+        idpAuthorizationConsentDao.removeByRegisteredClientIdAndPrincipalName(
                 authorizationConsent.getRegisteredClientId(), authorizationConsent.getPrincipalName());
     }
 
@@ -92,10 +92,10 @@ public class MyBatisOAuth2AuthorizationConsentService implements OAuth2Authoriza
     public OAuth2AuthorizationConsent findById(String registeredClientId, String principalName) {
         Assert.hasText(registeredClientId, "客户端的id 不能是空的");
         Assert.hasText(principalName, "主体名称 不能是空的");
-        List<SysOauth2AuthorizationConsentEntity> entityList = iSysOauth2AuthorizationConsentDao
+        List<IdpAuthorizationConsentEntity> entityList = idpAuthorizationConsentDao
                 .findByRegisteredClientIdAndPrincipalName(registeredClientId, principalName);
         if (!CollectionUtils.isEmpty(entityList)) {
-            SysOauth2AuthorizationConsentEntity entity = entityList.get(0);
+            IdpAuthorizationConsentEntity entity = entityList.get(0);
             OAuth2AuthorizationConsent.Builder builder = OAuth2AuthorizationConsent.withId(entity.getRegisteredClientId(), entity.getPrincipalName());
             Set<String> authorities = entity.getAuthorities();
             if (!CollectionUtils.isEmpty(authorities)) {

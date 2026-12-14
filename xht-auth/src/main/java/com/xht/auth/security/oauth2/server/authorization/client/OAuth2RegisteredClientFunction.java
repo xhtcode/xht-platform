@@ -1,6 +1,6 @@
 package com.xht.auth.security.oauth2.server.authorization.client;
 
-import com.xht.auth.authentication.domain.dto.Oauth2ClientDTO;
+import com.xht.auth.authentication.entity.IdpRegisteredClientEntity;
 import org.springframework.security.oauth2.core.AuthorizationGrantType;
 import org.springframework.security.oauth2.core.ClientAuthenticationMethod;
 import org.springframework.security.oauth2.server.authorization.client.RegisteredClient;
@@ -22,7 +22,7 @@ import java.util.stream.Collectors;
  *
  * @author xht
  */
-class OAuth2RegisteredClientFunction implements Function<Oauth2ClientDTO, RegisteredClient> {
+class OAuth2RegisteredClientFunction implements Function<IdpRegisteredClientEntity, RegisteredClient> {
 
     /**
      * 根据客户端认证方法字符串解析并返回对应的ClientAuthenticationMethod对象
@@ -45,30 +45,30 @@ class OAuth2RegisteredClientFunction implements Function<Oauth2ClientDTO, Regist
     /**
      * 根据SysOauth2ClientResponse对象构建RegisteredClient对象
      *
-     * @param clientDTO SysOauth2ClientResponse对象，包含OAuth2客户端信息
+     * @param clientEntity SysOauth2ClientResponse对象，包含OAuth2客户端信息
      * @return RegisteredClient对象，表示已注册的OAuth2客户端
      */
     @Override
-    public RegisteredClient apply(Oauth2ClientDTO clientDTO) {
-        RegisteredClient.Builder registeredClientBuilder = RegisteredClient.withId(String.valueOf(clientDTO.getClientId()))
-                .clientId(clientDTO.getClientId()).clientSecret(clientDTO.getClientSecret())
-                .clientIdIssuedAt(convertToInstant(clientDTO.getClientIdIssuedAt()))
-                .clientSecretExpiresAt(convertToInstant(clientDTO.getClientSecretExpiresAt()))
-                .clientName(clientDTO.getClientName())
+    public RegisteredClient apply(IdpRegisteredClientEntity clientEntity) {
+        RegisteredClient.Builder registeredClientBuilder = RegisteredClient.withId(String.valueOf(clientEntity.getClientId()))
+                .clientId(clientEntity.getClientId()).clientSecret(clientEntity.getClientSecret())
+                .clientIdIssuedAt(convertToInstant(clientEntity.getClientIdIssuedAt()))
+                .clientSecretExpiresAt(convertToInstant(clientEntity.getClientSecretExpiresAt()))
+                .clientName(clientEntity.getClientName())
                 .clientAuthenticationMethods(item -> {
-                    Set<String> clientAuthenticationMethods = clientDTO.getClientAuthenticationMethods();
+                    Set<String> clientAuthenticationMethods = clientEntity.getClientAuthenticationMethods();
                     for (String clientAuthenticationMethod : clientAuthenticationMethods) {
                         item.add(resolveClientAuthenticationMethod(clientAuthenticationMethod));
                     }
                 })
-                .scopes(item -> item.addAll(clientDTO.getScopes()))
-                .redirectUris(item -> item.addAll(clientDTO.getRedirectUris()))
+                .scopes(item -> item.addAll(clientEntity.getScopes()))
+                .redirectUris(item -> item.addAll(clientEntity.getRedirectUris()))
                 .authorizationGrantTypes((authorizationGrantTypes) -> authorizationGrantTypes
-                        .addAll(formatAuthorizationGrantTypes(clientDTO.getAuthorizationGrantTypes())))
+                        .addAll(formatAuthorizationGrantTypes(clientEntity.getAuthorizationGrantTypes())))
                 .clientSettings(ClientSettings.builder()
-                        .requireAuthorizationConsent(clientDTO.getAutoApprove().getAutoApprove())
+                        .requireAuthorizationConsent(clientEntity.getAutoApprove().getAutoApprove())
                         .build())
-                .tokenSettings(tokenSettings(clientDTO));
+                .tokenSettings(tokenSettings(clientEntity));
         return registeredClientBuilder.build();
     }
 
@@ -89,14 +89,14 @@ class OAuth2RegisteredClientFunction implements Function<Oauth2ClientDTO, Regist
     /**
      * 根据OAuth2客户端响应配置构建令牌设置
      *
-     * @param clientDTO OAuth2客户端响应对象，包含访问令牌和刷新令牌的有效期信息
+     * @param clientEntity OAuth2客户端响应对象，包含访问令牌和刷新令牌的有效期信息
      * @return TokenSettings 令牌配置对象，包含令牌格式、有效期等设置
      */
-    private TokenSettings tokenSettings(Oauth2ClientDTO clientDTO) {
+    private TokenSettings tokenSettings(IdpRegisteredClientEntity clientEntity) {
         return TokenSettings.builder()
                 .accessTokenFormat(OAuth2TokenFormat.REFERENCE)
-                .accessTokenTimeToLive(Duration.ofSeconds(clientDTO.getAccessTokenValidity()))
-                .refreshTokenTimeToLive(Duration.ofSeconds(clientDTO.getRefreshTokenValidity()))
+                .accessTokenTimeToLive(Duration.ofSeconds(clientEntity.getAccessTokenValidity()))
+                .refreshTokenTimeToLive(Duration.ofSeconds(clientEntity.getRefreshTokenValidity()))
                 .build();
     }
 

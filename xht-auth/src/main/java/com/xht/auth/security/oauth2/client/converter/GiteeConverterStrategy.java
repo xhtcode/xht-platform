@@ -2,8 +2,8 @@ package com.xht.auth.security.oauth2.client.converter;
 
 import cn.hutool.core.map.MapUtil;
 import cn.hutool.core.util.IdUtil;
-import com.xht.auth.authentication.dao.IOauth2ThirdAccountDao;
-import com.xht.auth.authentication.entity.Oauth2ThirdAccountEntity;
+import com.xht.auth.authentication.dao.IdpThirdAccountDao;
+import com.xht.auth.authentication.entity.IdpThirdAccountEntity;
 import com.xht.auth.constant.Oauth2PlatformEnums;
 import com.xht.framework.jackson.JsonUtils;
 import com.xht.framework.security.constant.Oauth2BindStatus;
@@ -26,7 +26,7 @@ import java.util.Objects;
 @RequiredArgsConstructor
 public class GiteeConverterStrategy extends Oauth2UserConverterStrategy {
 
-    private final IOauth2ThirdAccountDao oauth2ThirdAccountDao;
+    private final IdpThirdAccountDao oauth2ThirdAccountDao;
 
     /**
      * 将 OAuth2 用户信息转换为目标对象。
@@ -39,19 +39,19 @@ public class GiteeConverterStrategy extends Oauth2UserConverterStrategy {
      * @return 转换后的业务用户对象
      */
     @Override
-    public Oauth2ThirdAccountEntity convert(OAuth2UserRequest userRequest, OAuth2User oAuth2User) {
+    public IdpThirdAccountEntity convert(OAuth2UserRequest userRequest, OAuth2User oAuth2User) {
         Map<String, Object> attributes = oAuth2User.getAttributes();
         log.debug("attributes: {}", JsonUtils.toJsonString(attributes));
-        Oauth2ThirdAccountEntity dbAccountEntity = oauth2ThirdAccountDao.findByOpenid(oAuth2User.getName());
+        IdpThirdAccountEntity dbAccountEntity = oauth2ThirdAccountDao.findByOpenid(oAuth2User.getName());
         if (Objects.isNull(dbAccountEntity)) {
-            dbAccountEntity = new Oauth2ThirdAccountEntity();
+            dbAccountEntity = new IdpThirdAccountEntity();
             dbAccountEntity.setUserId(IdUtil.getSnowflakeNextId());
             dbAccountEntity.setOpenId(oAuth2User.getName());
             dbAccountEntity.setPlatformType(Oauth2PlatformEnums.GITEE.getValue());
             dbAccountEntity.setNickName(MapUtil.getStr(attributes, "login"));
             dbAccountEntity.setUserAvatar(MapUtil.getStr(attributes, "avatar_url"));
             dbAccountEntity.setBindStatus(Oauth2BindStatus.BIND);
-            oauth2ThirdAccountDao.registerUser(dbAccountEntity);
+            oauth2ThirdAccountDao.save(dbAccountEntity);
         }
         return dbAccountEntity;
     }

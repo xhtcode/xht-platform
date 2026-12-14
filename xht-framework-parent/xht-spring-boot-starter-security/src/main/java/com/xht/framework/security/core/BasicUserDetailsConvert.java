@@ -48,14 +48,6 @@ public final class BasicUserDetailsConvert {
      */
     private final static String USER_PHONE = "userPhone";
     /**
-     * 部门id
-     */
-    private final static String DEPT_ID = "deptId";
-    /**
-     * 部门名称
-     */
-    private final static String DEPT_NAME = "deptName";
-    /**
      * 角色列表
      */
     private final static String ROLE_CODES = "roleCodes";
@@ -90,9 +82,7 @@ public final class BasicUserDetailsConvert {
                 null,
                 Collections.emptySet());
         basicUserDetails.setUserStatus(UserStatusEnum.getByValue(MapUtil.getInt(target, USER_STATUS)));
-        basicUserDetails.setUserPhone(MapUtil.getStr(target, USER_PHONE));
-        basicUserDetails.setDeptId(MapUtil.getLong(target, DEPT_ID));
-        basicUserDetails.setDeptName(MapUtil.getStr(target, DEPT_NAME));
+        basicUserDetails.setUserMobile(MapUtil.getStr(target, USER_PHONE));
         basicUserDetails.setRoleCodes(MapUtil.get(target, ROLE_CODES, LIST_TYPE_REFERENCE));
         basicUserDetails.setMenuButtonCodes(MapUtil.get(target, MENU_BUTTON_CODE, LIST_TYPE_REFERENCE));
         basicUserDetails.setLoginType(LoginTypeEnum.getByValue(MapUtil.getStr(target, LOGIN_TYPE)));

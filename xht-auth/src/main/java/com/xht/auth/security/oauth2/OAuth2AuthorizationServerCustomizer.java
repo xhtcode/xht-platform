@@ -1,6 +1,7 @@
 package com.xht.auth.security.oauth2;
 
 import com.xht.auth.configuration.properties.XhtOauth2Properties;
+import com.xht.auth.constant.AuthorizationConstant;
 import com.xht.auth.security.oauth2.server.authorization.authentication.OAuth2AuthorizationCancelApproveAuthenticationProvider;
 import com.xht.auth.security.oauth2.server.authorization.oidc.authentication.OidcUserInfoMapper;
 import com.xht.auth.security.oauth2.server.authorization.web.AuthorizationEndpointFailureHandler;
@@ -75,7 +76,7 @@ public class OAuth2AuthorizationServerCustomizer implements Customizer<OAuth2Aut
      */
     private Customizer<OAuth2AuthorizationEndpointConfigurer> authorizationEndpoint() {
         return authorizationEndpoint -> {
-            authorizationEndpoint.consentPage(authorizationServerProperties.getConsentPage());
+            authorizationEndpoint.consentPage(AuthorizationConstant.CONSENT_PAGE_URL_PATH);
             authorizationEndpoint.authorizationResponseHandler(new AuthorizationEndpointSuccessHandler());
             authorizationEndpoint.errorResponseHandler(new AuthorizationEndpointFailureHandler());
             authorizationEndpoint.authenticationProvider(new OAuth2AuthorizationCancelApproveAuthenticationProvider(authorizationService));

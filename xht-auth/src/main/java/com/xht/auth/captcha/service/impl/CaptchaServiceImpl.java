@@ -1,6 +1,6 @@
 package com.xht.auth.captcha.service.impl;
 
-import com.xht.auth.authentication.dao.IAuthenticationDao;
+import com.xht.auth.authentication.dao.IdpAccountDao;
 import com.xht.auth.captcha.domain.response.CaptchaResponse;
 import com.xht.auth.captcha.enums.CaptchaBusinessTypeEnum;
 import com.xht.auth.captcha.exception.CaptchaException;
@@ -13,9 +13,9 @@ import com.xht.framework.security.constant.SecurityConstant;
 import com.xht.framework.security.properties.Oauth2GrantTypeProperties;
 import com.xht.framework.sms.exception.SmsException;
 import com.xht.framework.sms.utils.SmsUtils;
+import com.xht.framework.utils.AssertUtils;
 import com.xht.framework.utils.IdUtils;
 import com.xht.framework.utils.StringUtils;
-import com.xht.framework.utils.AssertUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
@@ -40,7 +40,7 @@ public class CaptchaServiceImpl implements ICaptchaService {
 
     private final RedisRepository redisRepository;
 
-    private final IAuthenticationDao authenticationDao;
+    private final IdpAccountDao idpAccountDao;
 
     private final Oauth2GrantTypeProperties oauth2GrantTypeProperties;
 
@@ -143,7 +143,7 @@ public class CaptchaServiceImpl implements ICaptchaService {
         if (phoneExists) {
             throw new BusinessException("验证码发送过于频繁，请注意查收短信！");
         }
-        boolean existsUserByPhone = authenticationDao.existsUserByPhone(phone);
+        boolean existsUserByPhone = idpAccountDao.existsUserMobile(phone);
         if (!existsUserByPhone) {
             throw new BusinessException("未找到该手机号对应的用户，请确认账号信息！");
         }

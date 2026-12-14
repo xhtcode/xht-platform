@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xht.platform.system.dao.mapper.UserAuthorityMapper">
+
+    <!-- 用户基础信息（作为权限快照载体） -->
+    <select id="findBaseInfo" resultType="com.xht.platform.system.domain.bo.UserAuthorityBO">
+        SELECT user_status AS userStatus,
+               user_phone  AS userPhone,
+               dept_id     AS deptId,
+               dept_name   AS deptName
+        FROM sys_user
+        WHERE id = #{userId}
+          AND del_flag = ${delFlag}
+    </select>
+
+    <!-- 角色编码：迁移自 xht-auth 的 findRoleCodesByUserId -->
+    <select id="findRoleCodesByUserId" resultType="java.lang.String">
+        SELECT sys_role.role_code
+        FROM sys_user_role
+                 LEFT JOIN sys_role ON sys_user_role.role_id = sys_role.id
+        WHERE sys_role.del_flag = ${delFlag}
+          AND sys_user_role.user_id = #{userId}
+    </select>
+
+    <!-- 菜单按钮权限码：迁移自 xht-auth 的 findMenuCodesByUserId -->
+    <select id="findMenuCodesByUserId" resultType="java.lang.String">
+        SELECT sys_menu.menu_authority
+        FROM sys_role_menu
+                 LEFT JOIN sys_menu ON sys_role_menu.menu_id = sys_menu.id
+                 LEFT JOIN sys_role ON sys_role_menu.role_id = sys_role.id
+                 LEFT JOIN sys_user_role ON sys_role.id = sys_user_role.role_id
+        WHERE sys_menu.del_flag = ${delFlag}
+          AND sys_menu.menu_status = '0'
+          AND sys_menu.menu_type = 'B'
+          AND sys_user_role.user_id = #{userId}
+    </select>
+
+</mapper>

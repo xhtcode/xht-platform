@@ -42,14 +42,8 @@ public class JwtTokenCustomizer implements OAuth2TokenCustomizer<JwtEncodingCont
             addClaims(claims, TokenCustomizerIdConstant.NICK_NAME, basicUserDetails.getNickName());
             addClaims(claims, TokenCustomizerIdConstant.USER_TYPE, basicUserDetails.getUserType());
             addClaims(claims, TokenCustomizerIdConstant.USER_STATUS, basicUserDetails.getUserStatus());
-            if (authorizedScopes.contains(TokenCustomizerIdConstant.ROLE)) {
-                addClaims(claims, TokenCustomizerIdConstant.ROLE, basicUserDetails.getRoleCodes());
-            }
-            if (authorizedScopes.contains(TokenCustomizerIdConstant.MENU)) {
-                addClaims(claims, TokenCustomizerIdConstant.MENU, basicUserDetails.getMenuButtonCodes());
-            }
             if (authorizedScopes.contains(TokenCustomizerIdConstant.PHONE)) {
-                addClaims(claims, TokenCustomizerIdConstant.PHONE, basicUserDetails.getUserPhone());
+                addClaims(claims, TokenCustomizerIdConstant.PHONE, basicUserDetails.getUserMobile());
             }
         }
         if (OAuth2TokenType.ACCESS_TOKEN.equals(context.getTokenType())) {

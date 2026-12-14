@@ -43,7 +43,7 @@ public class OidcUserInfoMapper implements Function<OidcUserInfoAuthenticationCo
                 builder.claim("menus", userDetails.getMenuButtonCodes());
             }
             if (scope.contains("phone")) {
-                builder.phoneNumber(userDetails.getUserPhone());
+                builder.phoneNumber(userDetails.getUserMobile());
             }
         }
         return builder.build();

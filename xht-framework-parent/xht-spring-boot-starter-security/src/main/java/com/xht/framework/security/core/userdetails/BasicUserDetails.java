@@ -76,6 +76,20 @@ public class BasicUserDetails implements UserDetails, OAuth2User, Serializable {
     private final Collection<? extends GrantedAuthority> authorities;
 
     /**
+     * 手机号
+     */
+    @Setter
+    @Schema(description = "手机号")
+    private String userMobile;
+
+    /**
+     * 用户邮箱
+     */
+    @Setter
+    @Schema(description = "用户邮箱")
+    private String userEmail;
+
+    /**
      * 账号状态(1-正常,2-锁定,3-禁用,4-过期)
      */
     @Setter
@@ -83,25 +97,32 @@ public class BasicUserDetails implements UserDetails, OAuth2User, Serializable {
     private UserStatusEnum userStatus;
 
     /**
-     * 手机号
+     * 身份证号
      */
     @Setter
-    @Schema(description = "手机号")
-    private String userPhone;
+    @Schema(description = "身份证号")
+    private String idCard;
 
     /**
-     * 部门id
+     * 真实姓名
      */
     @Setter
-    @Schema(description = "部门id")
-    private Long deptId;
+    @Schema(description = "真实姓名")
+    private String realName;
 
     /**
-     * 部门名称
+     * 账号来源
      */
     @Setter
-    @Schema(description = "部门名称")
-    private String deptName;
+    @Schema(description = "账号来源")
+    private String dataSource;
+
+    /**
+     * 头像地址
+     */
+    @Setter
+    @Schema(description = "头像地址")
+    private String userAvatar;
 
     /**
      * 角色列表

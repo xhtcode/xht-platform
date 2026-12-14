@@ -102,17 +102,15 @@ xht:
       pass-word: 123456
     issuer: http://www.xht.sso.com:9000
     authorization-server:
+      login-page: http://www.xht.sso.com:5173
       logout-url: /sso/logout
       form-login-url: /sso/unLogin
       phone-login-url: /sso/phoneLogin
-      login-page: /sso/login
       consent-page: /sso/confirm_access
     allowed-origins:
       - www.xht.sso.com
       - http://localhost:5173
       - http://127.0.0.1:5173
-    client:
-      timeout: 180
 mybatis-plus:
   configuration:
     default-executor-type: batch

@@ -1,6 +1,6 @@
 package com.xht.auth.security.oauth2.client.converter;
 
-import com.xht.auth.authentication.entity.Oauth2ThirdAccountEntity;
+import com.xht.auth.authentication.entity.IdpThirdAccountEntity;
 import com.xht.auth.constant.Oauth2PlatformEnums;
 import org.springframework.security.oauth2.client.userinfo.OAuth2UserRequest;
 import org.springframework.security.oauth2.core.user.OAuth2User;
@@ -22,7 +22,7 @@ public abstract class Oauth2UserConverterStrategy {
      * @param oAuth2User 三方登录用户信息
      * @return 转换后的业务用户对象
      */
-    public abstract Oauth2ThirdAccountEntity convert(OAuth2UserRequest userRequest, OAuth2User oAuth2User);
+    public abstract IdpThirdAccountEntity convert(OAuth2UserRequest userRequest, OAuth2User oAuth2User);
 
     /**
      * 判断当前策略是否支持指定的 OAuth2 客户端注册。

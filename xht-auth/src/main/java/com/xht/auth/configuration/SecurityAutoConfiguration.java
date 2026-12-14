@@ -3,7 +3,8 @@ package com.xht.auth.configuration;
 import com.xht.auth.captcha.service.ICaptchaService;
 import com.xht.auth.configuration.properties.RememberMeProperties;
 import com.xht.auth.configuration.properties.XhtOauth2Properties;
-import com.xht.auth.security.authentication.dao.CustomAuthenticationProvider;
+import com.xht.auth.constant.AuthorizationConstant;
+import com.xht.auth.security.web.IdpAuthenticationEntryPoint;
 import com.xht.auth.security.web.authentication.AuthorizationServerFailureHandler;
 import com.xht.auth.security.web.authentication.AuthorizationServerSuccessHandler;
 import com.xht.auth.security.web.authentication.form.XhtFormLoginConfigurer;
@@ -12,6 +13,7 @@ import com.xht.auth.security.web.authentication.phone.XhtPhoneLoginConfigurer;
 import com.xht.auth.security.web.authentication.qr.XhtQrCodeLoginConfigurer;
 import com.xht.auth.security.web.authentication.qr.manager.AbstractQrManager;
 import com.xht.auth.security.web.authentication.session.XhtSessionLimit;
+import com.xht.auth.security.web.savedrequest.IdpRequestCache;
 import com.xht.framework.common.domain.R;
 import com.xht.framework.oauth2.filter.TraceIdRequestFilter;
 import com.xht.framework.security.configurers.CustomAuthorizeHttpRequestsConfigurer;
@@ -26,7 +28,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -36,7 +37,6 @@ import org.springframework.security.oauth2.server.resource.web.BearerTokenResolv
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.AuthenticationFailureHandler;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
-import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.rememberme.PersistentTokenRepository;
 import org.springframework.security.web.savedrequest.RequestCache;
 import org.springframework.security.web.session.DisableEncodeUrlFilter;
@@ -105,17 +105,11 @@ public class SecurityAutoConfiguration {
             handlingConfigurer.accessDeniedHandler(new XhtAccessDeniedHandler());// 请求未授权的接口
         });
         http.exceptionHandling(exceptions -> exceptions
-                // SPA 的 XHR 请求返回 401，由前端跳转登录页；
-                // 用路径判断而不是 Accept 头，避免请求头缺失时被 302 成 HTML
-                .defaultAuthenticationEntryPointFor(
-                        new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED),
-                        request -> request.getRequestURI().startsWith("/api/"))
                 // 浏览器直接访问授权端点时跳转登录页，原始请求由 RequestCache 保存。
                 // 用相对路径实现，避免反代/端口映射下跳到后端自身地址（见类注释）
                 .defaultAuthenticationEntryPointFor(
-                        new SpaLoginAuthenticationEntryPoint("/login"),
+                        new IdpAuthenticationEntryPoint(AuthorizationConstant.LOGIN_PAGE_URL_PATH),
                         new MediaTypeRequestMatcher(MediaType.TEXT_HTML)));
-        http.authenticationProvider(new CustomAuthenticationProvider(basicUserDetailsService));
         http.logout(logoutConfigurer -> {
             logoutConfigurer.logoutUrl(authorizationServer.getLogoutUrl());
             logoutConfigurer.deleteCookies("JSESSIONID");
@@ -167,10 +161,11 @@ public class SecurityAutoConfiguration {
     public HttpSessionEventPublisher httpSessionEventPublisher() {
         return new HttpSessionEventPublisher();
     }
+
     /**
      * 请求缓存：保存被拦截的原始授权请求，供登录成功后回跳。
      *
-     * <p>两个必要的定制见 {@link SpaRequestCache}：
+     * <p>两个必要的定制见 {@link IdpRequestCache}：
      * 跳过 {@code /api/**} 这类接口请求，并关闭 Spring Security 6.4 起默认追加的
      * {@code continue} 参数（否则回跳的授权地址会带脏参数）。
      *
@@ -178,6 +173,6 @@ public class SecurityAutoConfiguration {
      */
     @Bean
     public RequestCache requestCache() {
-        return new SpaRequestCache();
+        return new IdpRequestCache();
     }
 }

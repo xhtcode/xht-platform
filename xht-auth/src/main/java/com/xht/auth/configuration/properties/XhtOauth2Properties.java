@@ -27,31 +27,20 @@ public class XhtOauth2Properties {
     private List<String> allowedOrigins;
 
     /**
-     * 客户端属性
-     */
-    private Client client = new Client();
-
-    /**
      * 授权服务器
      */
     private final AuthorizationServer authorizationServer = new AuthorizationServer();
-
-    /**
-     * 客户端属性
-     */
-    @Data
-    public static class Client {
-        /**
-         * 缓存超时时间
-         */
-        private Long timeout = 60L * 3;
-    }
 
     @Data
     public static class AuthorizationServer {
 
         /**
-         * 退出登录
+         * 登录页
+         */
+        private String loginPage;
+
+        /**
+         * 退出登录地址
          */
         private String logoutUrl;
 
@@ -64,11 +53,6 @@ public class XhtOauth2Properties {
          * 手机号登录地址
          */
         private String phoneLoginUrl;
-
-        /**
-         *如果需要进行身份验证，则会跳转至该登录页面。
-         */
-        private String loginPage;
 
         /**
          * 授权页面

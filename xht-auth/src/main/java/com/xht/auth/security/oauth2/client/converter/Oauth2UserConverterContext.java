@@ -1,12 +1,11 @@
 package com.xht.auth.security.oauth2.client.converter;
 
-import com.xht.auth.authentication.entity.Oauth2ThirdAccountEntity;
+import com.xht.auth.authentication.entity.IdpThirdAccountEntity;
 import com.xht.auth.constant.Oauth2PlatformEnums;
 import com.xht.framework.cache.repository.RedisRepository;
 import com.xht.framework.common.enums.UserTypeEnum;
 import com.xht.framework.utils.AssertUtils;
 import com.xht.framework.security.core.userdetails.BasicUserDetails;
-import com.xht.framework.security.core.userdetails.BasicUserDetailsService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.oauth2.client.userinfo.OAuth2UserRequest;
@@ -31,8 +30,6 @@ public class Oauth2UserConverterContext {
 
     private final List<Oauth2UserConverterStrategy> oauth2UserConverterStrategies;
 
-    private final BasicUserDetailsService basicUserDetailsService;
-
     private final RedisRepository redisRepository;
 
     /**
@@ -45,7 +42,7 @@ public class Oauth2UserConverterContext {
     public BasicUserDetails execute(OAuth2UserRequest userRequest, OAuth2User oAuth2User) {
         AssertUtils.notNull(userRequest, "userRequest cannot be null");
         AssertUtils.notNull(oAuth2User, "oAuth2User cannot be null");
-        Oauth2ThirdAccountEntity accountEntity = null;
+        IdpThirdAccountEntity accountEntity = null;
         for (Oauth2UserConverterStrategy oauth2UserConverterStrategy : oauth2UserConverterStrategies) {
             if (Objects.nonNull(accountEntity)) {
                 continue;

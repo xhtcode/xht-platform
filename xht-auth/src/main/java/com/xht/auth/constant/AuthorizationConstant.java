@@ -1,7 +1,6 @@
 package com.xht.auth.constant;
 
 import org.springframework.security.oauth2.core.endpoint.OAuth2ParameterNames;
-import org.springframework.security.oauth2.server.authorization.OAuth2TokenType;
 
 /**
  * 认证常量
@@ -9,6 +8,16 @@ import org.springframework.security.oauth2.server.authorization.OAuth2TokenType;
  * @author xht
  **/
 public interface AuthorizationConstant {
+
+    /**
+     * 登录页 地址
+     */
+    String LOGIN_PAGE_URL_PATH = "/login";
+
+    /**
+     * 授权也地址
+     */
+    String CONSENT_PAGE_URL_PATH = "/consent";
 
     /**
      * 访问令牌前缀
@@ -19,16 +28,6 @@ public interface AuthorizationConstant {
      * 客户端信息缓存key前缀
      */
     String OAUTH2_CLIENT_KEY_PREFIX = "xht:oauth2:client";
-
-    /**
-     * 令牌用户信息缓存键
-     */
-    String TOKEN_USER_INFO_KEY = "xht:user:{}";
-
-    /**
-     * 状态令牌类型
-     */
-    OAuth2TokenType STATE_TOKEN_TYPE = new OAuth2TokenType(OAuth2ParameterNames.STATE);
 
     /**
      * Spring Security 表单登录用户名字段名
@@ -109,11 +108,5 @@ public interface AuthorizationConstant {
      * 用户码参数名
      */
     String USER_CODE = OAuth2ParameterNames.USER_CODE;
-
-
-    /**
-     * 码云
-     */
-    String GITEE = "gitee";
 
 }
