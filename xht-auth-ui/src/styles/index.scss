@@ -1,0 +1,94 @@
+@charset "UTF-8";
+
+/**
+ * 全局样式入口
+ *
+ * 聚合基础重置、全局布局类与 Element Plus 局部覆盖。
+ * Element Plus 的暗色变量由 main.ts 引入 theme-chalk/dark/css-vars.css 提供，
+ * 此处不再重复 @use dark/css-vars.scss；EP 的 SCSS 变量定制统一在 styles/variables/var.scss。
+ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--xht-bg-color);
+  color: var(--xht-text-color);
+}
+
+html {
+  overflow: hidden;
+}
+
+body {
+  font-family:
+    Inter, system-ui, Avenir, 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.user-select-none {
+  user-select: none;
+}
+
+.xht-instruction {
+  &:before {
+    content: '*';
+    color: var(--el-color-danger);
+    margin-right: 4px;
+  }
+}
+
+/* 布局 */
+.xht-layout {
+  padding: 0;
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  --xht-header-height: 50px;
+}
+
+.xht-header {
+  user-select: none;
+  background: #ffffff;
+  height: var(--xht-header-height) !important;
+  border-bottom: var(--el-border);
+  display: flex;
+  align-items: center;
+}
+
+.xht-main {
+  padding: 0;
+  flex: 1;
+}
+
+.xht-layout-body {
+  box-sizing: border-box;
+  padding: 10px 10px 5px 10px;
+  min-height: 100%;
+  border-radius: 4px;
+  border: 1px solid var(--el-border-color-light);
+  overflow: hidden;
+  color: var(--el-text-color-primary);
+}
+
+/* Element Plus 局部覆盖 */
+.el-menu--horizontal {
+  --el-menu-horizontal-height: 50px;
+  height: 50px;
+  background-color: transparent;
+}
+
+.el-menu-item.is-active {
+  background: var(--el-color-primary-light-9) !important;
+  color: var(--el-color-primary) !important;
+}
