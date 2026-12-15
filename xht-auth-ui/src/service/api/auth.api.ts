@@ -1,7 +1,8 @@
-import type { AxiosPromise } from 'axios'
 import request from '@/utils/request'
-import type { CaptchaResponseType, LoginLogResponseType, RegisterRequestType, SendSmsRequestType } from '@/service/model/api.model'
-import { LoginPassWordFromModel, LoginPhoneFromModel } from '@/service/model/system/login.model'
+import type { CaptchaResponseType, RegisterRequestType, SendSmsRequestType } from '@/service/model/api.model'
+import type { LoginPassWordFromModel, LoginPhoneFromModel } from '@/service/model/system/login.model'
+import type { ApiResponse } from 'axios'
+import { UserResponse } from '@/service/model/idp.model.ts'
 
 /**
  * 接口基础路径
@@ -17,14 +18,13 @@ enum Api {
   SMS_SEND_CODE = '/sso/login/smsCode',
   SMS_LOGIN = '/sso/phoneLogin',
   TOKEN_USER_INFO = '/token/info',
-  TOKEN_LOGIN_LOG = '/token/login_log',
   CONFIRM_ACCESS = '/consent/info',
 }
 
 /**
  * 获取验证码信息
  */
-export const generateCaptcha = (captchaKey?: string | null | undefined): AxiosPromise<CaptchaResponseType> => {
+export const generateCaptcha = (captchaKey?: string | null | undefined): Promise<ApiResponse<CaptchaResponseType>> => {
   return request({
     method: 'post',
     url: Api.GENERATE_CAPTCHA,
@@ -119,22 +119,11 @@ export const findConsentByParameters = (data: any) => {
 /**
  * 获取用户信息
  */
-export const getTokenUserInfo = () => {
+export const getTokenUserInfo = (): Promise<ApiResponse<UserResponse>> => {
   return request({
     method: 'get',
     baseURL: baseURL,
     url: Api.TOKEN_USER_INFO,
-  })
-}
-
-/**
- * 获取当前用户最近10条登录日志
- */
-export const getUserLoginLog = (): AxiosPromise<LoginLogResponseType[]> => {
-  return request({
-    method: 'get',
-    baseURL: baseURL,
-    url: Api.TOKEN_LOGIN_LOG,
   })
 }
 

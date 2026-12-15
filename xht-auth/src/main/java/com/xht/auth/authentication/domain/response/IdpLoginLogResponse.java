@@ -1,6 +1,6 @@
 package com.xht.auth.authentication.domain.response;
 
-import com.xht.framework.common.domain.response.MetaResponse;
+import com.xht.framework.common.domain.response.BasicResponse;
 import com.xht.framework.common.enums.LogStatusEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
  */
 @Data
 @Schema(description = "登录日志响应参数")
-public class IdpLoginLogResponse extends MetaResponse implements Serializable {
+public class IdpLoginLogResponse extends BasicResponse implements Serializable {
 
     /**
      * 主键ID

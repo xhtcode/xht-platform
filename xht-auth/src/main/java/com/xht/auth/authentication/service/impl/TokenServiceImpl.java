@@ -1,17 +1,9 @@
 package com.xht.auth.authentication.service.impl;
 
-import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.xht.auth.authentication.converter.IdpLoginLogPageConverter;
-import com.xht.auth.authentication.dao.IdpLoginLogDao;
-import com.xht.auth.authentication.domain.response.IdpLoginLogResponse;
-import com.xht.auth.authentication.entity.IdpLoginLogEntity;
 import com.xht.auth.authentication.service.ITokenService;
 import com.xht.framework.exception.BusinessException;
 import com.xht.framework.exception.core.GlobalErrorStatusCode;
-import com.xht.framework.mybatis.utils.PageTool;
 import com.xht.framework.oauth2.token.TokenInfoLightningCache;
-import com.xht.framework.oauth2.utils.SecurityUtils;
 import com.xht.framework.utils.StringUtils;
 import com.xht.framework.utils.spring.SpringContextUtils;
 import lombok.RequiredArgsConstructor;
@@ -23,7 +15,6 @@ import org.springframework.security.oauth2.server.authorization.OAuth2TokenType;
 import org.springframework.security.web.authentication.preauth.PreAuthenticatedAuthenticationToken;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -40,24 +31,6 @@ public class TokenServiceImpl implements ITokenService {
     private final OAuth2AuthorizationService authorizationService;
 
     private final TokenInfoLightningCache tokenInfoLightningCache;
-
-    private final IdpLoginLogDao idpLoginLogDao;
-
-    private final IdpLoginLogPageConverter idpLoginLogPageConverter;
-
-
-    /**
-     * 获取当前登录用户最近登录日志
-     *
-     * @return 登录日志列表（最近10条）
-     */
-    @Override
-    public List<IdpLoginLogResponse> getUserLoginLog() {
-        Page<IdpLoginLogEntity> page = PageTool.getPage(1, 10);
-        IPage<IdpLoginLogEntity> loginLogPage = idpLoginLogDao.findPageByUserName(page, SecurityUtils.getUserName());
-        return idpLoginLogPageConverter.toResponse(loginLogPage.getRecords());
-    }
-
 
     /**
      * 检查令牌有效性

@@ -1,13 +1,9 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import pInIaPersistConfig from '@/stores/pinia-persist'
-import type { TokenUserInfoResponse } from '@/service/model/api.model'
-import { getTokenUserInfo, ssoLogout } from '@/service/api/auth.api'
-
-/**
- * 文件资源基础地址（头像等静态资源由管理服务提供，需拼接后才能访问）
- */
-const fileBaseUrl: string = import.meta.env.VITE_FILE_BASE_URL || ''
+import { ssoLogout } from '@/service/api/auth.api'
+import { getIdpUserInfo } from '@/service/api/idp.api.ts'
+import type { UserResponse } from '@/service/model/idp.model.ts'
 
 export const useUserStore = defineStore(
   'login',
@@ -20,7 +16,7 @@ export const useUserStore = defineStore(
     /**
      * 用户信息
      */
-    const userInfo = ref<TokenUserInfoResponse>()
+    const userInfo = ref<UserResponse>()
 
     /**
      * 头像完整访问地址
@@ -50,7 +46,7 @@ export const useUserStore = defineStore(
      */
     async function fetchUserInfo(): Promise<boolean> {
       return new Promise((resolve, reject) => {
-        getTokenUserInfo()
+        getIdpUserInfo()
           .then((res) => {
             userInfo.value = res.data
             resolve(true)

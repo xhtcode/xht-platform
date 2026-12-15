@@ -3,14 +3,15 @@ package com.xht.auth.authentication.controller;
 import com.xht.auth.authentication.domain.vo.Oauth2ConsentVO;
 import com.xht.auth.authentication.service.IOauth2ConsentService;
 import com.xht.framework.common.domain.R;
-import com.xht.framework.security.annotation.IgnoreAuth;
+import com.xht.framework.oauth2.utils.SecurityUtils;
+import com.xht.framework.security.core.userdetails.BasicUserDetails;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.oauth2.core.endpoint.OAuth2ParameterNames;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
 
 /**
  * 描述： idp 端点 controller
@@ -22,8 +23,8 @@ import org.springframework.web.bind.annotation.ResponseBody;
  * @author xht
  **/
 @Slf4j
-@Controller
-@IgnoreAuth
+@RestController
+@RequestMapping("/idp")
 @RequiredArgsConstructor
 public class IdpEndpointController {
 
@@ -39,7 +40,6 @@ public class IdpEndpointController {
      * @return 授权确认信息
      */
     @GetMapping("/consent/info")
-    @ResponseBody
     public R<Oauth2ConsentVO> getConsentInfo(
             @RequestParam(OAuth2ParameterNames.CLIENT_ID) String clientId,
             @RequestParam(OAuth2ParameterNames.SCOPE) String scope,
@@ -47,4 +47,15 @@ public class IdpEndpointController {
             @RequestParam(name = OAuth2ParameterNames.USER_CODE, required = false) String userCode) {
         return R.ok().build(oauth2ConsentService.getConsentInfo(clientId, scope, state, userCode));
     }
+
+    /**
+     * 获取用户信息
+     *
+     * @return 用户信息
+     */
+    @GetMapping("/userinfo")
+    public R<BasicUserDetails> getUserInfo() {
+        return R.ok().build(SecurityUtils.getUser());
+    }
+
 }

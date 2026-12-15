@@ -31,6 +31,7 @@ declare module 'vue' {
     ElMain: typeof import('element-plus/es')['ElMain']
     ElMenu: typeof import('element-plus/es')['ElMenu']
     ElMenuItem: typeof import('element-plus/es')['ElMenuItem']
+    ElPagination: typeof import('element-plus/es')['ElPagination']
     ElResult: typeof import('element-plus/es')['ElResult']
     ElSubMenu: typeof import('element-plus/es')['ElSubMenu']
     ElTable: typeof import('element-plus/es')['ElTable']
@@ -39,7 +40,9 @@ declare module 'vue' {
     ElText: typeof import('element-plus/es')['ElText']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    XhtColumnIndex: typeof import('./../components/xht-column-index/index.vue')['default']
     XhtHeaderMenu: typeof import('./../components/xht-header-menu/index.vue')['default']
+    XhtPagination: typeof import('./../components/xht-pagination/index.vue')['default']
     XhtUserSetting: typeof import('./../components/xht-user-setting/index.vue')['default']
   }
   export interface GlobalDirectives {
@@ -68,6 +71,7 @@ declare global {
   const ElMain: typeof import('element-plus/es')['ElMain']
   const ElMenu: typeof import('element-plus/es')['ElMenu']
   const ElMenuItem: typeof import('element-plus/es')['ElMenuItem']
+  const ElPagination: typeof import('element-plus/es')['ElPagination']
   const ElResult: typeof import('element-plus/es')['ElResult']
   const ElSubMenu: typeof import('element-plus/es')['ElSubMenu']
   const ElTable: typeof import('element-plus/es')['ElTable']
@@ -76,6 +80,8 @@ declare global {
   const ElText: typeof import('element-plus/es')['ElText']
   const RouterLink: typeof import('vue-router')['RouterLink']
   const RouterView: typeof import('vue-router')['RouterView']
+  const XhtColumnIndex: typeof import('./../components/xht-column-index/index.vue')['default']
   const XhtHeaderMenu: typeof import('./../components/xht-header-menu/index.vue')['default']
+  const XhtPagination: typeof import('./../components/xht-pagination/index.vue')['default']
   const XhtUserSetting: typeof import('./../components/xht-user-setting/index.vue')['default']
 }

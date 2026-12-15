@@ -14,7 +14,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import java.net.URI;
 
 /**
- * 描述：
+ * 描述： 单页应用控制器
  *
  * @author xht
  **/
@@ -22,7 +22,7 @@ import java.net.URI;
 @Profile(AuthorizationConstant.FRONTEND_NO_BUNDLE)
 @Controller
 @RequiredArgsConstructor
-public class SpaController {
+public class IdpSpaController {
 
     private static final String loginPage = "http://www.xht.sso.com:5173";
 
@@ -35,7 +35,7 @@ public class SpaController {
      * @param request 当前请求
      * @return 302 到前端入口；同源请求返回 404
      */
-    @GetMapping({"/", AuthorizationConstant.LOGIN_PAGE_URL_PATH, AuthorizationConstant.CONSENT_PAGE_URL_PATH, "/sso/confirm_access", "/logout"})
+    @GetMapping({AuthorizationConstant.LOGIN_PAGE_URL_PATH, AuthorizationConstant.CONSENT_PAGE_URL_PATH})
     public ResponseEntity<Void> redirectToPortal(HttpServletRequest request) {
         String origin = ServletUriComponentsBuilder.fromCurrentContextPath().build().toUriString();
         if (origin.equals(loginPage)) {
