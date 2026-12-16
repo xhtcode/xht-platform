@@ -1,8 +1,7 @@
 import request from '@/utils/request'
 import type { CaptchaResponseType, RegisterRequestType, SendSmsRequestType } from '@/service/model/api.model'
-import type { LoginPassWordFromModel, LoginPhoneFromModel } from '@/service/model/system/login.model'
+import { LoginPassWordFromModel, LoginPhoneFromModel, Oauth2ConsentVO } from '@/service/model/system/login.model'
 import type { ApiResponse } from 'axios'
-import { UserResponse } from '@/service/model/idp.model.ts'
 
 /**
  * 接口基础路径
@@ -17,8 +16,7 @@ enum Api {
   SSO_REGISTER = '/sso/register',
   SMS_SEND_CODE = '/sso/login/smsCode',
   SMS_LOGIN = '/sso/phoneLogin',
-  TOKEN_USER_INFO = '/token/info',
-  CONFIRM_ACCESS = '/consent/info',
+  IDP_AUTHORIZATION_INFO = '/idp/authorization/info',
 }
 
 /**
@@ -107,23 +105,12 @@ export const ssoLogout = () => {
 /**
  * 获取授权确认信息
  */
-export const findConsentByParameters = (data: any) => {
+export const findIdpAuthorizationInfo = (data: Record<string, any>): Promise<ApiResponse<Oauth2ConsentVO>> => {
   return request({
     method: 'get',
     baseURL: baseURL,
-    url: Api.CONFIRM_ACCESS,
+    url: Api.IDP_AUTHORIZATION_INFO,
     params: { ...data },
-  })
-}
-
-/**
- * 获取用户信息
- */
-export const getTokenUserInfo = (): Promise<ApiResponse<UserResponse>> => {
-  return request({
-    method: 'get',
-    baseURL: baseURL,
-    url: Api.TOKEN_USER_INFO,
   })
 }
 
@@ -131,7 +118,7 @@ export const getTokenUserInfo = (): Promise<ApiResponse<UserResponse>> => {
  * 提交授权
  * @param data 授权参数
  */
-export const submitOauth2Authorize = (data: FormData) => {
+export const submitOauth2Authorize = (data: FormData): Promise<ApiResponse<Record<string, any>>> => {
   return request({
     method: 'post',
     url: Api.OAUTH2_AUTHORIZE,

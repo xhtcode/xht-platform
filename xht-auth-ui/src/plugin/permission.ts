@@ -3,7 +3,7 @@ import type { RouteLocationNormalized } from 'vue-router'
 import { useUserStore } from '@/stores/modules/user.store'
 
 /** 无需登录即可访问的白名单路由 */
-const whiteList = ['/login', '/sso/register']
+const whiteList = ['/login', '/idp/register']
 
 /** 会话校验标记：每次应用加载（页面刷新）后首次进入业务页时校验一次，避免每次路由跳转都请求后端 */
 let sessionChecked = false

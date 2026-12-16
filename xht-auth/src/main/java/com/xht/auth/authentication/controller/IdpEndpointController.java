@@ -1,17 +1,17 @@
 package com.xht.auth.authentication.controller;
 
+import com.xht.auth.authentication.domain.response.IdpAuthorizationConsentResponse;
 import com.xht.auth.authentication.domain.vo.Oauth2ConsentVO;
-import com.xht.auth.authentication.service.IOauth2ConsentService;
+import com.xht.auth.authentication.service.IdpAuthorizationConsentService;
 import com.xht.framework.common.domain.R;
 import com.xht.framework.oauth2.utils.SecurityUtils;
-import com.xht.framework.security.core.userdetails.BasicUserDetails;
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.oauth2.core.endpoint.OAuth2ParameterNames;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 /**
  * 描述： idp 端点 controller
@@ -24,11 +24,12 @@ import org.springframework.web.bind.annotation.RestController;
  **/
 @Slf4j
 @RestController
-@RequestMapping("/idp")
+@RequestMapping("/idp/authorization")
 @RequiredArgsConstructor
 public class IdpEndpointController {
 
-    private final IOauth2ConsentService oauth2ConsentService;
+
+    private final IdpAuthorizationConsentService idpAuthorizationConsentService;
 
     /**
      * 获取授权确认信息
@@ -39,23 +40,39 @@ public class IdpEndpointController {
      * @param userCode 设备码授权流程中的用户码
      * @return 授权确认信息
      */
-    @GetMapping("/consent/info")
+    @GetMapping("/info")
     public R<Oauth2ConsentVO> getConsentInfo(
             @RequestParam(OAuth2ParameterNames.CLIENT_ID) String clientId,
             @RequestParam(OAuth2ParameterNames.SCOPE) String scope,
             @RequestParam(OAuth2ParameterNames.STATE) String state,
             @RequestParam(name = OAuth2ParameterNames.USER_CODE, required = false) String userCode) {
-        return R.ok().build(oauth2ConsentService.getConsentInfo(clientId, scope, state, userCode));
+        return R.ok().build(idpAuthorizationConsentService.getConsentInfo(clientId, scope, state, userCode));
     }
 
     /**
-     * 获取用户信息
+     * 根据用户名查询授权确认信息
      *
-     * @return 用户信息
+     * @return 授权确认信息
      */
-    @GetMapping("/userinfo")
-    public R<BasicUserDetails> getUserInfo() {
-        return R.ok().build(SecurityUtils.getUser());
+    @Operation(summary = "根据用户名查询授权确认信息")
+    @GetMapping("/current")
+    public R<List<IdpAuthorizationConsentResponse>> findByUserName() {
+        String userName = SecurityUtils.getUserName();
+        return R.ok().build(idpAuthorizationConsentService.findByUserName(userName));
+    }
+
+    /**
+     * 根据授权确认信息id删除拥有的授权确认信息
+     *
+     * @param id 授权确认信息id
+     * @return 删除结果
+     */
+    @Operation(summary = "根据授权确认信息id删除拥有的授权确认信息")
+    @DeleteMapping("/current/{id}")
+    public R<Void> removeMyByRegisteredClientId(@PathVariable Long id) {
+        String userName = SecurityUtils.getUserName();
+        idpAuthorizationConsentService.removeByIdAndPrincipalName(id, userName);
+        return R.ok().build();
     }
 
 }

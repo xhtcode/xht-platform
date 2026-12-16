@@ -2,7 +2,6 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.VITE_APP_BASE),
-  scrollBehavior: () => ({ left: 0, top: 0 }),
   routes: [
     {
       path: '/login',
@@ -11,7 +10,7 @@ const router = createRouter({
       meta: { title: '登录' },
     },
     {
-      path: '/register',
+      path: '/idp/register',
       name: 'register',
       component: () => import('@/views/register/index.vue'),
       meta: { title: '注册' },
@@ -50,13 +49,7 @@ const router = createRouter({
           path: '/social',
           name: 'social',
           component: () => import('@/views/system/social/index.vue'),
-          meta: { title: '社交关联' },
-        },
-        {
-          path: '/password',
-          name: 'password',
-          component: () => import('@/views/system/password/index.vue'),
-          meta: { title: '密码' },
+          meta: { title: '授权记录' },
         },
       ],
     },

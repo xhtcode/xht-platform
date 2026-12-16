@@ -1,12 +1,15 @@
 <script lang="ts" setup>
-import { getUserLoginLog } from '@/service/api/login.log.api.ts'
-import type { IdpLoginLogQueryRequest, IdpLoginLogResponse } from '@/service/model/login.log.model.ts'
+import type { IdpLoginLogQueryRequest, IdpLoginLogResponse } from '@/service/model/idp.user.model.ts'
 import XhtPagination from '@/components/xht-pagination/index.vue'
 import { useMessage } from '@/hooks/use-message.ts'
+import { getCurrentUserLoginLogs } from '@/service/api/idp.user.api.ts'
 
 defineOptions({ name: 'LoginLogIndex' })
 
-const queryParams = ref<IdpLoginLogQueryRequest>({})
+const queryParams = ref<IdpLoginLogQueryRequest>({
+  current: 1,
+  size: 20,
+})
 const state = ref<PageResponse<IdpLoginLogResponse>>({
   current: 0,
   size: 0,
@@ -20,7 +23,7 @@ const loadingStatus = ref<boolean>(false)
  */
 const handlePageQuery = () => {
   loadingStatus.value = true
-  getUserLoginLog(queryParams.value)
+  getCurrentUserLoginLogs(queryParams.value)
     .then((res) => {
       if (res.data) {
         state.value = res.data

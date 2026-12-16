@@ -15,7 +15,7 @@ const { userInfo, avatarUrl } = storeToRefs(userStore)
 /**
  * 展示名称：昵称为空时回退用户账号
  */
-const displayName = computed<string>(() => userInfo.value?.nickName || userInfo.value?.userName || '未登录')
+const displayName = computed<string>(() => userInfo.value?.nickName || userInfo.value?.username || '未登录')
 
 /**
  * 退出登录
@@ -46,7 +46,7 @@ const handleLogout = () => {
   <div class="flex items-center gap-2">
     <!-- 头像加载失败时展示昵称首字，避免出现裂图 -->
     <el-avatar :src="avatarUrl">{{ displayName.slice(0, 1) }}</el-avatar>
-    <span>{{ userInfo?.userName ? `${displayName}(${userInfo.userName})` : displayName }}</span>
+    <span>{{ userInfo?.username && displayName !== userInfo.username ? `${displayName}(${userInfo.username})` : displayName }}</span>
     <el-button link type="primary" @click="handleLogout">退出系统</el-button>
   </div>
 </template>

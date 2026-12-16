@@ -3,9 +3,7 @@ package com.xht.auth.authentication.controller;
 import com.xht.auth.authentication.service.ITokenService;
 import com.xht.framework.common.constant.HttpConstants;
 import com.xht.framework.common.domain.R;
-import com.xht.framework.oauth2.utils.SecurityUtils;
 import com.xht.framework.security.annotation.IgnoreAuth;
-import com.xht.framework.security.core.userdetails.BasicUserDetails;
 import com.xht.framework.security.utils.Oauth2Utils;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -22,25 +20,9 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/token")
 @RequiredArgsConstructor
-public class TokenEndpointController {
+public class IdpTokenController {
 
     private final ITokenService tokenService;
-
-    /**
-     * 获取当前登录用户信息
-     * 该方法会检查用户是否已登录，如果已登录则返回用户信息，否则返回错误响应
-     *
-     * @return R<TokenUserInfo> 操作结果，已登录返回用户信息，未登录返回错误信息
-     */
-    @GetMapping("/info")
-    public R<BasicUserDetails> getUserInfo() {
-        // 查看所有用户
-        boolean login = SecurityUtils.isLogin();
-        if (login) {
-            return R.ok().build(SecurityUtils.getUser());
-        }
-        return R.error().build();
-    }
 
     /**
      * 注销并删除令牌

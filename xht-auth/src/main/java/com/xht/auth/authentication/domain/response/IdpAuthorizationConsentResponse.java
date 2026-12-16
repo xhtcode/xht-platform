@@ -16,25 +16,31 @@ import java.util.Set;
 public class IdpAuthorizationConsentResponse extends MetaResponse {
 
     /**
-     *客户端id
+     * id
+     */
+    @Schema(description = "id")
+    private Long id;
+
+    /**
+     * 客户端id
      */
     @Schema(description = "客户端id")
     private String registeredClientId;
 
     /**
-     *客户端名称
+     * 客户端名称
      */
     @Schema(description = "客户端名称")
     private String registeredClientName;
 
     /**
-     *权限名称
+     * 权限名称
      */
     @Schema(description = "权限名称")
     private String principalName;
 
     /**
-     *授权信息
+     * 授权信息
      */
     @Schema(description = "授权信息")
     private Set<String> authorities;

@@ -29,7 +29,15 @@ const createTableIndex = (index: number): number => {
 </script>
 
 <template>
-  <el-table-column class-name="user-select-none" type="index" :resizable="false" :width="width" :label="label" :index="createTableIndex" />
+  <el-table-column
+    class-name="user-select-none"
+    type="index"
+    :resizable="false"
+    :width="width"
+    align="center"
+    :label="label"
+    :index="createTableIndex"
+  />
 </template>
 
 <style scoped lang="scss"></style>

@@ -32,6 +32,20 @@ public class IdpAuthorizationConsentDaoImpl extends MapperRepositoryImpl<IdpAuth
     }
 
     /**
+     * 根据授权确认信息id删除拥有的授权确认信息
+     *
+     * @param id            授权确认信息id
+     * @param principalName 主体名称
+     */
+    @Override
+    public void removeByIdAndPrincipalName(Long id, String principalName) {
+        LambdaQueryWrapper<IdpAuthorizationConsentEntity> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(IdpAuthorizationConsentEntity::getId, id);
+        queryWrapper.eq(IdpAuthorizationConsentEntity::getPrincipalName, principalName);
+        remove(queryWrapper);
+    }
+
+    /**
      * 根据注册客户端id和主体名称删除授权确认信息
      *
      * @param registeredClientId 注册客户端id
@@ -47,8 +61,9 @@ public class IdpAuthorizationConsentDaoImpl extends MapperRepositoryImpl<IdpAuth
 
     /**
      * 根据注册客户端id和主体名称查询授权确认信息
+     *
      * @param registeredClientId 注册客户端id
-     * @param principalName 主体名称
+     * @param principalName      主体名称
      * @return 授权确认信息
      */
     @Override

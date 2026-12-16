@@ -46,7 +46,7 @@ const handleLoginMethod = (label: string) => {
  * 跳转注册页
  */
 const goRegister = () => {
-  router.push('/sso/register')
+  router.push('/idp/register')
 }
 </script>
 

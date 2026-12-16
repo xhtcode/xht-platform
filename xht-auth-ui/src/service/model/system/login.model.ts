@@ -30,3 +30,37 @@ export interface LoginPhoneFromModel {
  * expired: 二维码已过期
  */
 export type QrCodeStatusType = 'waiting' | 'scanned' | 'confirmed' | 'expired'
+
+/**
+ * oauth2 客户端授权范围
+ */
+export interface SysOauth2ClientScopeResponse {
+  /** 授权范围ID */
+  scopeId?: number
+  /** 授权范围名称 */
+  scopeName?: string
+  /** 授权范围描述 */
+  scopeDesc?: string
+  /** 是否禁用 */
+  disabled?: boolean
+  /** 选择状态 */
+  value?: boolean
+}
+
+/**
+ * 授权确认信息 返回参数
+ */
+export interface Oauth2ConsentVO {
+  /** 账号 */
+  username?: string
+  /** 客户端id */
+  clientId?: string
+  /** 客户端名称 */
+  clientName?: string
+  /** 状态参数 */
+  state?: string
+  /** 设备码授权流程中的用户码 */
+  userCode?: string
+  /** 授权范围 */
+  scopes?: SysOauth2ClientScopeResponse[]
+}

@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref } from 'vue'
 import { useRoute } from 'vue-router'
-import { findConsentByParameters, submitOauth2Authorize } from '@/service/api/auth.api'
+import { findIdpAuthorizationInfo, submitOauth2Authorize } from '@/service/api/auth.api'
 
 /**
  * OAuth2授权同意页面的状态接口定义
@@ -104,10 +103,10 @@ const buildConsentParams = () => {
 /**
  * 获取授权信息
  */
-const getConsentInfo = async () => {
+const getIdpAuthorizationInfo = async () => {
   try {
     state.loading = true
-    const res = await findConsentByParameters(buildConsentParams())
+    const res = await findIdpAuthorizationInfo(buildConsentParams())
     if (res.data) {
       state.consentInfo = res.data
       modelValue.value = (res.data.scopes || []).filter((scope: any) => scope.value).map((scope: any) => scope.scopeName)
@@ -120,12 +119,12 @@ const getConsentInfo = async () => {
 }
 
 onMounted(async () => {
-  await getConsentInfo()
+  await getIdpAuthorizationInfo()
 })
 </script>
 
 <template>
-  <div class="flex-center flex-1 select-none">
+  <div class="wh-full flex-center flex-1 select-none">
     <div class="max-w-[440px] w-full overflow-hidden" v-loading="state.loading" v-if="!state.errorMessage">
       <!-- 应用图标和标题 -->
       <div class="flex items-center p-4">
@@ -135,9 +134,9 @@ onMounted(async () => {
         </el-avatar>
         <div class="flex-1 text-left">
           <h3 class="mb-2 text-base">
-            {{ state.consentInfo?.clientName || '第三方应用' }}
+            {{ state.consentInfo?.clientName || '授权记录' }}
           </h3>
-          <p class="text-sm text-gray-500">此第三方应用请求获得以下权限:</p>
+          <p class="text-sm text-gray-500">此授权记录请求获得以下权限:</p>
         </div>
       </div>
       <!-- 权限列表 -->
@@ -166,7 +165,7 @@ onMounted(async () => {
           你可以随时在
           <a href="#" class="text-blue-600 hover:underline">账号设置</a>
           >
-          <a href="#" class="text-blue-600 hover:underline">第三方应用</a>
+          <a href="#" class="text-blue-600 hover:underline">授权记录</a>
           中取消你的授权
         </el-text>
       </div>

@@ -26,13 +26,9 @@ const activeMenu = computed(() => (route.path === '/applications' ? '/' : route.
       <el-icon><Document /></el-icon>
       <span>我的资料</span>
     </el-menu-item>
-    <el-menu-item index="/password">
-      <el-icon><Lock /></el-icon>
-      <span>密码修改</span>
-    </el-menu-item>
     <el-menu-item index="/social">
       <el-icon><Link /></el-icon>
-      <span>第三方应用</span>
+      <span>授权记录</span>
     </el-menu-item>
     <el-menu-item index="/login-log">
       <el-icon><Tickets /></el-icon>

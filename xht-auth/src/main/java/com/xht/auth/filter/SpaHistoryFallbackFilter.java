@@ -30,7 +30,7 @@ public class SpaHistoryFallbackFilter extends OncePerRequestFilter {
      */
     private static final Set<String> SPA_ROUTES = Set.of(
             "/login",
-            "/register",
+            "/idp/register",
             "/consent",
             "/applications",
             "/login-log",

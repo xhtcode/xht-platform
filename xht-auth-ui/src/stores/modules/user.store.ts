@@ -2,8 +2,8 @@ import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import pInIaPersistConfig from '@/stores/pinia-persist'
 import { ssoLogout } from '@/service/api/auth.api'
-import { getIdpUserInfo } from '@/service/api/idp.api.ts'
-import type { UserResponse } from '@/service/model/idp.model.ts'
+import { getCurrentUserInfo } from '@/service/api/idp.user.api.ts'
+import type { UserResponse } from '@/service/model/idp.user.model.ts'
 
 export const useUserStore = defineStore(
   'login',
@@ -46,7 +46,7 @@ export const useUserStore = defineStore(
      */
     async function fetchUserInfo(): Promise<boolean> {
       return new Promise((resolve, reject) => {
-        getIdpUserInfo()
+        getCurrentUserInfo()
           .then((res) => {
             userInfo.value = res.data
             resolve(true)
