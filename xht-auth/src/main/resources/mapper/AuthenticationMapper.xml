@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xht.auth.authentication.dao.mapper.AuthenticationMapper">
+
+    <resultMap id="DtoResultMap" type="com.xht.auth.authentication.domain.dto.UserLoginDTO">
+        <id property="id" column="id"/>
+        <result property="userType" column="user_type"/>
+        <result property="userName" column="user_name"/>
+        <result property="nickName" column="nick_name"/>
+        <result property="passWord" column="pass_word"/>
+        <result property="userStatus" column="user_status"/>
+        <result property="userPhone" column="user_phone"/>
+        <result property="userAvatar" column="user_avatar"/>
+        <result property="realName" column="real_name"/>
+        <result property="idCard" column="id_card"/>
+        <result property="deptId" column="dept_id"/>
+        <result property="deptName" column="dept_name"/>
+        <result property="dataSource" column="data_source"/>
+        <result property="registerDate" column="create_time"/>
+    </resultMap>
+
+    <!-- 根据用户名和登录类型查询用户信息 -->
+    <select id="findByUsernameAndLoginType" resultMap="DtoResultMap">
+        SELECT
+        t1.id,t1.user_type,t1.user_name,t1.nick_name,t1.pass_word,
+        t1.user_status,t1.user_phone,t1.user_avatar,t1.dept_id,t1.dept_name,t1.data_source,
+        t1.create_time,
+        t2.real_name,t2.id_card
+        FROM sys_user t1
+        LEFT JOIN sys_user_detail t2 ON t2.user_id = t1.id AND t2.del_flag = ${delFlag}
+        WHERE t1.del_flag = ${delFlag}
+        <choose>
+            <when test="loginType == 'phone'">
+                AND t1.user_phone = #{userName}
+            </when>
+            <otherwise>
+                AND t1.user_name = #{userName}
+            </otherwise>
+        </choose>
+    </select>
+
+    <!-- 根据用户ID查询用户拥有的角色编码集合 -->
+    <select id="findRoleCodesByUserId" resultType="java.lang.String">
+        SELECT
+            sys_role.role_code
+        FROM
+            sys_user_role
+                LEFT JOIN sys_role ON sys_user_role.role_id = sys_role.id
+        WHERE sys_role.del_flag = ${delFlag}
+          AND sys_user_role.user_id = #{userId}
+    </select>
+
+    <!-- 根据用户ID查询用户拥有的菜单编码集合 -->
+    <select id="findMenuCodesByUserId" resultType="java.lang.String">
+        SELECT
+            sys_menu.menu_authority
+        FROM
+            sys_role_menu
+                LEFT JOIN sys_menu ON sys_role_menu.menu_id = sys_menu.id
+                LEFT JOIN sys_role ON sys_role_menu.role_id = sys_role.id
+                LEFT JOIN sys_user_role ON sys_role.id = sys_user_role.role_id
+        WHERE sys_menu.del_flag = ${delFlag}
+          AND sys_menu.menu_status = '0'
+          AND sys_menu.menu_type = 'B'
+          AND sys_user_role.user_id = #{userId}
+    </select>
+
+    <!-- 根据手机号查询用户信息是否存在 -->
+    <select id="existsUserByPhone" resultType="java.lang.Long">
+        SELECT count(1)
+        FROM sys_user
+        WHERE user_phone = #{phone}
+          AND del_flag = ${delFlag}
+    </select>
+
+</mapper>

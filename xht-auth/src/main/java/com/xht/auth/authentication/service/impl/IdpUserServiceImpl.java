@@ -40,10 +40,10 @@ public class IdpUserServiceImpl implements IdpUserService {
         BasicUserDetails user = SecurityUtils.getUser();
         IdpUserResponse response = new IdpUserResponse();
         response.setUserId(user.getUserId());
+        response.setUserType(user.getUserType());
         response.setUserName(user.getUsername());
         response.setNickName(user.getNickName());
         response.setUserMobile(user.getUserMobile());
-        response.setUserEmail(user.getUserEmail());
         response.setUserStatus(user.getUserStatus());
         response.setIdCard(user.getIdCard());
         response.setRealName(user.getRealName());

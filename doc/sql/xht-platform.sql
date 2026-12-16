@@ -539,6 +539,7 @@ CREATE TABLE `sys_user`
     `user_avatar`          varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL     DEFAULT NULL COMMENT '头像地址',
     `dept_id`              bigint                                                        NULL     DEFAULT NULL COMMENT '部门id',
     `dept_name`            varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL     DEFAULT NULL COMMENT '部门名称',
+    `data_source`          varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL     DEFAULT NULL COMMENT '账号来源',
     `del_flag`             tinyint                                                       NULL     DEFAULT 0 COMMENT '删除标识(0:未删除;1:已删除)',
     `create_by`            varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL     DEFAULT NULL COMMENT '创建人',
     `create_time`          datetime                                                      NULL     DEFAULT NULL COMMENT '创建时间',

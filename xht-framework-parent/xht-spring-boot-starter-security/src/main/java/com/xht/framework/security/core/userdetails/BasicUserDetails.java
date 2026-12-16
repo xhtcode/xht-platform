@@ -83,11 +83,18 @@ public class BasicUserDetails implements UserDetails, OAuth2User, Serializable {
     private String userMobile;
 
     /**
-     * 用户邮箱
+     * 部门id
      */
     @Setter
-    @Schema(description = "用户邮箱")
-    private String userEmail;
+    @Schema(description = "部门id")
+    private Long deptId;
+
+    /**
+     * 部门名称
+     */
+    @Setter
+    @Schema(description = "部门名称")
+    private String deptName;
 
     /**
      * 账号状态(1-正常,2-锁定,3-禁用,4-过期)

@@ -424,27 +424,27 @@ VALUES (1, 'oidc-client', '2025-07-19 16:14:53', '5ebe2294ecd0e0f08eab7690d2a6ee
 -- ----------------------------
 INSERT INTO `sys_user`
 VALUES (108, 1, 'admin', '系统管理员', 'e10adc3949ba59abbe56e057f20f883e', NULL, 0, '13812345678',
-        '/img/user-avatar/c9be87b0012a475b9f067b1a03f31b8a', 1, NULL, 0, 'admin', '2025-09-15 14:46:29', 'admin',
+        '/img/user-avatar/c9be87b0012a475b9f067b1a03f31b8a', 1, NULL, NULL, 0, 'admin', '2025-09-15 14:46:29', 'admin',
         '2025-09-15 14:46:29');
 INSERT INTO `sys_user`
 VALUES (109, 2, 'zhang_san', '张三', 'e10adc3949ba59abbe56e057f20f883e', NULL, 1, '13812345679',
-        '/img/user-avatar/b0e75c3470614e9c9bbc64416d911895', 2, NULL, 0, 'admin', '2025-09-15 14:46:29', 'admin',
+        '/img/user-avatar/b0e75c3470614e9c9bbc64416d911895', 2, NULL, NULL, 0, 'admin', '2025-09-15 14:46:29', 'admin',
         '2025-09-15 14:46:29');
 INSERT INTO `sys_user`
 VALUES (110, 2, 'li_si', '李四', '5e8747fddda684cc69dbe13c6d1369b2', 'YtY.[DA4g_ja', 0, '13812345680',
-        '/img/user-avatar/b0e75c3470614e9c9bbc64416d911895', 5, '后端开发组', 0, 'admin', '2025-09-15 14:46:29',
+        '/img/user-avatar/b0e75c3470614e9c9bbc64416d911895', 5, '后端开发组', NULL, 0, 'admin', '2025-09-15 14:46:29',
         'admin', '2025-09-15 14:46:29');
 INSERT INTO `sys_user`
 VALUES (111, 2, 'wang_wu', '王五', '44feb1003c44fc7857214d4a51ffcc2f', 'n2G67j]#8Vwn', 0, '13812345681',
-        '/img/user-avatar/b0e75c3470614e9c9bbc64416d911895', 5, NULL, 0, 'admin', '2025-09-15 14:46:29', 'admin',
+        '/img/user-avatar/b0e75c3470614e9c9bbc64416d911895', 5, NULL, NULL, 0, 'admin', '2025-09-15 14:46:29', 'admin',
         '2025-09-15 14:46:29');
 INSERT INTO `sys_user`
 VALUES (112, 2, 'zhao_liu', '赵六', 'e10adc3949ba59abbe56e057f20f883e', NULL, 0, '13812345682',
-        '/img/user-avatar/b0e75c3470614e9c9bbc64416d911895', 3, NULL, 0, 'admin', '2025-09-15 14:46:29', 'admin',
+        '/img/user-avatar/b0e75c3470614e9c9bbc64416d911895', 3, NULL, NULL, 0, 'admin', '2025-09-15 14:46:29', 'admin',
         '2025-09-15 14:46:29');
 INSERT INTO `sys_user`
 VALUES (2123345743890563072, 2, 'asd', 'asdasdasd', 'a3e0a65dae1c194cbe6f208088e5a15f', 'qTSRVbvZ*hC)', 0,
-        '13112312312', NULL, 5, '后端开发组', 0, 'admin', '2026-11-19 17:20:50', 'admin', '2026-11-19 17:20:50');
+        '13112312312', NULL, 5, '后端开发组', NULL, 0, 'admin', '2026-11-19 17:20:50', 'admin', '2026-11-19 17:20:50');
 -- ----------------------------
 -- Records of sys_user_detail
 -- ----------------------------

@@ -45,12 +45,6 @@ public class IdpUserResponse extends BasicResponse {
     private String userMobile;
 
     /**
-     * 用户邮箱
-     */
-    @Schema(description = "用户邮箱")
-    private String userEmail;
-
-    /**
      * 账号状态(1-正常,2-锁定,3-禁用,4-过期)
      */
     @Schema(description = "账号状态(1-正常,2-锁定,3-禁用,4-过期)")

@@ -84,4 +84,10 @@ public class SysUserEntity extends BasicEntity implements Serializable {
     @TableField(value = "dept_name")
     private String deptName;
 
+    /**
+     * 账号来源
+     */
+    @TableField(value = "data_source")
+    private String dataSource;
+
 }
