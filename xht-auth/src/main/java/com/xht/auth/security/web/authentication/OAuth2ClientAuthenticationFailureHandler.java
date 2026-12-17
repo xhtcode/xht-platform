@@ -1,12 +1,15 @@
 package com.xht.auth.security.web.authentication;
 
 import com.xht.auth.security.web.OAuth2ErrorHelper;
-import com.xht.framework.utils.ServletUtils;
 import com.xht.framework.oauth2.token.response.Oauth2ErrorResponse;
+import com.xht.framework.oauth2.utils.SecurityUtils;
+import com.xht.framework.security.core.userdetails.BasicUserDetails;
+import com.xht.framework.utils.ServletUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
@@ -25,6 +28,12 @@ public class OAuth2ClientAuthenticationFailureHandler implements AuthenticationF
     @Override
     public void onAuthenticationFailure(HttpServletRequest request, HttpServletResponse response, AuthenticationException exception) {
         log.error("Authentication Failure {}", exception.getMessage(), exception);
+        boolean login = SecurityUtils.isLogin();
+        if (login) {
+            Authentication authenticationRequest = exception.getAuthenticationRequest();
+            BasicUserDetails user = SecurityUtils.getUser();
+            log.error("User {} authentication failure", user.getUsername(), exception);
+        }
         SecurityContextHolder.clearContext();
         OAuth2Error error = ((OAuth2AuthenticationException) exception).getError();
         HttpStatus unauthorized;

@@ -1,5 +1,6 @@
 package com.xht.auth.security.web.authentication;
 
+import com.xht.auth.security.LoginLogUtils;
 import com.xht.framework.common.constant.StringConstant;
 import com.xht.framework.oauth2.token.response.Oauth2TokenResponse;
 import com.xht.framework.security.constant.TokenCustomizerIdConstant;
@@ -12,6 +13,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.core.*;
 import org.springframework.security.oauth2.server.authorization.authentication.OAuth2AccessTokenAuthenticationToken;
+import org.springframework.security.oauth2.server.authorization.client.RegisteredClient;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 
 import java.time.temporal.ChronoUnit;
@@ -34,12 +36,15 @@ public class TokenEndpointSuccessHandler implements AuthenticationSuccessHandler
             OAuth2Error error = new OAuth2Error(OAuth2ErrorCodes.SERVER_ERROR, "Unable to process the access token response.", null);
             throw new OAuth2AuthenticationException(error);
         }
+        RegisteredClient registeredClient = accessTokenAuthentication.getRegisteredClient();
+        String name = accessTokenAuthentication.getName();
         String grantType = request.getParameter(TokenCustomizerIdConstant.GRANT_TYPE);
         OAuth2AccessToken accessToken = accessTokenAuthentication.getAccessToken();
         OAuth2RefreshToken refreshToken = accessTokenAuthentication.getRefreshToken();
         Map<String, Object> additionalParameters = accessTokenAuthentication.getAdditionalParameters();
         Oauth2TokenResponse tokenResponse = convertToTokenResponse(accessToken, refreshToken, additionalParameters);
         tokenResponse.setGrantType(grantType);
+        LoginLogUtils.saveTokenSuccessLog(request, grantType, registeredClient.getClientName(), name, tokenResponse.getAccessToken());
         ServletUtils.writeJson(response, tokenResponse);
     }
 

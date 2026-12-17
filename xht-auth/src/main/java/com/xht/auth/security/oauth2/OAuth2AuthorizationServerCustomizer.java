@@ -49,7 +49,7 @@ public class OAuth2AuthorizationServerCustomizer implements Customizer<OAuth2Aut
      * @return 客户端认证配置定制器
      */
     private Customizer<OAuth2ClientAuthenticationConfigurer> clientAuthenticationCustomizer() {
-        return configurer -> configurer.errorResponseHandler(new OAuth2ClientAuthenticationFailureHandler());
+        return configurer -> configurer.errorResponseHandler(new TokenEndpointFailureHandler());
     }
 
     /**

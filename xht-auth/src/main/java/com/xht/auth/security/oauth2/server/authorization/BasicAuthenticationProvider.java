@@ -9,7 +9,6 @@ import jakarta.annotation.Nullable;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.*;
-import org.springframework.security.oauth2.core.AbstractOAuth2Token;
 import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
 import org.springframework.security.oauth2.core.OAuth2Token;
 import org.springframework.security.oauth2.server.authorization.OAuth2AuthorizationService;
@@ -62,19 +61,6 @@ public abstract class BasicAuthenticationProvider extends AbstractAuthentication
                 log.warn("清除登录锁定状态异常, userName={}", loginUserName, e);
             }
         }
-        if (Objects.nonNull(requestUserBO)) {
-            try {
-                String clientName = authenticationToken.getClientName();
-                String tokenValue = Optional
-                        .of(result)
-                        .map(OAuth2AccessTokenAuthenticationToken::getAccessToken)
-                        .map(AbstractOAuth2Token::getTokenValue)
-                        .orElse(null);
-                LoginLogUtils.saveTokenSuccessLog(ServletUtils.getHttpServletRequest(), requestUserBO, clientName, loginUserName, tokenValue);
-            } catch (Exception e) {
-                log.warn("保存登录成功日志异常, userName={}", loginUserName, e);
-            }
-        }
     }
 
     /**
@@ -99,7 +85,7 @@ public abstract class BasicAuthenticationProvider extends AbstractAuthentication
                 HttpServletRequest servletRequest = ServletUtils.getHttpServletRequest();
                 String clientName = authenticationToken.getClientName();
                 String errorMessage = resolveErrorMessage(exception);
-                LoginLogUtils.saveTokenErrorLog(servletRequest, requestUserBO, clientName, loginUserName, errorMessage);
+
             } catch (Exception e) {
                 log.warn("保存登录失败日志异常, userName={}", loginUserName, e);
             }

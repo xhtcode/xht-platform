@@ -9,7 +9,6 @@ import com.xht.auth.security.web.authentication.AbstractXhtAuthenticationToken;
 import com.xht.framework.common.constant.HttpConstants;
 import com.xht.framework.common.enums.LoginTypeEnum;
 import com.xht.framework.core.properties.XhtConfigProperties;
-import com.xht.framework.security.domain.RequestUserBO;
 import com.xht.framework.utils.IpUtils;
 import com.xht.framework.utils.ServletUtils;
 import com.xht.framework.utils.StringUtils;
@@ -97,13 +96,13 @@ public final class LoginLogUtils {
      * @param userName      登录账号（密码模式为用户名，手机号模式为手机号）
      * @param tokenValue    访问令牌
      */
-    public static void saveTokenSuccessLog(HttpServletRequest request, RequestUserBO requestUserBO, String appName, String userName, String tokenValue) {
+    public static void saveTokenSuccessLog(HttpServletRequest request, String requestUserBO, String appName, String userName, String tokenValue) {
         IdpLoginLogEntity entity = new IdpLoginLogEntity();
         entity.setTraceId(TraceIdUtils.getTraceId());
         entity.setAppName(resolveAppName(appName));
         entity.setLoginStatus(LoginLogStatusEnum.SUCCESS);
         entity.setUserName(StringUtils.emptyToDefault(userName, LOGIN_USER_UNKNOWN));
-        entity.setLoginType(requestUserBO.getGrantType());
+        entity.setLoginType(requestUserBO);
         entity.setTokenValue(tokenValue);
         entity.setResultMsg(null);
         entity.setLoginTime(LocalDateTime.now());
@@ -120,13 +119,13 @@ public final class LoginLogUtils {
      * @param userName      登录账号（密码模式为用户名，手机号模式为手机号）
      * @param errorMessage  登录失败原因描述
      */
-    public static void saveTokenErrorLog(HttpServletRequest request, RequestUserBO requestUserBO, String appName, String userName, String errorMessage) {
+    public static void saveTokenErrorLog(HttpServletRequest request, String loginType, String appName, String userName, String errorMessage) {
         IdpLoginLogEntity entity = new IdpLoginLogEntity();
         entity.setTraceId(TraceIdUtils.getTraceId());
         entity.setAppName(resolveAppName(appName));
         entity.setLoginStatus(LoginLogStatusEnum.FAIL);
         entity.setUserName(StringUtils.emptyToDefault(userName, LOGIN_USER_UNKNOWN));
-        entity.setLoginType(requestUserBO.getGrantType());
+        entity.setLoginType(loginType);
         entity.setTokenValue(null);
         entity.setResultMsg(errorMessage);
         entity.setLoginTime(LocalDateTime.now());
