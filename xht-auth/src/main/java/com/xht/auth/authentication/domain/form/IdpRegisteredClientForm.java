@@ -1,4 +1,4 @@
-package com.xht.platform.oauth2.domain.form;
+package com.xht.auth.authentication.domain.form;
 
 import com.xht.framework.common.domain.form.BasicForm;
 import com.xht.framework.validation.Groups;
@@ -16,8 +16,8 @@ import java.util.Set;
  **/
 @Data
 @Schema(description = "OAuth2客户端表单请求参数")
-public class SysOauth2ClientForm extends BasicForm {
-    
+public class IdpRegisteredClientForm extends BasicForm {
+
     /**
      * 客户端标识
      */
@@ -36,7 +36,6 @@ public class SysOauth2ClientForm extends BasicForm {
 
     /**
      * 客户端过期时间
-     * 这里假设客户端过期时间不合法
      */
     @Schema(description = "客户端过期时间")
     private LocalDateTime clientSecretExpiresAt;
@@ -55,10 +54,8 @@ public class SysOauth2ClientForm extends BasicForm {
     @Schema(description = "客户认证方式")
     private Set<String> clientAuthenticationMethods;
 
-
     /**
      * 客户端授权类型
-     * 这里假设授权类型不合法且至少包含一个元素
      */
     @NotNull(message = "客户端授权类型参数不合法", groups = {Groups.Create.class, Groups.Update.class})
     @Schema(description = "客户端授权类型")
@@ -66,23 +63,19 @@ public class SysOauth2ClientForm extends BasicForm {
 
     /**
      * 授权后重定向 URI
-     * 这里假设回调地址不合法且至少包含一个元素
      */
     @Schema(description = "回调地址")
     private Set<String> redirectUris;
 
     /**
      * 客户端作用域
-     * 这里假设作用域不合法且至少包含一个元素
      */
     @NotNull(message = "客户端作用域参数不合法", groups = {Groups.Create.class, Groups.Update.class})
     @Schema(description = "客户端作用域")
     private Set<String> scopes;
 
-
     /**
      * 请求令牌有效时间
-     * 这里假设请求令牌有效时间不合法且必须为正数
      */
     @NotNull(message = "请求令牌有效时间参数不合法", groups = {Groups.Create.class, Groups.Update.class})
     @Positive(message = "请求令牌有效时间必须为正数", groups = {Groups.Create.class, Groups.Update.class})
@@ -91,7 +84,6 @@ public class SysOauth2ClientForm extends BasicForm {
 
     /**
      * 刷新令牌有效时间
-     * 这里假设刷新令牌有效时间不合法且必须为正数
      */
     @NotNull(message = "刷新令牌有效时间参数不合法", groups = {Groups.Create.class, Groups.Update.class})
     @Positive(message = "刷新令牌有效时间必须为正数", groups = {Groups.Create.class, Groups.Update.class})

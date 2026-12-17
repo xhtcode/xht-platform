@@ -411,15 +411,6 @@ INSERT INTO `sys_notice_type`
 VALUES (1, '112312', 1, 0, 0, 'admin', '2026-09-29 17:50:26', 'admin', '2026-09-29 17:50:26');
 
 -- ----------------------------
--- Records of sys_oauth2_client
--- ----------------------------
-INSERT INTO `sys_oauth2_client`
-VALUES (1, 'oidc-client', '2025-07-19 16:14:53', '5ebe2294ecd0e0f08eab7690d2a6ee69', '2035-09-01 16:15:05',
-        'oidc-client', '[\"client_secret_basic\"]',
-        '[\"refresh_token\",\"password\",\"client_credentials\",\"phone\",\"authorization_code\"]',
-        '[\"http://127.0.0.1:3000/login\",\"https://www.baidu.com\"]', NULL, '[\"user_info\",\"openid\",\"profile\"]',
-        10000, 10000, '{}', 1, NULL, 0, 'admin', '2025-09-15 14:46:25', 'admin', '2025-09-15 14:46:25');
--- ----------------------------
 -- Records of sys_user
 -- ----------------------------
 INSERT INTO `sys_user`

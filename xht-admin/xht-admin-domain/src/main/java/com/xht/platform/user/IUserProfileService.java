@@ -1,7 +1,6 @@
 package com.xht.platform.user;
 
 import com.xht.framework.utils.tree.INode;
-import com.xht.platform.login.domain.response.UserLoginLogResponse;
 import com.xht.platform.system.domain.vo.SysUserVO;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.web.multipart.MultipartFile;
@@ -37,12 +36,5 @@ public interface IUserProfileService {
      * @return 路由信息
      */
     List<INode<Long>> getUserProfileRouters();
-
-    /**
-     * 获取当前登录用户登录日志
-     *
-     * @return 登录日志信息
-     */
-    List<UserLoginLogResponse> getUserProfileLoginLog();
 
 }

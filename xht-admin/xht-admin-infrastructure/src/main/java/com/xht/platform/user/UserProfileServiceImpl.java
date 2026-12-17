@@ -1,12 +1,9 @@
 package com.xht.platform.user;
 
 import cn.hutool.core.date.DateUtil;
-import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.xht.framework.common.constant.StringConstant;
 import com.xht.framework.common.enums.UserTypeEnum;
 import com.xht.framework.file.core.MultipartFileUploadBO;
-import com.xht.framework.mybatis.utils.PageTool;
 import com.xht.framework.oauth2.utils.SecurityUtils;
 import com.xht.framework.security.core.userdetails.BasicUserDetails;
 import com.xht.framework.utils.AssertUtils;
@@ -20,10 +17,6 @@ import com.xht.platform.file.dao.FileStorageDao;
 import com.xht.platform.file.entity.SysFileEntity;
 import com.xht.platform.file.enums.FileUsedEnum;
 import com.xht.platform.file.properties.FilePreviewProperties;
-import com.xht.platform.login.converter.LoginLogConverter;
-import com.xht.platform.login.dao.SysLoginLogDao;
-import com.xht.platform.login.domain.response.UserLoginLogResponse;
-import com.xht.platform.login.entity.SysLoginLogEntity;
 import com.xht.platform.system.converter.SysMenuConverter;
 import com.xht.platform.system.dao.SysMenuDao;
 import com.xht.platform.system.dao.SysRoleMenuDao;
@@ -67,10 +60,6 @@ public class UserProfileServiceImpl implements IUserProfileService {
     private final SysMenuConverter sysMenuConverter;
 
     private final FileStorageDao fileStorageDao;
-
-    private final SysLoginLogDao sysLoginLogDao;
-
-    private final LoginLogConverter loginLogConverter;
 
     private final FilePreviewProperties filePreviewProperties;
 
@@ -167,18 +156,6 @@ public class UserProfileServiceImpl implements IUserProfileService {
             result.add(new TreeNode<>(menu.getId(), menu.getParentId(), menu.getMenuSort()).setExtra(routerDTO));
         }
         return TreeUtils.buildList(result, Boolean.FALSE);
-    }
-
-    /**
-     * 获取当前登录用户登录日志
-     *
-     * @return 登录日志信息
-     */
-    @Override
-    public List<UserLoginLogResponse> getUserProfileLoginLog() {
-        Page<SysLoginLogEntity> loginLogEntityIPage = PageTool.getPage(1, 10);
-        IPage<SysLoginLogEntity> page = sysLoginLogDao.findPageByUserName(loginLogEntityIPage, SecurityUtils.getUserName());
-        return loginLogConverter.toResponse(page.getRecords());
     }
 
 }

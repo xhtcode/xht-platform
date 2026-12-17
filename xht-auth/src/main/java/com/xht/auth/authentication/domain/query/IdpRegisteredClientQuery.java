@@ -1,4 +1,4 @@
-package com.xht.platform.oauth2.domain.query;
+package com.xht.auth.authentication.domain.query;
 
 import com.xht.framework.common.domain.query.PageBasicQuery;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -11,7 +11,7 @@ import lombok.Data;
  **/
 @Data
 @Schema(description = "OAuth2客户端分页查询参数")
-public class SysOauth2ClientQuery extends PageBasicQuery {
+public class IdpRegisteredClientQuery extends PageBasicQuery {
 
     /**
      * 客户端标识

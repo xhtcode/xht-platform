@@ -15,7 +15,6 @@ import com.xht.platform.login.domain.form.PasswordLoginForm;
 import com.xht.platform.login.domain.form.PhoneLoginForm;
 import com.xht.platform.login.domain.response.LoginResponse;
 import com.xht.platform.login.exception.LoginException;
-import com.xht.platform.login.manager.LoginManager;
 import jakarta.annotation.Nonnull;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
@@ -52,8 +51,6 @@ public class LoginServiceImpl implements ILoginService {
 
     private final Oauth2GrantTypeProperties oauth2GrantTypeProperties;
 
-    private final LoginManager loginManager;
-
     private final static LoginExchangeFunction LOGIN_EXCHANGE_FUNCTION = new LoginExchangeFunction();
 
     /**
@@ -68,14 +65,11 @@ public class LoginServiceImpl implements ILoginService {
         MultiValueMap<String, String> formParams = getStringStringMultiValueMap(passwordLoginForm);
         try {
             Oauth2TokenResponse oauth2TokenResponse = createOauth2Request(formParams);
-            loginManager.saveLoginLog(servletRequest, passwordLoginForm.getUsername(), oauth2TokenResponse.getAccessToken(), passwordLoginForm, oauth2TokenResponse);
             return LoginConverter.converter(oauth2TokenResponse);
         } catch (LoginException e) {
-            loginManager.saveLoginFailLog(servletRequest, passwordLoginForm.getUsername(), passwordLoginForm, e.getErrorResponse(), e.getMessage());
             log.error("登录失败，响应结果：{}", e.getMessage(), e);
             throw e;
         } catch (Exception e) {
-            loginManager.saveLoginFailLog(servletRequest, passwordLoginForm.getUsername(), passwordLoginForm, null, e.getMessage());
             log.error("登录失败，未知异常：{}", e.getMessage(), e);
             throw new LoginException(e.getMessage());
         }
@@ -114,11 +108,9 @@ public class LoginServiceImpl implements ILoginService {
             Oauth2TokenResponse oauth2TokenResponse = createOauth2Request(formParams);
             return LoginConverter.converter(oauth2TokenResponse);
         } catch (LoginException e) {
-            loginManager.saveLoginFailLog(servletRequest, phoneLoginForm.getPhone(), phoneLoginForm, e.getErrorResponse(), e.getMessage());
             log.error("登录失败，响应结果：{}", e.getMessage(), e);
             throw e;
         } catch (Exception e) {
-            loginManager.saveLoginFailLog(servletRequest, phoneLoginForm.getPhone(), phoneLoginForm, null, e.getMessage());
             log.error("登录失败，未知异常：{}", e.getMessage(), e);
             throw new LoginException(e.getMessage());
         }

@@ -2,7 +2,6 @@ package com.xht.platform.controller.user;
 
 import com.xht.framework.common.domain.R;
 import com.xht.framework.utils.tree.INode;
-import com.xht.platform.login.domain.response.UserLoginLogResponse;
 import com.xht.platform.system.domain.vo.SysUserVO;
 import com.xht.platform.user.IUserProfileService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -62,17 +61,6 @@ public class UserProfileController {
     @GetMapping("/profile/routers")
     public R<List<INode<Long>>> getUserProfileRouters() {
         return R.ok().build(userProfileService.getUserProfileRouters());
-    }
-
-    /**
-     * 获取当前登录用户登录日志
-     *
-     * @return 登录日志信息（示例接口，待业务完善）
-     */
-    @Operation(summary = "获取登录日志", description = "查询当前用户登录记录日志")
-    @GetMapping("/profile/login")
-    public R<List<UserLoginLogResponse>> getUserProfileLoginLog() {
-        return R.ok().build(userProfileService.getUserProfileLoginLog());
     }
 
 }

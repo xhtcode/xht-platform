@@ -1,4 +1,4 @@
-package com.xht.platform.oauth2.domain.response;
+package com.xht.auth.authentication.domain.response;
 
 import com.xht.framework.common.domain.response.MetaResponse;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -15,7 +15,7 @@ import java.util.Set;
  **/
 @Data
 @Schema(description = "OAuth2客户端管理响应信息")
-public class SysOauth2ClientResponse extends MetaResponse {
+public class IdpRegisteredClientResponse extends MetaResponse {
 
     /**
      * ID
@@ -64,7 +64,6 @@ public class SysOauth2ClientResponse extends MetaResponse {
      */
     @Schema(description = "授权后重定向 URI")
     private Set<String> redirectUris;
-
 
     /**
      * 登出后重定向 URI

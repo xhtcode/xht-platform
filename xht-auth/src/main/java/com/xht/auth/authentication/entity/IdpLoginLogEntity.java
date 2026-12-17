@@ -14,7 +14,7 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 
 /**
- * 登录日志
+ * 登录日志（统一写入 idp_login_log，与 xht-admin 共用）
  *
  * @author xht
  */

@@ -1,10 +1,10 @@
-package com.xht.platform.oauth2.converter;
+package com.xht.auth.authentication.converter;
 
+import com.xht.auth.authentication.domain.form.IdpRegisteredClientForm;
+import com.xht.auth.authentication.domain.response.IdpRegisteredClientResponse;
+import com.xht.auth.authentication.entity.IdpRegisteredClientEntity;
 import com.xht.framework.mybatis.converter.BasicConverter;
 import com.xht.framework.oauth2.enums.Oauth2ClientAutoApproveEnum;
-import com.xht.platform.oauth2.domain.form.SysOauth2ClientForm;
-import com.xht.platform.oauth2.domain.response.SysOauth2ClientResponse;
-import com.xht.platform.oauth2.entity.SysOauth2ClientEntity;
 import org.mapstruct.*;
 
 /**
@@ -13,7 +13,7 @@ import org.mapstruct.*;
  * @author xht
  **/
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING, unmappedTargetPolicy = ReportingPolicy.IGNORE)
-public interface SysOauth2ClientConverter extends BasicConverter<SysOauth2ClientEntity, SysOauth2ClientForm, SysOauth2ClientResponse> {
+public interface IdpRegisteredClientConverter extends BasicConverter<IdpRegisteredClientEntity, IdpRegisteredClientForm, IdpRegisteredClientResponse> {
 
     /**
      * 将创建请求对象转换为实体对象
@@ -23,7 +23,7 @@ public interface SysOauth2ClientConverter extends BasicConverter<SysOauth2Client
      */
     @Override
     @Mapping(source = "autoApprove", target = "autoApprove", qualifiedByName = "convertAutoApprove")
-    SysOauth2ClientEntity toEntity(SysOauth2ClientForm form);
+    IdpRegisteredClientEntity toEntity(IdpRegisteredClientForm form);
 
     /**
      * 将实体对象转换为响应对象
@@ -33,8 +33,7 @@ public interface SysOauth2ClientConverter extends BasicConverter<SysOauth2Client
      */
     @Override
     @Mapping(source = "autoApprove.value", target = "autoApprove")
-    SysOauth2ClientResponse toResponse(SysOauth2ClientEntity entity);
-
+    IdpRegisteredClientResponse toResponse(IdpRegisteredClientEntity entity);
 
     /**
      * 转换自动授权枚举值

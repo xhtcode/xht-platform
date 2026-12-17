@@ -197,10 +197,10 @@ CREATE TABLE `sys_file_type`
   COLLATE = utf8mb4_0900_ai_ci COMMENT = '文件预览类型配置表'
   ROW_FORMAT = Dynamic;
 -- ----------------------------
--- Table structure for sys_login_log
+-- Table structure for idp_login_log
 -- ----------------------------
-DROP TABLE IF EXISTS `sys_login_log`;
-CREATE TABLE `sys_login_log`
+DROP TABLE IF EXISTS `idp_login_log`;
+CREATE TABLE `idp_login_log`
 (
     `id`                  bigint                                                         NOT NULL COMMENT '主键ID',
     `trace_id`            varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci  NULL DEFAULT NULL COMMENT '链路追踪ID',
@@ -408,38 +408,6 @@ CREATE TABLE `sys_notice_user_operate`
   COLLATE = utf8mb4_general_ci COMMENT = '系统管理-用户操作记录(防重复统计)'
   ROW_FORMAT = DYNAMIC;
 
--- ----------------------------
--- Table structure for sys_oauth2_client
--- ----------------------------
-DROP TABLE IF EXISTS `sys_oauth2_client`;
-CREATE TABLE `sys_oauth2_client`
-(
-    `id`                            bigint                                                         NOT NULL COMMENT 'ID',
-    `client_id`                     varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NOT NULL COMMENT '客户端标识',
-    `client_id_issued_at`           timestamp                                                      NULL DEFAULT NULL COMMENT '客户端发布时间',
-    `client_secret`                 varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NOT NULL COMMENT '客户端密钥',
-    `client_secret_expires_at`      timestamp                                                      NULL DEFAULT NULL COMMENT '客户端过期时间',
-    `client_name`                   varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NOT NULL COMMENT '客户端名称',
-    `client_authentication_methods` varchar(1000) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '客户认证方式',
-    `authorization_grant_types`     varchar(1000) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '客户端授权类型',
-    `redirect_uris`                 varchar(1000) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '授权后重定向URI',
-    `post_logout_redirect_uris`     varchar(1000) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '登出后重定向URI',
-    `scopes`                        varchar(1000) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '客户端作用域',
-    `access_token_validity`         int                                                            NULL DEFAULT NULL COMMENT '请求令牌有效时间',
-    `refresh_token_validity`        int                                                            NULL DEFAULT NULL COMMENT '刷新令牌有效时间',
-    `additional_information`        varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '扩展信息',
-    `auto_approve`                  tinyint(1)                                                     NULL DEFAULT NULL COMMENT '是否自动放行',
-    `remark`                        varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci  NULL DEFAULT NULL COMMENT '备注',
-    `del_flag`                      tinyint                                                        NULL DEFAULT 0 COMMENT '删除标识(0:未删除;1:已删除)',
-    `create_by`                     varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci   NULL DEFAULT NULL COMMENT '创建人',
-    `create_time`                   datetime                                                       NULL DEFAULT NULL COMMENT '创建时间',
-    `update_by`                     varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci   NULL DEFAULT NULL COMMENT '更新人',
-    `update_time`                   datetime                                                       NULL DEFAULT NULL COMMENT '更新时间',
-    PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB
-  CHARACTER SET = utf8mb4
-  COLLATE = utf8mb4_general_ci COMMENT = '系统管理-客户端管理'
-  ROW_FORMAT = DYNAMIC;
 -- ----------------------------
 -- Table structure for sys_role
 -- ----------------------------

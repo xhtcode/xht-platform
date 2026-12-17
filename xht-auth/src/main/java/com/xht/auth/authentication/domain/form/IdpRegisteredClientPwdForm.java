@@ -1,25 +1,26 @@
-package com.xht.platform.oauth2.domain.form;
+package com.xht.auth.authentication.domain.form;
 
 import com.xht.framework.common.domain.form.BasicForm;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 /**
- * OAuth2客户端密码表单请求参数
+ * OAuth2客户端密钥表单请求参数
  *
  * @author xht
  **/
 @Data
-@Schema(description = "OAuth2客户端密码表单请求参数")
-public class SysOauth2ClientPwdForm extends BasicForm {
+@Schema(description = "OAuth2客户端密钥表单请求参数")
+public class IdpRegisteredClientPwdForm extends BasicForm {
 
     /**
-     * 客户端标识
+     * 客户端ID
      */
-    @NotBlank(message = "客户端标识参数不合法")
-    @Schema(description = "客户端标识")
-    private String clientId;
+    @NotNull(message = "客户端ID不能为空")
+    @Schema(description = "客户端ID")
+    private Long id;
 
     /**
      * 客户端密钥
