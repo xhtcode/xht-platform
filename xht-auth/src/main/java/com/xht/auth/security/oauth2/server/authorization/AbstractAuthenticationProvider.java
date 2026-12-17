@@ -1,12 +1,19 @@
 package com.xht.auth.security.oauth2.server.authorization;
 
+import com.xht.auth.security.LoginLogUtils;
+import com.xht.auth.security.loginlock.ILoginLockService;
+import com.xht.framework.common.enums.LoginTypeEnum;
 import com.xht.framework.security.core.userdetails.BasicUserDetails;
 import com.xht.framework.security.domain.RequestUserBO;
+import com.xht.framework.utils.CollectionUtils;
+import com.xht.framework.utils.ServletUtils;
+import com.xht.framework.utils.StringUtils;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.security.authentication.AuthenticationProvider;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.authentication.*;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.oauth2.core.*;
 import org.springframework.security.oauth2.core.oidc.OidcIdToken;
 import org.springframework.security.oauth2.core.oidc.OidcScopes;
@@ -25,6 +32,7 @@ import org.springframework.security.oauth2.server.authorization.token.OAuth2Toke
 import org.springframework.util.ObjectUtils;
 
 import java.security.Principal;
+import java.time.Duration;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -45,18 +53,23 @@ public abstract class AbstractAuthenticationProvider implements AuthenticationPr
 
     protected final OAuth2TokenGenerator<? extends OAuth2Token> tokenGenerator;
 
+    protected final ILoginLockService loginLockService;
 
-    public AbstractAuthenticationProvider(OAuth2AuthorizationService authorizationService, OAuth2TokenGenerator<? extends OAuth2Token> tokenGenerator) {
+    public AbstractAuthenticationProvider(OAuth2AuthorizationService authorizationService, OAuth2TokenGenerator<? extends OAuth2Token> tokenGenerator, ILoginLockService loginLockService) {
         this.authorizationService = authorizationService;
         this.tokenGenerator = tokenGenerator;
+        this.loginLockService = loginLockService;
     }
 
     @Override
     public final Authentication authenticate(Authentication authentication) throws AuthenticationException {
         AbstractAuthenticationToken authenticationToken = (AbstractAuthenticationToken) authentication;
         UsernamePasswordAuthenticationToken principal;
+        RequestUserBO requestUserBO = null;
         try {
-            RequestUserBO requestUserBO = createRequestUserBO(authenticationToken.getAdditionalParameters());
+            requestUserBO = createRequestUserBO(authenticationToken.getAdditionalParameters());
+            // 校验账号是否处于登录锁定期（锁定期内直接拒绝，不再校验密码）
+            checkLoginLocked(getLoginUserName(requestUserBO));
             BasicUserDetails userDetails = getAuthenticatedPrincipal(requestUserBO, authentication);
             principal = UsernamePasswordAuthenticationToken.authenticated(userDetails, userDetails.getUsername(), userDetails.getAuthorities());
             principal.setDetails(authentication.getDetails());
@@ -102,13 +115,173 @@ public abstract class AbstractAuthenticationProvider implements AuthenticationPr
             authorizationBuilder.id(principal.getName());
             OAuth2Authorization authorization = authorizationBuilder.build();
             this.authorizationService.save(authorization);
-            return new OAuth2AccessTokenAuthenticationToken(registeredClient, clientPrincipal, accessToken, refreshToken, additionalParameters);
+            // 登录成功后清除失败次数与锁定状态
+            clearLoginLock(getLoginUserName(requestUserBO));
+            OAuth2AccessTokenAuthenticationToken result = new OAuth2AccessTokenAuthenticationToken(registeredClient, clientPrincipal, accessToken, refreshToken, additionalParameters);
+            saveSuccessLoginLog(requestUserBO, result);
+            return result;
         } catch (OAuth2AuthenticationException e) {
+            saveFailLoginLog(requestUserBO, resolveOAuth2ErrorMessage(e));
+            recordLoginFailure(requestUserBO, e);
             throw new OAuth2AuthenticationException(e.getError(), e);
         } catch (Exception e) {
+            saveFailLoginLog(requestUserBO, e.getMessage());
+            recordLoginFailure(requestUserBO, e);
             OAuth2Error oAuth2Error = new OAuth2Error(OAuth2ErrorCodes.INVALID_REQUEST, e.getMessage(), ERROR_URI);
             throw new OAuth2AuthenticationException(oAuth2Error, e);
         }
+    }
+
+    /**
+     * 检查账号是否处于登录锁定期
+     *
+     * @param userName 登录账号
+     */
+    private void checkLoginLocked(String userName) {
+        if (StringUtils.isEmpty(userName)) {
+            return;
+        }
+        if (Objects.nonNull(this.loginLockService)) {
+            this.loginLockService.checkLocked(userName);
+        }
+    }
+
+    /**
+     * 登录成功后清除失败次数与锁定状态
+     *
+     * @param userName 登录账号
+     */
+    private void clearLoginLock(String userName) {
+        if (StringUtils.isEmpty(userName)) {
+            return;
+        }
+        try {
+            if (Objects.nonNull(this.loginLockService)) {
+                this.loginLockService.clear(userName);
+            }
+        } catch (Exception e) {
+            log.warn("清除登录锁定状态异常, userName={}", userName, e);
+        }
+    }
+
+    /**
+     * 记录登录失败次数（仅凭据错误/账号不存在计入，与页面登录口径一致）
+     *
+     * @param requestUserBO 用户请求信息
+     * @param e             认证异常
+     */
+    private void recordLoginFailure(RequestUserBO requestUserBO, Exception e) {
+        if (Objects.isNull(requestUserBO) || !isCredentialFailure(e)) {
+            return;
+        }
+        String userName = getLoginUserName(requestUserBO);
+        if (StringUtils.isEmpty(userName)) {
+            return;
+        }
+        try {
+            if (Objects.nonNull(this.loginLockService)) {
+                this.loginLockService.recordFailure(userName);
+            }
+        } catch (Exception ex) {
+            log.warn("记录登录失败次数异常, userName={}", userName, ex);
+        }
+    }
+
+    /**
+     * 判断异常是否属于凭据错误或账号不存在
+     * <p>
+     * BasicUserDetailsService.validate 会把凭据异常、账号状态异常统一包装为 UsernameNotFoundException，
+     * 因此需沿 cause 链判断：BadCredentials 或 UserNotFound 计入失败次数，Locked/Disabled/Expired 等账号状态异常不计入。
+     *
+     * @param throwable 异常
+     * @return true-计入登录失败次数；false-不计入
+     */
+    private boolean isCredentialFailure(Throwable throwable) {
+        Throwable current = throwable;
+        while (Objects.nonNull(current)) {
+            if (current instanceof BadCredentialsException) {
+                return true;
+            }
+            if (current instanceof LockedException || current instanceof DisabledException
+                    || current instanceof AccountExpiredException || current instanceof CredentialsExpiredException) {
+                return false;
+            }
+            if (current instanceof UsernameNotFoundException && Objects.isNull(current.getCause())) {
+                return true;
+            }
+            Throwable cause = current.getCause();
+            if (Objects.equals(cause, current)) {
+                break;
+            }
+            current = cause;
+        }
+        return false;
+    }
+
+    /**
+     * 保存登录成功日志（密码模式、手机号模式）
+     *
+     * @param requestUserBO       用户请求信息
+     * @param authenticationToken 认证结果
+     */
+    private void saveSuccessLoginLog(RequestUserBO requestUserBO, OAuth2AccessTokenAuthenticationToken authenticationToken) {
+        if (Objects.isNull(requestUserBO)) {
+            return;
+        }
+        String userName = getLoginUserName(requestUserBO);
+        try {
+            OAuth2AccessToken accessToken = authenticationToken.getAccessToken();
+            Map<String, Object> responseInfo = new LinkedHashMap<>();
+            if (Objects.nonNull(accessToken)) {
+                responseInfo.put("access_token", accessToken.getTokenValue());
+                responseInfo.put("token_type", accessToken.getTokenType().getValue());
+                responseInfo.put("scopes", accessToken.getScopes());
+                if (Objects.nonNull(accessToken.getIssuedAt()) && Objects.nonNull(accessToken.getExpiresAt())) {
+                    responseInfo.put("expires_in", Duration.between(accessToken.getIssuedAt(), accessToken.getExpiresAt()).getSeconds());
+                }
+            }
+            OAuth2RefreshToken refreshToken = authenticationToken.getRefreshToken();
+            if (Objects.nonNull(refreshToken)) {
+                responseInfo.put("refresh_token", refreshToken.getTokenValue());
+            }
+            if (!CollectionUtils.isEmpty(authenticationToken.getAdditionalParameters())) {
+                responseInfo.put("additional_parameters", authenticationToken.getAdditionalParameters());
+            }
+            HttpServletRequest request = ServletUtils.getHttpServletRequest();
+            String accessTokenValue = Objects.nonNull(accessToken) ? accessToken.getTokenValue() : null;
+            LoginLogUtils.saveTokenSuccessLog(request, userName, getLoginType(), accessTokenValue, responseInfo);
+        } catch (Exception e) {
+            log.warn("保存登录成功日志异常, userName={}", userName, e);
+        }
+    }
+
+    /**
+     * 保存登录失败日志（密码模式、手机号模式）
+     *
+     * @param requestUserBO 用户请求信息
+     * @param errorMessage  登录失败原因
+     */
+    private void saveFailLoginLog(RequestUserBO requestUserBO, String errorMessage) {
+        if (Objects.isNull(requestUserBO)) {
+            return;
+        }
+        String userName = getLoginUserName(requestUserBO);
+        try {
+            LoginLogUtils.saveTokenErrorLog(ServletUtils.getHttpServletRequest(), userName, getLoginType(), errorMessage);
+        } catch (Exception e) {
+            log.warn("保存登录失败日志异常, userName={}", userName, e);
+        }
+    }
+
+    /**
+     * 解析OAuth2认证异常信息
+     *
+     * @param e OAuth2认证异常
+     * @return 失败原因
+     */
+    private String resolveOAuth2ErrorMessage(OAuth2AuthenticationException e) {
+        String description = Objects.nonNull(e.getError()) ? e.getError().getDescription() : null;
+        return StringUtils.hasText(description) ? description : StringUtils.emptyToDefault(e.getMessage(), "登录失败");
     }
 
     /**
@@ -265,6 +438,21 @@ public abstract class AbstractAuthenticationProvider implements AuthenticationPr
      * @return 认证信息
      */
     protected abstract BasicUserDetails getAuthenticatedPrincipal(final RequestUserBO requestUserBO, final Authentication authentication);
+
+    /**
+     * 获取登录账号（用于记录登录日志）
+     *
+     * @param requestUserBO 用户请求信息
+     * @return 登录账号
+     */
+    protected abstract String getLoginUserName(RequestUserBO requestUserBO);
+
+    /**
+     * 获取登录类型（用于记录登录日志）
+     *
+     * @return 登录类型
+     */
+    protected abstract LoginTypeEnum getLoginType();
 
     /**
      * 获取认证类型.

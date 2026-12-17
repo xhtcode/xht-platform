@@ -49,7 +49,7 @@ public class Oauth2RegisteredClientRepository implements RegisteredClientReposit
     @Override
     public RegisteredClient findById(String id) {
         AssertUtils.hasText(id, "id cannot be empty");
-        return Optional.ofNullable(idpRegisteredClientDao.findById(id))
+        return Optional.ofNullable(idpRegisteredClientDao.findClientDetailsById(id))
                 .map(clientFunction).orElse(null);
     }
 

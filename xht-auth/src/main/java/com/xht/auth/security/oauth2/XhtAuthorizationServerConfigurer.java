@@ -1,6 +1,7 @@
 package com.xht.auth.security.oauth2;
 
 import com.xht.auth.captcha.service.ICaptchaService;
+import com.xht.auth.security.loginlock.ILoginLockService;
 import com.xht.auth.security.oauth2.server.authorization.password.PassWordAuthenticationConverter;
 import com.xht.auth.security.oauth2.server.authorization.password.PassWordAuthenticationProvider;
 import com.xht.auth.security.oauth2.server.authorization.phone.PhoneAuthenticationConverter;
@@ -30,6 +31,9 @@ public final class XhtAuthorizationServerConfigurer extends AbstractHttpConfigur
     private ICaptchaService captchaService;
 
     private final OAuth2AuthorizationServerConfigurer authorizationServerConfigurer;
+
+    private ILoginLockService loginLockService;
+
 
     public XhtAuthorizationServerConfigurer(OAuth2AuthorizationServerConfigurer authorizationServerConfigurer) {
         Assert.notNull(authorizationServerConfigurer, "authorizationServerConfigurer cannot be null");
@@ -72,8 +76,10 @@ public final class XhtAuthorizationServerConfigurer extends AbstractHttpConfigur
         log.info("XhtAuthorizationServerConfigurer configure");
         OAuth2TokenGenerator<?> tokenGenerator = http.getSharedObject(OAuth2TokenGenerator.class);
         OAuth2AuthorizationService authorizationService = http.getSharedObject(OAuth2AuthorizationService.class);
-        PassWordAuthenticationProvider passWordAuthenticationProvider = new PassWordAuthenticationProvider(authorizationService, tokenGenerator, userDetailsService, captchaService);
-        PhoneAuthenticationProvider phoneAuthenticationProvider = new PhoneAuthenticationProvider(authorizationService, tokenGenerator, userDetailsService, captchaService);
+        PassWordAuthenticationProvider passWordAuthenticationProvider =
+                new PassWordAuthenticationProvider(authorizationService, tokenGenerator, userDetailsService, captchaService, loginLockService);
+        PhoneAuthenticationProvider phoneAuthenticationProvider = new
+                PhoneAuthenticationProvider(authorizationService, tokenGenerator, userDetailsService, captchaService, loginLockService);
         http.authenticationProvider(passWordAuthenticationProvider);
         http.authenticationProvider(phoneAuthenticationProvider);
     }
@@ -81,6 +87,7 @@ public final class XhtAuthorizationServerConfigurer extends AbstractHttpConfigur
 
     /**
      * 获取授权服务器配置器实例
+     *
      * @return 授权服务器配置器实例
      */
     public static XhtAuthorizationServerConfigurer authorizationServer(OAuth2AuthorizationServerConfigurer serverConfigurer) {

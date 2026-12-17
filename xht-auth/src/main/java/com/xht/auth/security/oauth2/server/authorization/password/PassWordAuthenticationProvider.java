@@ -3,6 +3,7 @@ package com.xht.auth.security.oauth2.server.authorization.password;
 import com.xht.auth.captcha.enums.CaptchaBusinessTypeEnum;
 import com.xht.auth.captcha.service.ICaptchaService;
 import com.xht.auth.constant.CustomAuthorizationGrantType;
+import com.xht.auth.security.loginlock.ILoginLockService;
 import com.xht.auth.security.oauth2.server.authorization.AbstractAuthenticationProvider;
 import com.xht.framework.common.enums.LoginTypeEnum;
 import com.xht.framework.security.core.userdetails.BasicUserDetails;
@@ -33,8 +34,9 @@ public class PassWordAuthenticationProvider extends AbstractAuthenticationProvid
     public PassWordAuthenticationProvider(OAuth2AuthorizationService authorizationService,
                                           OAuth2TokenGenerator<? extends OAuth2Token> tokenGenerator,
                                           BasicUserDetailsService basicUserDetailsService,
-                                          ICaptchaService iCaptchaService) {
-        super(authorizationService, tokenGenerator);
+                                          ICaptchaService iCaptchaService,
+                                          ILoginLockService loginLockService) {
+        super(authorizationService, tokenGenerator,loginLockService);
         this.basicUserDetailsService = basicUserDetailsService;
         this.iCaptchaService = iCaptchaService;
     }
@@ -67,6 +69,27 @@ public class PassWordAuthenticationProvider extends AbstractAuthenticationProvid
         BasicUserDetails basicUserDetails = basicUserDetailsService.loadUserByUsername(requestUserBO.getUserName(), LoginTypeEnum.PASSWORD);
         basicUserDetailsService.validate(requestUserBO, basicUserDetails, true);
         return basicUserDetails;
+    }
+
+    /**
+     * 获取登录账号（密码模式为用户名）
+     *
+     * @param requestUserBO 用户请求信息
+     * @return 登录账号
+     */
+    @Override
+    protected String getLoginUserName(RequestUserBO requestUserBO) {
+        return requestUserBO.getUserName();
+    }
+
+    /**
+     * 获取登录类型
+     *
+     * @return 密码登录
+     */
+    @Override
+    protected LoginTypeEnum getLoginType() {
+        return LoginTypeEnum.PASSWORD;
     }
 
     /**

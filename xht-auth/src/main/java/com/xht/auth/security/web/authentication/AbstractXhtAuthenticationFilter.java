@@ -4,7 +4,6 @@ import com.xht.auth.captcha.service.ICaptchaService;
 import com.xht.auth.security.loginlock.ILoginLockService;
 import com.xht.framework.common.constant.HttpConstants;
 import com.xht.framework.utils.AssertUtils;
-import com.xht.framework.utils.spring.SpringContextUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.Setter;
@@ -39,6 +38,8 @@ public abstract class AbstractXhtAuthenticationFilter<T extends AbstractXhtAuthe
 
     protected ICaptchaService iCaptchaService;
 
+    protected ILoginLockService iLoginLockService;
+
     protected AbstractXhtAuthenticationFilter(String pathUrl) {
         super(PathPatternRequestMatcher.withDefaults()
                 .matcher(pathUrl));
@@ -66,7 +67,9 @@ public abstract class AbstractXhtAuthenticationFilter<T extends AbstractXhtAuthe
             AssertUtils.isTrue(!authenticated, () -> new AuthenticationServiceException("Prohibit the creation of already-verified AbstractXhtAuthenticationToken"));
             checkAuthentication(authenticationToken);
             // 校验账号是否处于登录锁定期（锁定期内直接拒绝，不再校验密码）
-            SpringContextUtils.getBean(ILoginLockService.class).checkLocked(authenticationToken.getName());
+            if (Objects.nonNull(iLoginLockService)) {
+                iLoginLockService.checkLocked(authenticationToken.getName());
+            }
             setDetails(request, authenticationToken);
             return getAuthenticationManager().authenticate(authenticationToken);
         } catch (AuthenticationException e) {

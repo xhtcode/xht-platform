@@ -9,12 +9,14 @@ import com.xht.framework.log.event.LoginLogApplicationEvent;
 import com.xht.framework.log.event.LoginRequestInfo;
 import com.xht.framework.utils.IpUtils;
 import com.xht.framework.utils.ServletUtils;
+import com.xht.framework.utils.StringUtils;
 import com.xht.framework.utils.mdc.TraceIdUtils;
 import com.xht.framework.utils.spring.SpringContextUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.security.core.Authentication;
 
 import java.time.LocalDateTime;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -26,6 +28,16 @@ import java.util.Optional;
 public final class LoginLogUtils {
 
     /**
+     * 异常登录类型
+     */
+    private static final String LOGIN_TYPE_UNKNOWN = "异常登录";
+
+    /**
+     * 未知账号
+     */
+    private static final String LOGIN_USER_UNKNOWN = "未知账号";
+
+    /**
      * 保存登录成功日志
      *
      * @param request HTTP请求对象，用于获取请求信息和IP地址
@@ -35,9 +47,9 @@ public final class LoginLogUtils {
         String userName = authentication.getName();
         LoginLogApplicationEvent event = new LoginLogApplicationEvent(userName, LogStatusEnum.NORMAL);
         if (authentication instanceof AbstractXhtAuthenticationToken authenticationToken) {
-            event.setLoginType(Optional.of(authenticationToken).map(AbstractXhtAuthenticationToken::getLoginType).map(LoginTypeEnum::getValue).orElse("异常登录"));
+            event.setLoginType(Optional.of(authenticationToken).map(AbstractXhtAuthenticationToken::getLoginType).map(LoginTypeEnum::getValue).orElse(LOGIN_TYPE_UNKNOWN));
         } else {
-            event.setLoginType("异常登录");
+            event.setLoginType(LOGIN_TYPE_UNKNOWN);
         }
         formatLog(event, request, null);
         SpringContextUtils.publishEvent(event);
@@ -57,10 +69,47 @@ public final class LoginLogUtils {
         String userName = authenticationRequest.getName();
         LoginLogApplicationEvent event = new LoginLogApplicationEvent(userName, LogStatusEnum.ERROR);
         if (authenticationRequest instanceof AbstractXhtAuthenticationToken authenticationToken) {
-            event.setLoginType(Optional.of(authenticationToken).map(AbstractXhtAuthenticationToken::getLoginType).map(LoginTypeEnum::getValue).orElse("异常登录"));
+            event.setLoginType(Optional.of(authenticationToken).map(AbstractXhtAuthenticationToken::getLoginType).map(LoginTypeEnum::getValue).orElse(LOGIN_TYPE_UNKNOWN));
         } else {
-            event.setLoginType("异常登录");
+            event.setLoginType(LOGIN_TYPE_UNKNOWN);
         }
+        formatLog(event, request, errorMessage);
+        SpringContextUtils.publishEvent(event);
+    }
+
+    /**
+     * 保存令牌端点登录成功日志（密码模式、手机号模式）
+     *
+     * @param request            HTTP请求对象，可为null
+     * @param userName           登录账号（密码模式为用户名，手机号模式为手机号）
+     * @param loginType          登录类型
+     * @param accessToken        访问令牌
+     * @param loginResponseInfo  登录响应信息
+     */
+    public static void saveTokenSuccessLog(HttpServletRequest request, String userName, LoginTypeEnum loginType,
+                                           String accessToken, Map<String, Object> loginResponseInfo) {
+        String logUserName = StringUtils.hasText(userName) ? userName : LOGIN_USER_UNKNOWN;
+        LoginLogApplicationEvent event = new LoginLogApplicationEvent(logUserName, LogStatusEnum.NORMAL);
+        event.setLoginType(Objects.nonNull(loginType) ? loginType.getValue() : LOGIN_TYPE_UNKNOWN);
+        event.setAccessToken(accessToken);
+        event.setLoginResponseInfo(loginResponseInfo);
+        formatLog(event, request, null);
+        SpringContextUtils.publishEvent(event);
+    }
+
+    /**
+     * 保存令牌端点登录失败日志（密码模式、手机号模式）
+     *
+     * @param request      HTTP请求对象，可为null
+     * @param userName     登录账号（密码模式为用户名，手机号模式为手机号）
+     * @param loginType    登录类型
+     * @param errorMessage 登录失败原因描述
+     */
+    public static void saveTokenErrorLog(HttpServletRequest request, String userName, LoginTypeEnum loginType,
+                                         String errorMessage) {
+        String logUserName = StringUtils.hasText(userName) ? userName : LOGIN_USER_UNKNOWN;
+        LoginLogApplicationEvent event = new LoginLogApplicationEvent(logUserName, LogStatusEnum.ERROR);
+        event.setLoginType(Objects.nonNull(loginType) ? loginType.getValue() : LOGIN_TYPE_UNKNOWN);
         formatLog(event, request, errorMessage);
         SpringContextUtils.publishEvent(event);
     }
@@ -76,10 +125,12 @@ public final class LoginLogUtils {
         event.setTraceId(TraceIdUtils.getTraceId());
         event.setAppName(SpringContextUtils.getConfigProperties().map(XhtConfigProperties::getAppName).orElse(null));
         event.setLoginTime(LocalDateTime.now());
-        event.setLoginIp(IpUtils.getClientIP(request));
-        event.setLoginRequestInfo(new LoginRequestInfo(ServletUtils.getParamMap(request), ServletUtils.getHeaderMap(request)));
+        if (Objects.nonNull(request)) {
+            event.setLoginIp(IpUtils.getClientIP(request));
+            event.setLoginRequestInfo(new LoginRequestInfo(ServletUtils.getParamMap(request), ServletUtils.getHeaderMap(request)));
+            event.setUserAgent(ServletUtils.getHeader(request, HttpConstants.Header.USER_AGENT.getValue()));
+        }
         event.setLoginFailReason(errorMessage);
-        event.setUserAgent(ServletUtils.getHeader(request, HttpConstants.Header.USER_AGENT.getValue()));
     }
 
 }

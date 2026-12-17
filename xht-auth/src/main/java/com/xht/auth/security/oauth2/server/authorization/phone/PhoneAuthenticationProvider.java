@@ -3,6 +3,7 @@ package com.xht.auth.security.oauth2.server.authorization.phone;
 import com.xht.auth.captcha.enums.CaptchaBusinessTypeEnum;
 import com.xht.auth.captcha.service.ICaptchaService;
 import com.xht.auth.constant.CustomAuthorizationGrantType;
+import com.xht.auth.security.loginlock.ILoginLockService;
 import com.xht.auth.security.oauth2.server.authorization.AbstractAuthenticationProvider;
 import com.xht.framework.common.enums.LoginTypeEnum;
 import com.xht.framework.security.core.userdetails.BasicUserDetails;
@@ -33,8 +34,9 @@ public class PhoneAuthenticationProvider extends AbstractAuthenticationProvider 
     public PhoneAuthenticationProvider(OAuth2AuthorizationService authorizationService,
                                        OAuth2TokenGenerator<? extends OAuth2Token> tokenGenerator,
                                        BasicUserDetailsService basicUserDetailsService,
-                                       ICaptchaService iCaptchaService) {
-        super(authorizationService, tokenGenerator);
+                                       ICaptchaService iCaptchaService,
+                                       ILoginLockService loginLockService) {
+        super(authorizationService, tokenGenerator, loginLockService);
         this.basicUserDetailsService = basicUserDetailsService;
         this.iCaptchaService = iCaptchaService;
     }
@@ -66,6 +68,27 @@ public class PhoneAuthenticationProvider extends AbstractAuthenticationProvider 
         basicUserDetailsService.validate(requestUserBO, basicUserDetails, false);
         iCaptchaService.removePhoneCode(requestUserBO.getPhone(), CaptchaBusinessTypeEnum.OAUTH2);
         return basicUserDetails;
+    }
+
+    /**
+     * 获取登录账号（手机号模式为手机号）
+     *
+     * @param requestUserBO 用户请求信息
+     * @return 登录账号
+     */
+    @Override
+    protected String getLoginUserName(RequestUserBO requestUserBO) {
+        return requestUserBO.getPhone();
+    }
+
+    /**
+     * 获取登录类型
+     *
+     * @return 手机号登录
+     */
+    @Override
+    protected LoginTypeEnum getLoginType() {
+        return LoginTypeEnum.PHONE;
     }
 
     /**
