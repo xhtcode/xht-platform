@@ -4,7 +4,7 @@ import com.xht.auth.captcha.enums.CaptchaBusinessTypeEnum;
 import com.xht.auth.captcha.service.ICaptchaService;
 import com.xht.auth.constant.CustomAuthorizationGrantType;
 import com.xht.auth.security.loginlock.ILoginLockService;
-import com.xht.auth.security.oauth2.server.authorization.AbstractAuthenticationProvider;
+import com.xht.auth.security.oauth2.server.authorization.BasicAuthenticationProvider;
 import com.xht.framework.common.enums.LoginTypeEnum;
 import com.xht.framework.security.core.userdetails.BasicUserDetails;
 import com.xht.framework.security.core.userdetails.BasicUserDetailsService;
@@ -25,7 +25,7 @@ import java.util.Map;
  * @author xht
  **/
 @Slf4j
-public class PhoneAuthenticationProvider extends AbstractAuthenticationProvider {
+public class PhoneAuthenticationProvider extends BasicAuthenticationProvider {
 
     private final BasicUserDetailsService basicUserDetailsService;
 
@@ -64,7 +64,7 @@ public class PhoneAuthenticationProvider extends AbstractAuthenticationProvider 
     protected BasicUserDetails getAuthenticatedPrincipal(RequestUserBO requestUserBO, Authentication authentication) {
         iCaptchaService.checkCustomGrantType(requestUserBO.getCustomGrantType());
         iCaptchaService.checkPhoneCode(requestUserBO.getPhone(), requestUserBO.getPhoneCode(), CaptchaBusinessTypeEnum.OAUTH2);
-        BasicUserDetails basicUserDetails = basicUserDetailsService.loadUserByUsername(requestUserBO.getPhone(), LoginTypeEnum.PHONE);
+        BasicUserDetails basicUserDetails = basicUserDetailsService.loadUserByUsername(getLoginUserName(requestUserBO), LoginTypeEnum.PHONE);
         basicUserDetailsService.validate(requestUserBO, basicUserDetails, false);
         iCaptchaService.removePhoneCode(requestUserBO.getPhone(), CaptchaBusinessTypeEnum.OAUTH2);
         return basicUserDetails;

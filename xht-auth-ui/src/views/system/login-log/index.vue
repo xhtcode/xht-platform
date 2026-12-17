@@ -45,9 +45,13 @@ const formatLoginStatus = (row: IdpLoginLogResponse) => {
       type = 'success'
       message = '成功'
       break
-    case 2:
+    case 0:
       message = '失败'
       type = 'error'
+      break
+    case 2:
+      message = '登出'
+      type = 'info'
       break
     default:
       type = 'primary'
@@ -56,8 +60,8 @@ const formatLoginStatus = (row: IdpLoginLogResponse) => {
   return h(ElTag, { type: type, onClick: () => showMessage(row) }, { default: () => message })
 }
 const showMessage = (row: IdpLoginLogResponse) => {
-  if (row.loginStatus === 2) {
-    useMessage().error(row.loginFailReason || '登录错误')
+  if (row.loginStatus === 0) {
+    useMessage().error(row.resultMsg || '登录错误')
   }
 }
 

@@ -8,6 +8,7 @@ import com.nimbusds.jose.proc.SecurityContext;
 import com.xht.auth.captcha.service.ICaptchaService;
 import com.xht.auth.configuration.properties.XhtOauth2Properties;
 import com.xht.auth.constant.AuthorizationConstant;
+import com.xht.auth.security.loginlock.ILoginLockService;
 import com.xht.auth.security.oauth2.OAuth2AuthorizationServerCustomizer;
 import com.xht.auth.security.oauth2.XhtAuthorizationServerConfigurer;
 import com.xht.auth.security.oauth2.jwt.XhtNimbusJwtDecoder;
@@ -16,6 +17,7 @@ import com.xht.auth.security.oauth2.server.authorization.token.OpaqueTokenClaims
 import com.xht.auth.security.oauth2.server.authorization.token.XhtOAuth2AccessTokenGenerator;
 import com.xht.auth.security.oauth2.server.authorization.token.XhtOAuth2RefreshTokenGenerator;
 import com.xht.auth.security.web.IdpAuthenticationEntryPoint;
+import com.xht.framework.oauth2.filter.TraceIdRequestFilter;
 import com.xht.framework.security.core.userdetails.BasicUserDetailsService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -35,6 +37,7 @@ import org.springframework.security.oauth2.server.authorization.token.Delegating
 import org.springframework.security.oauth2.server.authorization.token.JwtGenerator;
 import org.springframework.security.oauth2.server.authorization.token.OAuth2TokenGenerator;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.session.DisableEncodeUrlFilter;
 import org.springframework.security.web.util.matcher.MediaTypeRequestMatcher;
 
 import java.security.KeyPair;
@@ -57,6 +60,8 @@ public class IdpAutoConfiguration {
 
     private final ICaptchaService iCaptchaService;
 
+    private final ILoginLockService loginLockService;
+
     private final XhtOauth2Properties xhtOauth2Properties;
 
 
@@ -75,6 +80,7 @@ public class IdpAutoConfiguration {
         http.with(xhtAuthorizationServerConfigurer, (authorizationServer) -> {
             authorizationServer.setCaptchaService(iCaptchaService);
             authorizationServer.setUserDetailsService(basicUserDetailsService);
+            authorizationServer.setLoginLockService(loginLockService);
         });
         // 配置授权服务器 登录页面
         http.exceptionHandling((exceptions) -> {
@@ -89,6 +95,7 @@ public class IdpAutoConfiguration {
         http.authorizeHttpRequests((authorize) -> authorize.anyRequest().authenticated());
         http.oauth2ResourceServer(rs -> {
         });
+        http.addFilterBefore(new TraceIdRequestFilter(), DisableEncodeUrlFilter.class);
         return http.build();
     }
 

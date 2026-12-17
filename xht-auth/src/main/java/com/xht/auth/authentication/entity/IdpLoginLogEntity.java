@@ -4,9 +4,7 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
-import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
-import com.xht.framework.common.enums.LogStatusEnum;
-import com.xht.framework.log.event.LoginRequestInfo;
+import com.xht.auth.authentication.enums.LoginLogStatusEnum;
 import com.xht.framework.mybatis.domain.entity.DeleteEntity;
 import lombok.Data;
 
@@ -35,16 +33,16 @@ public class IdpLoginLogEntity extends DeleteEntity implements Serializable {
     private String traceId;
 
     /**
-     * 应用名称（英文标识）
-     */
-    @TableField(value = "application_name")
-    private String applicationName;
-
-    /**
      * 应用名称（中文名称）
      */
     @TableField(value = "app_name")
     private String appName;
+
+    /**
+     * 登录状态：0-失败 1-成功
+     */
+    @TableField(value = "login_status")
+    private LoginLogStatusEnum loginStatus;
 
     /**
      * 登录账号
@@ -53,16 +51,16 @@ public class IdpLoginLogEntity extends DeleteEntity implements Serializable {
     private String userName;
 
     /**
-     * 登录令牌Token
-     */
-    @TableField(value = "access_token")
-    private String accessToken;
-
-    /**
      * 登录类型：PASSWORD-密码登录 PHONE-手机号登录
      */
     @TableField(value = "login_type")
     private String loginType;
+
+    /**
+     * 客户端 IP
+     */
+    @TableField(value = "client_ip")
+    private String clientIp;
 
     /**
      * 登录IP地址
@@ -71,10 +69,34 @@ public class IdpLoginLogEntity extends DeleteEntity implements Serializable {
     private String loginIp;
 
     /**
-     * 浏览器/客户端标识
+     * 登录IP 归属地（城市 / 运营商，异步解析）
+     */
+    @TableField(value = "login_ip_region")
+    private String loginIpRegion;
+
+    /**
+     * UA，区分浏览器、APP、小程序
      */
     @TableField(value = "user_agent")
     private String userAgent;
+
+    /**
+     * 操作系统
+     */
+    @TableField(value = "os")
+    private String os;
+
+    /**
+     * 浏览器
+     */
+    @TableField(value = "browser")
+    private String browser;
+
+    /**
+     * 登录令牌Token
+     */
+    @TableField(value = "token_value")
+    private String tokenValue;
 
     /**
      * 登录时间
@@ -83,27 +105,9 @@ public class IdpLoginLogEntity extends DeleteEntity implements Serializable {
     private LocalDateTime loginTime;
 
     /**
-     * 登录状态：0-失败 1-成功
-     */
-    @TableField(value = "login_status")
-    private LogStatusEnum loginStatus;
-
-    /**
      * 登录失败原因
      */
-    @TableField(value = "login_fail_reason")
-    private String loginFailReason;
-
-    /**
-     * 登录请求信息（参数+请求头+请求体）
-     */
-    @TableField(value = "login_request_info", typeHandler = JacksonTypeHandler.class)
-    private LoginRequestInfo loginRequestInfo;
-
-    /**
-     * 登录响应信息
-     */
-    @TableField(value = "login_response_info", typeHandler = JacksonTypeHandler.class)
-    private Object loginResponseInfo;
+    @TableField(value = "result_msg")
+    private String resultMsg;
 
 }

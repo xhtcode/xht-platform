@@ -55,7 +55,7 @@ public class QrCodeQueryAuthenticationFilter extends QrCodeAbstractAuthenticatio
             QrCodeInfo qrCodeInfo = qrDataManager.getQrCodeInfo(qrCodeId).orElse(null);
             // 无效二维码或二维码已过期
             if (Objects.isNull(qrCodeInfo)) {
-                ServletUtils.writeJson(response, R.error().msg("无效二维码").build(createQrCodeResponse(null, null)));
+                ServletUtils.writeJson(response, R.error().msg("无效二维码").build(createQrCodeResponse(null)));
                 return;
             }
             boolean qrCodeExpire = qrCodeInfo.getExpiresTime().isBefore(LocalDateTime.now());
@@ -63,15 +63,15 @@ public class QrCodeQueryAuthenticationFilter extends QrCodeAbstractAuthenticatio
                 qrCodeInfo.setQrCodeStatus(QrCodeStatusEnum.EXPIRED);
                 qrDataManager.removeQrInfo(qrCodeInfo);
                 // 二维码已过期
-                ServletUtils.writeJson(response, R.error().msg("二维码已到期").build(createQrCodeResponse(qrCodeInfo, null)));
+                ServletUtils.writeJson(response, R.error().msg("二维码已到期").build(createQrCodeResponse(qrCodeInfo)));
                 return;
             }
             if (Objects.equals(qrCodeInfo.getQrCodeStatus(), QrCodeStatusEnum.WAITING)) {
-                ServletUtils.writeJson(response, R.ok().build(createQrCodeResponse(qrCodeInfo, null)));
+                ServletUtils.writeJson(response, R.ok().build(createQrCodeResponse(qrCodeInfo)));
                 return;
             }
             if (Objects.equals(qrCodeInfo.getQrCodeStatus(), QrCodeStatusEnum.SCANNED)) {
-                ServletUtils.writeJson(response, R.ok().build(createQrCodeResponse(qrCodeInfo, null)));
+                ServletUtils.writeJson(response, R.ok().build(createQrCodeResponse(qrCodeInfo)));
                 return;
             }
             BasicUserDetails userData = qrDataManager.getUserData(qrCodeInfo);
@@ -94,7 +94,7 @@ public class QrCodeQueryAuthenticationFilter extends QrCodeAbstractAuthenticatio
         }
     }
 
-    public QrCodeLoginFetchResponse createQrCodeResponse(QrCodeInfo qrCodeInfo, BasicUserDetails userData) {
+    public QrCodeLoginFetchResponse createQrCodeResponse(QrCodeInfo qrCodeInfo) {
         QrCodeLoginFetchResponse response = new QrCodeLoginFetchResponse();
         if (Objects.nonNull(qrCodeInfo)) {
             response.setQrCodeStatus(qrCodeInfo.getQrCodeStatus());

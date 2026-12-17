@@ -4,7 +4,7 @@ import com.xht.auth.captcha.enums.CaptchaBusinessTypeEnum;
 import com.xht.auth.captcha.service.ICaptchaService;
 import com.xht.auth.constant.CustomAuthorizationGrantType;
 import com.xht.auth.security.loginlock.ILoginLockService;
-import com.xht.auth.security.oauth2.server.authorization.AbstractAuthenticationProvider;
+import com.xht.auth.security.oauth2.server.authorization.BasicAuthenticationProvider;
 import com.xht.framework.common.enums.LoginTypeEnum;
 import com.xht.framework.security.core.userdetails.BasicUserDetails;
 import com.xht.framework.security.core.userdetails.BasicUserDetailsService;
@@ -25,7 +25,7 @@ import java.util.Map;
  * @author xht
  **/
 @Slf4j
-public class PassWordAuthenticationProvider extends AbstractAuthenticationProvider {
+public class PassWordAuthenticationProvider extends BasicAuthenticationProvider {
 
     private final BasicUserDetailsService basicUserDetailsService;
 
@@ -66,7 +66,7 @@ public class PassWordAuthenticationProvider extends AbstractAuthenticationProvid
         requestUserBO.checkPassWord();
         iCaptchaService.checkCustomGrantType(requestUserBO.getCustomGrantType());
         iCaptchaService.checkCaptcha(requestUserBO.getCaptchaKey(), requestUserBO.getCaptcha(), CaptchaBusinessTypeEnum.OAUTH2);
-        BasicUserDetails basicUserDetails = basicUserDetailsService.loadUserByUsername(requestUserBO.getUserName(), LoginTypeEnum.PASSWORD);
+        BasicUserDetails basicUserDetails = basicUserDetailsService.loadUserByUsername(getLoginUserName(requestUserBO), LoginTypeEnum.PASSWORD);
         basicUserDetailsService.validate(requestUserBO, basicUserDetails, true);
         return basicUserDetails;
     }

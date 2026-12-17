@@ -58,37 +58,65 @@ export interface IdpLoginLogQueryRequest extends PageQueryRequest {}
  */
 export interface IdpLoginLogResponse extends MetaResponse {
   /**
-   * id
+   * 主键ID
    * */
   id?: ModeIdType
+  /**
+   * 链路追踪ID
+   * */
+  traceId?: string
+  /**
+   * 应用名称（中文名称）
+   * */
+  appName?: string
+  /**
+   * 登录状态：0-失败 1-成功 2-登出
+   * */
+  loginStatus?: 0 | 1 | 2
   /**
    * 登录账号
    * */
   userName?: string
   /**
-   * 登录类型：PASSWORD-密码登录 PHONE-手机号登录
+   * 登录类型：password-密码登录 phone-手机号登录
    * */
   loginType?: string
+  /**
+   * 客户端IP
+   * */
+  clientIp?: string
   /**
    * 登录IP地址
    * */
   loginIp?: string
   /**
+   * 登录IP归属地（城市/运营商）
+   * */
+  loginIpRegion?: string
+  /**
    * 浏览器/客户端标识
    * */
   userAgent?: string
+  /**
+   * 操作系统
+   * */
+  os?: string
+  /**
+   * 浏览器
+   * */
+  browser?: string
+  /**
+   * 登录令牌Token
+   * */
+  tokenValue?: string
   /**
    * 登录时间
    * */
   loginTime?: string
   /**
-   * 登录状态：0-其他 1-正常 2-错误
+   * 登录结果信息（失败原因）
    * */
-  loginStatus?: 0 | 1 | 2
-  /**
-   * 登录失败原因
-   * */
-  loginFailReason?: string
+  resultMsg?: string
 }
 
 /**
