@@ -102,7 +102,7 @@ xht:
         expired: 300
     login:
       qr-code:
-        timeout: ${60 * 10}
+        timeout: 600
         key-prefix: xht:login:qrcode
       form:
         login-url: /sso/unLogin
