@@ -145,7 +145,7 @@ public class SecurityAutoConfiguration {
             configurer.setSuccessHandler(successHandler);
             configurer.setFailureHandler(failureHandler);
         });
-        XhtLoginProperties.FormLoginProperties formLogin = xhtLoginProperties.getFormLogin();
+        XhtLoginProperties.FormLoginProperties formLogin = xhtLoginProperties.getForm();
         http.with(XhtFormLoginConfigurer.formLogin(formLogin.getLoginUrl()), configurer -> {
             configurer.setLoginSuccessHandler(successHandler);
             configurer.setLoginFailureHandler(failureHandler);
@@ -157,7 +157,7 @@ public class SecurityAutoConfiguration {
             configurer.setCaptchaCodeParameter(formLogin.getCaptchaCodeParameter());
             configurer.setAgreementParameter(formLogin.getAgreementParameter());
         });
-        XhtLoginProperties.PhoneLogin phoneLogin = xhtLoginProperties.getPhoneLogin();
+        XhtLoginProperties.PhoneLogin phoneLogin = xhtLoginProperties.getPhone();
         http.with(XhtPhoneLoginConfigurer.phoneLogin(phoneLogin.getLoginUrl()), configurer -> {
             configurer.setLoginSuccessHandler(successHandler);
             configurer.setLoginFailureHandler(failureHandler);

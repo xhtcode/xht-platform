@@ -76,11 +76,11 @@ xht:
     # 登录失败锁定策略：按「失败次数-锁定时长（分钟）」映射锁定账号
     login-lock:
       enable: true
+      key-prefix: xht:login:lock # Redis key 前缀
       lock-minutes-map: # key=第几次失败，value=锁定时长（分钟）
         5: 10                    # 第5次失败锁10分钟
         6: 11                    # 第6次失败锁11分钟
         7: 12                    # 第7次失败锁12分钟，未配置的更多次数按已配置的最大档位封顶
-      key-prefix: xht:login:lock # Redis key 前缀
     whitelist:
       add-default-ignore-urls: true
       add-swagger-ignore-urls: true
@@ -100,18 +100,29 @@ xht:
     token:
       lightning-cache:
         expired: 300
+    login:
+      qr-code:
+        timeout: ${60 * 10}
+        key-prefix: xht:login:qrcode
+      form:
+        login-url: /sso/unLogin
+        username-parameter: username
+        password-parameter: password
+        captcha-key-parameter: captchaKey
+        captcha-code-parameter: captchaCode
+        agreement-parameter: agreement
+      phone:
+        login-url: /sso/phoneLogin
+        phone-parameter: phone
+        phone-code-parameter: phoneCode
+        agreement-parameter: agreement
   oauth2:
     grant-type:
       pass-word: 123456
     issuer: http://www.xht.sso.com:9000
     authorization-server:
       # 登录页路径由 AuthorizationConstant.LOGIN_PAGE_URL_PATH 统一管理（相对路径 /login），
-      # 安全链的 IdpAuthenticationEntryPoint 直接使用该常量，此处不再单独配置
       logout-url: /sso/logout
-      form-login-url: /sso/unLogin
-      phone-login-url: /sso/phoneLogin
-      # 授权确认页路径由 AuthorizationConstant.CONSENT_PAGE_URL_PATH 统一管理（相对路径 /consent，
-      # 与前端路由一致），OAuth2AuthorizationServerCustomizer 直接使用该常量，此处不再单独配置
     allowed-origins:
       - http://www.xht.sso.com:9000
       - http://localhost:9000

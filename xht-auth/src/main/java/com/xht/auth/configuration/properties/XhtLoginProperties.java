@@ -1,5 +1,8 @@
 package com.xht.auth.configuration.properties;
 
+import cn.hutool.core.util.StrUtil;
+import com.xht.framework.cache.core.CacheConstant;
+import com.xht.framework.cache.utils.Keys;
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
@@ -19,23 +22,44 @@ public class XhtLoginProperties {
     /**
      * 二维码登录配置
      */
-    private QrCodeLoginProperties qrCodeLogin = new QrCodeLoginProperties();
+    private QrCodeLoginProperties qrCode = new QrCodeLoginProperties();
 
     /**
      * 账号密码表单登录配置
      */
-    private FormLoginProperties formLogin = new FormLoginProperties();
+    private FormLoginProperties form = new FormLoginProperties();
 
     /**
      * 手机号验证码登录配置
      */
-    private PhoneLogin phoneLogin = new PhoneLogin();
+    private PhoneLogin phone = new PhoneLogin();
 
     /**
      * 二维码登录配置
      * 继承 EnableProperties，自带启用/禁用开关，默认开启
      */
+    @Data
     public static class QrCodeLoginProperties {
+
+        /**
+         * 二维码过期时间
+         */
+        private Long timeout = 60 * 10L;
+
+        /**
+         * 二维码redis缓存信息前缀
+         */
+        private String keyPrefix = "xht:login:qrcode";
+
+        /**
+         * 获取二维码缓存信息key
+         * @param key 二维码信息
+         * @return 二维码缓存信息key
+         */
+        public String formatterKey(String... key) {
+            String keyPrefix = StrUtil.removeSuffix(this.keyPrefix, CacheConstant.REDIS_KEY_DELIMITED);
+            return Keys.createKey(keyPrefix, key);
+        }
 
     }
 

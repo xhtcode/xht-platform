@@ -1,15 +1,16 @@
 package com.xht.auth.security.web.authentication.qr.manager;
 
+import com.xht.auth.configuration.properties.XhtLoginProperties;
 import com.xht.auth.security.web.authentication.qr.domain.QrCodeInfo;
 import com.xht.auth.security.web.authentication.qr.enums.QrCodeStatusEnum;
 import com.xht.framework.cache.repository.RedisRepository;
+import com.xht.framework.security.core.userdetails.BasicUserDetails;
 import com.xht.framework.utils.AssertUtils;
 import com.xht.framework.utils.IdUtils;
-import com.xht.framework.security.core.userdetails.BasicUserDetails;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.web.savedrequest.DefaultSavedRequest;
 import org.springframework.security.web.savedrequest.RequestCache;
 import org.springframework.stereotype.Component;
@@ -28,10 +29,15 @@ import java.util.concurrent.TimeUnit;
  **/
 @Slf4j
 @Component
-@RequiredArgsConstructor
 public class QrDataManager extends AbstractQrManager {
 
     private final RedisRepository redisRepository;
+
+    @Autowired
+    public QrDataManager(XhtLoginProperties qrCodeProperties, RedisRepository redisRepository) {
+        super(qrCodeProperties.getQrCode());
+        this.redisRepository = redisRepository;
+    }
 
     /**
      * 生成二维码票据
@@ -51,8 +57,8 @@ public class QrDataManager extends AbstractQrManager {
      * </p>
      *
      * @param requestCache 请求缓存，用于获取登录前保存的请求信息
-     * @param request HTTP请求对象
-     * @param response HTTP响应对象
+     * @param request      HTTP请求对象
+     * @param response     HTTP响应对象
      * @return 包含二维码ID、状态和过期时间等信息的QrCodeInfo对象
      */
     @Override
@@ -121,10 +127,10 @@ public class QrDataManager extends AbstractQrManager {
      * 用户数据在Redis中存储1分钟。
      * </p>
      *
-     * @param qrCodeInfo 二维码信息对象
+     * @param qrCodeInfo       二维码信息对象
      * @param basicUserDetails 用户详细信息
      * @throws IllegalArgumentException 当二维码信息、二维码ID或用户信息为空时抛出异常
-     * @throws IllegalStateException 当二维码状态不是已确认状态时抛出异常
+     * @throws IllegalStateException    当二维码状态不是已确认状态时抛出异常
      */
     @Override
     public void saveUserData(QrCodeInfo qrCodeInfo, BasicUserDetails basicUserDetails) {
@@ -162,7 +168,7 @@ public class QrDataManager extends AbstractQrManager {
      * @param qrCodeInfo 二维码信息对象
      * @return 用户详细信息对象
      * @throws IllegalArgumentException 当二维码信息或二维码ID为空时抛出异常
-     * @throws IllegalStateException 当二维码状态不是已确认状态时抛出异常
+     * @throws IllegalStateException    当二维码状态不是已确认状态时抛出异常
      */
     @Override
     public BasicUserDetails getUserData(QrCodeInfo qrCodeInfo) {

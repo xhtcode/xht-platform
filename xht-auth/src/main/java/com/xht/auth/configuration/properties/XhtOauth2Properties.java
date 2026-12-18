@@ -39,16 +39,6 @@ public class XhtOauth2Properties {
          */
         private String logoutUrl;
 
-        /**
-         * 表单登录地址
-         */
-        private String formLoginUrl;
-
-        /**
-         * 手机号登录地址
-         */
-        private String phoneLoginUrl;
-
     }
 
 }
