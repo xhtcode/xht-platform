@@ -1,6 +1,5 @@
 package com.xht.auth.security.web.authentication.phone;
 
-import com.xht.auth.constant.AuthorizationConstant;
 import com.xht.auth.security.core.userdetails.XhtPostAuthenticationChecks;
 import com.xht.auth.security.core.userdetails.XhtPreAuthenticationChecks;
 import com.xht.auth.security.web.authentication.AbstractXhtLoginConfigurer;
@@ -25,22 +24,22 @@ public class XhtPhoneLoginConfigurer extends AbstractXhtLoginConfigurer<XhtPhone
     /**
      * 登录处理URL
      */
-    private String loginProcessingUrl;
+    private final String loginProcessingUrl;
 
     /**
      * 表单登录手机号码字段名
      */
-    private String phoneParameter = AuthorizationConstant.SPRING_SECURITY_FORM_PHONE;
+    private String phoneParameter;
 
     /**
      * 表单登录手机验证码字段名
      */
-    private String phoneCodeParameter = AuthorizationConstant.SPRING_SECURITY_FORM_PHONE_CODE;
+    private String phoneCodeParameter;
 
     /**
      * 服务协议勾选字段参数名
      */
-    private String agreementParameter = AuthorizationConstant.SPRING_SECURITY_FORM_AGREEMENT;
+    private String agreementParameter;
 
     /**
      * 使用指定登录处理URL构造配置器

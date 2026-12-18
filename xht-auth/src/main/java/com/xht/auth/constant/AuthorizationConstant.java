@@ -40,41 +40,6 @@ public interface AuthorizationConstant {
     String OAUTH2_CLIENT_KEY_PREFIX = "xht:oauth2:client";
 
     /**
-     * Spring Security 表单登录用户名字段名
-     */
-    String SPRING_SECURITY_FORM_USERNAME = "username";
-
-    /**
-     * Spring Security 表单登录密码字段名
-     */
-    String SPRING_SECURITY_FORM_PASSWORD = "password";
-
-    /**
-     * Spring Security 表单登录验证码键字段名
-     */
-    String SPRING_SECURITY_FORM_CAPTCHA_KEY = "captchaKey";
-
-    /**
-     * Spring Security 表单登录验证码值字段名
-     */
-    String SPRING_SECURITY_FORM_CAPTCHA_CODE = "captchaCode";
-
-    /**
-     * Spring Security 表单登录手机号码字段名
-     */
-    String SPRING_SECURITY_FORM_PHONE = "phone";
-
-    /**
-     * Spring Security 表单登录手机验证码字段名
-     */
-    String SPRING_SECURITY_FORM_PHONE_CODE = "phoneCode";
-
-    /**
-     * Spring Security 表单登录服务协议勾选字段名
-     */
-    String SPRING_SECURITY_FORM_AGREEMENT = "agreement";
-
-    /**
      * OAuth2 授权缓存键
      */
     String AUTHORIZATION_TOKEN_KEY_PREFIX = "oauth2:authorization:token";

@@ -2,6 +2,7 @@ package com.xht.auth.configuration;
 
 import com.xht.auth.captcha.service.ICaptchaService;
 import com.xht.auth.configuration.properties.RememberMeProperties;
+import com.xht.auth.configuration.properties.XhtLoginProperties;
 import com.xht.auth.configuration.properties.XhtOauth2Properties;
 import com.xht.auth.constant.AuthorizationConstant;
 import com.xht.auth.security.web.IdpAuthenticationEntryPoint;
@@ -66,6 +67,8 @@ public class SecurityAutoConfiguration {
     private final PersistentTokenRepository persistentTokenRepository;
 
     private final RememberMeProperties rememberMeProperties;
+
+    private final XhtLoginProperties xhtLoginProperties;
 
     private final AbstractQrManager qrDataManager;
 
@@ -142,17 +145,27 @@ public class SecurityAutoConfiguration {
             configurer.setSuccessHandler(successHandler);
             configurer.setFailureHandler(failureHandler);
         });
-        http.with(XhtFormLoginConfigurer.formLogin(authorizationServer.getFormLoginUrl()), configurer -> {
+        XhtLoginProperties.FormLoginProperties formLogin = xhtLoginProperties.getFormLogin();
+        http.with(XhtFormLoginConfigurer.formLogin(formLogin.getLoginUrl()), configurer -> {
             configurer.setLoginSuccessHandler(successHandler);
             configurer.setLoginFailureHandler(failureHandler);
             configurer.setUserDetailsService(basicUserDetailsService);
             configurer.setICaptchaService(iCaptchaService);
+            configurer.setUsernameParameter(formLogin.getUsernameParameter());
+            configurer.setPasswordParameter(formLogin.getPasswordParameter());
+            configurer.setCaptchaKeyParameter(formLogin.getCaptchaKeyParameter());
+            configurer.setCaptchaCodeParameter(formLogin.getCaptchaCodeParameter());
+            configurer.setAgreementParameter(formLogin.getAgreementParameter());
         });
-        http.with(XhtPhoneLoginConfigurer.phoneLogin(authorizationServer.getPhoneLoginUrl()), configurer -> {
+        XhtLoginProperties.PhoneLogin phoneLogin = xhtLoginProperties.getPhoneLogin();
+        http.with(XhtPhoneLoginConfigurer.phoneLogin(phoneLogin.getLoginUrl()), configurer -> {
             configurer.setLoginSuccessHandler(successHandler);
             configurer.setLoginFailureHandler(failureHandler);
             configurer.setUserDetailsService(basicUserDetailsService);
             configurer.setICaptchaService(iCaptchaService);
+            configurer.setPhoneParameter(phoneLogin.getPhoneParameter());
+            configurer.setPhoneCodeParameter(phoneLogin.getPhoneCodeParameter());
+            configurer.setAgreementParameter(phoneLogin.getAgreementParameter());
         });
         http.oauth2Login(AbstractHttpConfigurer::disable);
         http.addFilterBefore(new TraceIdRequestFilter(), DisableEncodeUrlFilter.class);

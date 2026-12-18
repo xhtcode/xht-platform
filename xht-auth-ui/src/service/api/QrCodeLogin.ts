@@ -1,9 +1,10 @@
 import request from '@/utils/request'
+import { ApiResponse } from 'axios'
 
 /**
  * 生成二维码
  */
-export function generateQrCode() {
+export function generateQrCode(): Promise<ApiResponse<Record<string, any>>> {
   return request({
     method: 'get',
     url: '/sso/qrCode/login/generate',
@@ -14,7 +15,7 @@ export function generateQrCode() {
  * 获取二维码信息
  * @param qrCodeId 二维码id
  */
-export function queryQrCodeByID(qrCodeId: string) {
+export function queryQrCodeByID(qrCodeId: string): Promise<ApiResponse<Record<string, any>>> {
   return request({
     method: 'POST',
     url: `/qrcode/query`,

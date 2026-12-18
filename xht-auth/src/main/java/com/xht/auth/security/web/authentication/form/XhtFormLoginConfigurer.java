@@ -1,6 +1,5 @@
 package com.xht.auth.security.web.authentication.form;
 
-import com.xht.auth.constant.AuthorizationConstant;
 import com.xht.auth.security.core.userdetails.XhtPostAuthenticationChecks;
 import com.xht.auth.security.core.userdetails.XhtPreAuthenticationChecks;
 import com.xht.auth.security.web.authentication.AbstractXhtLoginConfigurer;
@@ -25,32 +24,32 @@ public class XhtFormLoginConfigurer extends AbstractXhtLoginConfigurer<XhtFormLo
     /**
      * 登录处理URL
      */
-    private String loginProcessingUrl;
+    private final String loginProcessingUrl;
 
     /**
      * 用户名字段参数名
      */
-    private String usernameParameter = AuthorizationConstant.SPRING_SECURITY_FORM_USERNAME;
+    private String usernameParameter;
 
     /**
      * 密码字段参数名
      */
-    private String passwordParameter = AuthorizationConstant.SPRING_SECURITY_FORM_PASSWORD;
+    private String passwordParameter;
 
     /**
      * 验证码键字段参数名
      */
-    private String captchaKeyParameter = AuthorizationConstant.SPRING_SECURITY_FORM_CAPTCHA_KEY;
+    private String captchaKeyParameter;
 
     /**
      * 验证码值字段参数名
      */
-    private String captchaCodeParameter = AuthorizationConstant.SPRING_SECURITY_FORM_CAPTCHA_CODE;
+    private String captchaCodeParameter;
 
     /**
      * 服务协议勾选字段参数名
      */
-    private String agreementParameter = AuthorizationConstant.SPRING_SECURITY_FORM_AGREEMENT;
+    private String agreementParameter;
 
     /**
      * 使用指定登录处理URL构造配置器
