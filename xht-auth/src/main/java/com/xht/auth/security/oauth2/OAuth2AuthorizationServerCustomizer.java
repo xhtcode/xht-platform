@@ -91,7 +91,7 @@ public class OAuth2AuthorizationServerCustomizer implements Customizer<OAuth2Aut
      */
     private Customizer<OAuth2TokenEndpointConfigurer> tokenEndpoint() {
         return tokenEndpoint -> {
-            tokenEndpoint.accessTokenResponseHandler(new TokenEndpointSuccessHandler());
+            tokenEndpoint.accessTokenResponseHandler(new TokenEndpointSuccessHandler(authorizationService));
             tokenEndpoint.errorResponseHandler(new TokenEndpointFailureHandler());
         };
     }

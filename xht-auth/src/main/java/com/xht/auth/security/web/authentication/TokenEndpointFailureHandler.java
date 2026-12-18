@@ -2,7 +2,6 @@ package com.xht.auth.security.web.authentication;
 
 import com.xht.auth.security.LoginLogUtils;
 import com.xht.auth.security.web.OAuth2ErrorHelper;
-import com.xht.framework.common.enums.LoginTypeEnum;
 import com.xht.framework.oauth2.token.response.Oauth2ErrorResponse;
 import com.xht.framework.oauth2.utils.SecurityUtils;
 import com.xht.framework.security.constant.SecurityConstant;
@@ -54,21 +53,11 @@ public class TokenEndpointFailureHandler implements AuthenticationFailureHandler
         boolean saveLog = true;
         String grantType = StringUtils.emptyToDefault(request.getParameter(SecurityConstant.REQUEST_OAUTH2_GRANT_TYPE), "unknown");
         String loginUserName = "";
-        String loginType = switch (grantType) {
-            case "password" -> {
-                loginUserName = request.getParameter(SecurityConstant.REQUEST_USERNAME);
-                yield LoginTypeEnum.PASSWORD.getValue();
-            }
-            case "phone" -> {
-                loginUserName = request.getParameter(SecurityConstant.REQUEST_PHONE);
-                yield LoginTypeEnum.PHONE.getValue();
-            }
-            case "authorization_code" -> "OAuth2 登录";
-            default -> {
-                saveLog = false;
-                yield "未知" + grantType;
-            }
-        };
+        switch (grantType) {
+            case "password" -> loginUserName = request.getParameter(SecurityConstant.REQUEST_USERNAME);
+            case "phone" -> loginUserName = request.getParameter(SecurityConstant.REQUEST_PHONE);
+            default -> saveLog = false;
+        }
         if (saveLog) {
             Object principal = authenticationRequest.getPrincipal();
             String clientName = "";
@@ -85,7 +74,7 @@ public class TokenEndpointFailureHandler implements AuthenticationFailureHandler
                 BasicUserDetails user = SecurityUtils.getUser();
                 loginUserName = user.getUsername();
             }
-            LoginLogUtils.saveTokenErrorLog(request, loginType, clientName, loginUserName, errorResponse.getErrorDescription());
+            LoginLogUtils.saveTokenErrorLog(request, grantType, clientName, loginUserName, errorResponse.getErrorDescription());
         }
         ServletUtils.writeJson(response, httpStatus, errorResponse);
     }

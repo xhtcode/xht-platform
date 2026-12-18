@@ -121,7 +121,7 @@ public class RedisOAuth2AuthorizationService implements OAuth2AuthorizationServi
     public OAuth2Authorization findByToken(String token, OAuth2TokenType tokenType) {
         Assert.hasText(token, "token cannot be empty");
         String tokenTypeValue = Optional.ofNullable(tokenType).map(OAuth2TokenType::getValue).orElse(null);
-        log.debug("从缓存中获取授权信息，tokenType:{} token:{}", tokenTypeValue, token);
+        log.debug("从缓存中获取授权信息，tokenType:`{}` token:`{}`", tokenTypeValue, token);
         String signature = MD5Utils.generateSignature(token);
         if (StringUtils.hasText(tokenTypeValue)) {
             return findByToken(signature, tokenTypeValue).orElse(null);
