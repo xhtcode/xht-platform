@@ -7,7 +7,7 @@ import { ApiResponse } from 'axios'
 export function generateQrCode(): Promise<ApiResponse<Record<string, any>>> {
   return request({
     method: 'get',
-    url: '/sso/qrCode/login/generate',
+    url: '/sso/qrCode/create',
   })
 }
 

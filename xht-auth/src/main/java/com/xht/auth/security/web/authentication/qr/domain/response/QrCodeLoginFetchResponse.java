@@ -20,16 +20,6 @@ public class QrCodeLoginFetchResponse {
     /**
      * 扫描人昵称
      */
-    private String name;
-
-    /**
-     * 跳转登录之前请求的接口
-     */
-    private String beforeLoginRequestUri;
-
-    /**
-     * 跳转登录之前请求参数
-     */
-    private String beforeLoginQueryString;
+    private String userName;
 
 }

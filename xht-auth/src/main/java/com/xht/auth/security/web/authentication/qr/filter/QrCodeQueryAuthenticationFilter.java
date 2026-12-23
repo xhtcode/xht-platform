@@ -5,6 +5,7 @@ import com.xht.auth.security.web.authentication.qr.domain.response.QrCodeLoginFe
 import com.xht.auth.security.web.authentication.qr.enums.QrCodeStatusEnum;
 import com.xht.auth.security.web.authentication.qr.exception.QyLoginException;
 import com.xht.framework.common.domain.R;
+import com.xht.framework.security.constant.SecurityConstant;
 import com.xht.framework.security.core.userdetails.BasicUserDetails;
 import com.xht.framework.utils.ServletUtils;
 import jakarta.servlet.FilterChain;
@@ -26,11 +27,6 @@ import java.util.Objects;
 @Slf4j
 public class QrCodeQueryAuthenticationFilter extends QrCodeAbstractAuthenticationFilter {
 
-    /**
-     * 二维码登录确认标记（请求域），成功处理器据此在响应中回传 confirmed 状态
-     */
-    public static final String QR_LOGIN_CONFIRMED_ATTR = "qrLoginConfirmed";
-
     @Setter
     private RememberMeServices rememberMeServices;
 
@@ -48,8 +44,6 @@ public class QrCodeQueryAuthenticationFilter extends QrCodeAbstractAuthenticatio
      */
     @Override
     protected void doFilter(HttpServletRequest request, HttpServletResponse response, FilterChain chain) throws ServletException, IOException {
-        String username = "测试";
-        log.debug("Creating new persistent login for user {}", username);
         String qrCodeId = request.getParameter("qrCodeId");
         try {
             QrCodeInfo qrCodeInfo = qrDataManager.getQrCodeInfo(qrCodeId).orElse(null);
@@ -78,14 +72,14 @@ public class QrCodeQueryAuthenticationFilter extends QrCodeAbstractAuthenticatio
             if (userData == null) {
                 throw new QyLoginException("用户信息获取失败!");
             }
-            UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(userData, null, userData.getAuthorities());
+            UsernamePasswordAuthenticationToken authenticationToken =
+                    new UsernamePasswordAuthenticationToken(userData, null, userData.getAuthorities());
             authenticationToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
             SecurityContextHolder.getContext().setAuthentication(authenticationToken);
             sessionStrategy.onAuthentication(authenticationToken, request, response);
             rememberMeServices.loginSuccess(request, response, authenticationToken);
             qrDataManager.removeQrInfo(qrCodeInfo);
-            // 标记本次轮询已完成登录，供成功处理器在响应体中回传 confirmed 状态，前端据此停止轮询
-            request.setAttribute(QR_LOGIN_CONFIRMED_ATTR, Boolean.TRUE);
+            request.setAttribute(SecurityConstant.QR_CODE_KEY, true);
             successHandler.onAuthenticationSuccess(request, response, authenticationToken);
         } catch (Exception e) {
             log.error("二维码登录失败: {}", e.getMessage(), e);
@@ -98,9 +92,7 @@ public class QrCodeQueryAuthenticationFilter extends QrCodeAbstractAuthenticatio
         QrCodeLoginFetchResponse response = new QrCodeLoginFetchResponse();
         if (Objects.nonNull(qrCodeInfo)) {
             response.setQrCodeStatus(qrCodeInfo.getQrCodeStatus());
-            response.setBeforeLoginRequestUri(qrCodeInfo.getBeforeLoginRequestUri());
-            response.setBeforeLoginQueryString(qrCodeInfo.getBeforeLoginQueryString());
-            response.setName(qrCodeInfo.getName());
+            response.setUserName(qrCodeInfo.getUserName());
         } else {
             response.setQrCodeStatus(QrCodeStatusEnum.EXPIRED);
         }

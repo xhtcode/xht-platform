@@ -3,8 +3,8 @@ package com.xht.auth.security.web.authentication;
 import com.xht.auth.security.LoginLogUtils;
 import com.xht.auth.security.loginlock.ILoginLockService;
 import com.xht.auth.security.web.authentication.qr.enums.QrCodeStatusEnum;
-import com.xht.auth.security.web.authentication.qr.filter.QrCodeQueryAuthenticationFilter;
 import com.xht.framework.common.domain.R;
+import com.xht.framework.security.constant.SecurityConstant;
 import com.xht.framework.utils.ServletUtils;
 import com.xht.framework.utils.StringUtils;
 import com.xht.framework.utils.spring.SpringContextUtils;
@@ -55,7 +55,7 @@ public class AuthorizationServerSuccessHandler extends SimpleUrlAuthenticationSu
         Map<String, Object> targetUrlMap = new HashMap<>();
         targetUrlMap.put("targetUrl", getRedirectUrl(redirectUrl));
         // 二维码轮询登录完成时回传 confirmed 状态，供前端停止轮询并跳转（其他登录方式不受影响）
-        if (Boolean.TRUE.equals(request.getAttribute(QrCodeQueryAuthenticationFilter.QR_LOGIN_CONFIRMED_ATTR))) {
+        if (Boolean.TRUE.equals(request.getAttribute(SecurityConstant.QR_CODE_KEY))) {
             targetUrlMap.put("qrCodeStatus", QrCodeStatusEnum.CONFIRMED.getValue());
         }
         // 登录成功后清除该账号的失败次数与锁定状态
@@ -66,6 +66,7 @@ public class AuthorizationServerSuccessHandler extends SimpleUrlAuthenticationSu
 
     /**
      * 获取重定向地址
+     *
      * @param redirectUrl 重定向地址
      * @return 重定向地址
      */

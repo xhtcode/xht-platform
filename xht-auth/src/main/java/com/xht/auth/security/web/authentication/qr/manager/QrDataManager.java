@@ -6,13 +6,12 @@ import com.xht.auth.security.web.authentication.qr.enums.QrCodeStatusEnum;
 import com.xht.framework.cache.repository.RedisRepository;
 import com.xht.framework.security.core.userdetails.BasicUserDetails;
 import com.xht.framework.utils.AssertUtils;
-import com.xht.framework.utils.IdUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.web.savedrequest.DefaultSavedRequest;
 import org.springframework.security.web.savedrequest.RequestCache;
+import org.springframework.security.web.savedrequest.SavedRequest;
 import org.springframework.stereotype.Component;
 import org.springframework.util.ObjectUtils;
 
@@ -40,16 +39,6 @@ public class QrDataManager extends AbstractQrManager {
     }
 
     /**
-     * 生成二维码票据
-     *
-     * @return 二维码票据字符串
-     */
-    @Override
-    public String generateQrTicket() {
-        return IdUtils.simpleUUID();
-    }
-
-    /**
      * 生成二维码ID并初始化二维码信息
      * <p>
      * 该方法会创建一个待扫描状态的二维码，保存请求缓存中的原始请求信息，
@@ -64,29 +53,22 @@ public class QrDataManager extends AbstractQrManager {
     @Override
     public QrCodeInfo generateQrId(RequestCache requestCache, HttpServletRequest request, HttpServletResponse response) {
         String qrCodeId = "1";
-        QrCodeInfo qrCodeInfo = QrCodeInfo.builder().qrCodeId(qrCodeId)
+        QrCodeInfo qrCodeInfo = QrCodeInfo
+                .builder()
+                .qrCodeId(qrCodeId)
                 // 待扫描状态
                 .qrCodeStatus(QrCodeStatusEnum.WAITING)
                 // 1分钟后过期
-                .expiresTime(LocalDateTime.now().plusMinutes(2L)).build();
-        // 获取当前request
+                .expiresTime(LocalDateTime.now().plusMinutes(2L))
+                .build();
         // 获取当前session
-        DefaultSavedRequest savedRequest = (DefaultSavedRequest) requestCache.getRequest(request, response);
+        SavedRequest savedRequest = requestCache.getRequest(request, response);
         if (Objects.nonNull(savedRequest)) {
-            // 获取查询参数与请求路径
-            String queryString = savedRequest.getQueryString();
-            String requestUri = savedRequest.getRequestURI();
-            // 前后端不分离根据请求路径和请求参数跳转
-            qrCodeInfo.setBeforeLoginRequestUri(requestUri);
-            qrCodeInfo.setBeforeLoginQueryString(queryString);
-
-            // 获取跳转登录之前访问url的query parameter
             String[] scopes = savedRequest.getParameterValues("scope");
             if (!ObjectUtils.isEmpty(scopes)) {
                 // 不为空获取第一个并设置进二维码信息中
                 qrCodeInfo.setScopes(Set.of(scopes[0].split(" ")));
             }
-            // 前端可以根据scope显示要获取的信息，或固定显示要获取的信息
         }
         // 因为上边设置的过期时间是2分钟，这里设置10分钟过期，可根据业务自行调整过期时间
         redisRepository.set(buildQrDataKey(qrCodeId), qrCodeInfo, qrCodeProperties.getTimeout(), TimeUnit.SECONDS);
@@ -155,6 +137,7 @@ public class QrDataManager extends AbstractQrManager {
         AssertUtils.notNull(qrCodeInfo, "二维码信息不能为空.");
         AssertUtils.hasText(qrCodeInfo.getQrCodeId(), "二维码ID不能为空.");
         AssertUtils.hasText(qrCodeInfo.getQrCodeTicket(), "二维码票据不能为空.");
+        redisRepository.delete(buildQrDataKey(qrCodeInfo.getQrCodeId()));
         redisRepository.delete(buildQrTicketKey(qrCodeInfo.getQrCodeId(), qrCodeInfo.getQrCodeTicket()));
         redisRepository.delete(buildQrUserinfoKey(qrCodeInfo.getQrCodeId()));
     }

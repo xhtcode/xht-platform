@@ -69,13 +69,8 @@ public interface SecurityConstant {
     String ROLE_PREFIX = "ROLE_";
 
     /**
-     * 过期时间
-     */
-    long QR_CODE_INFO_TIMEOUT = 60 * 10;
-
-    /**
      * 二维码信息前缀
      */
-    String QR_CODE_KEY_PREFIX = "xht:login:qrcode";
+    String QR_CODE_KEY = "XHT_QRCODE";
 
 }

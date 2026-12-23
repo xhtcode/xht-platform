@@ -8,7 +8,7 @@ import lombok.Data;
  * @author xht
  */
 @Data
-public class QrCodeLoginConsentRequest {
+public class QrCodeLoginConfirmRequest {
 
     /**
      * 是否同意

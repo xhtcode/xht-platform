@@ -47,28 +47,22 @@ public class QrCodeInfo implements Serializable {
     private LocalDateTime expiresTime;
 
     /**
+     * 扫描人昵称
+     */
+    private String userName;
+
+    /**
      * 扫描人头像
      */
     private String avatarUrl;
 
     /**
-     * 扫描人昵称
+     * 昵称
      */
-    private String name;
-
+    private String nickName;
     /**
      * 待确认的scope
      */
     private Set<String> scopes;
-
-    /**
-     * 跳转登录之前请求的接口
-     */
-    private String beforeLoginRequestUri;
-
-    /**
-     * 跳转登录之前请求参数
-     */
-    private String beforeLoginQueryString;
 
 }

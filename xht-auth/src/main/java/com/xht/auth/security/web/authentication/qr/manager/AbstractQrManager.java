@@ -73,13 +73,6 @@ public abstract class AbstractQrManager {
     }
 
     /**
-     * 生成二维码票据
-     *
-     * @return 二维码票据字符串
-     */
-    public abstract String generateQrTicket();
-
-    /**
      * 生成二维码ID并初始化二维码信息
      * <p>
      * 该方法会创建一个待扫描状态的二维码，保存请求缓存中的原始请求信息，
