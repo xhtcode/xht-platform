@@ -136,9 +136,11 @@ public class QrDataManager extends AbstractQrManager {
     public void removeQrInfo(QrCodeInfo qrCodeInfo) {
         AssertUtils.notNull(qrCodeInfo, "二维码信息不能为空.");
         AssertUtils.hasText(qrCodeInfo.getQrCodeId(), "二维码ID不能为空.");
-        AssertUtils.hasText(qrCodeInfo.getQrCodeTicket(), "二维码票据不能为空.");
         redisRepository.delete(buildQrDataKey(qrCodeInfo.getQrCodeId()));
-        redisRepository.delete(buildQrTicketKey(qrCodeInfo.getQrCodeId(), qrCodeInfo.getQrCodeTicket()));
+        String qrCodeTicket = qrCodeInfo.getQrCodeTicket();
+        if (qrCodeTicket != null) {
+            redisRepository.delete(buildQrTicketKey(qrCodeInfo.getQrCodeId(), qrCodeTicket));
+        }
         redisRepository.delete(buildQrUserinfoKey(qrCodeInfo.getQrCodeId()));
     }
 

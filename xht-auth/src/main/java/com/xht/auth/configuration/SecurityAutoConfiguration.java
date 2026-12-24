@@ -141,6 +141,9 @@ public class SecurityAutoConfiguration {
             rememberMeConfigurer.tokenRepository(persistentTokenRepository);
         });
         http.with(XhtQrCodeLoginConfigurer.qrCodeLogin(), configurer -> {
+            configurer.setLoginSuccessHandler(successHandler);
+            configurer.setLoginFailureHandler(failureHandler);
+            configurer.setUserDetailsService(basicUserDetailsService);
             configurer.setQrDataManager(qrDataManager);
             configurer.setSuccessHandler(successHandler);
             configurer.setFailureHandler(failureHandler);

@@ -73,7 +73,6 @@ public abstract class AbstractXhtAuthenticationFilter<T extends AbstractXhtAuthe
             setDetails(request, authenticationToken);
             return getAuthenticationManager().authenticate(authenticationToken);
         } catch (AuthenticationException e) {
-            log.error("Authentication request failed: ", e);
             if (Objects.nonNull(authenticationToken)) {
                 e.setAuthenticationRequest(authenticationToken);
             }

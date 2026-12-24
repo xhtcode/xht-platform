@@ -29,6 +29,11 @@ public enum LoginTypeEnum implements XhtEnum<String>, Serializable {
      * 短信验证码
      */
     PHONE("phone"),
+
+    /**
+     * 二维码登录
+     */
+    QR_CODE("qr_code"),
     ;
 
     /**

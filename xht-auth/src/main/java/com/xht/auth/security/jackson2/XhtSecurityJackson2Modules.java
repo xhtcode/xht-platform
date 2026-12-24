@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.Version;
 import com.fasterxml.jackson.databind.module.SimpleModule;
 import com.xht.auth.security.web.authentication.form.token.XhtFormLoginToken;
 import com.xht.auth.security.web.authentication.phone.token.XhtPhoneLoginToken;
+import com.xht.auth.security.web.authentication.qr.token.XhtQrLoginToken;
 import com.xht.framework.jackson.mixin.HashSetMixin;
 
 import java.util.HashSet;
@@ -36,6 +37,8 @@ public final class XhtSecurityJackson2Modules extends SimpleModule {
                 XhtFormLoginTokenMixin.class);
         context.setMixInAnnotations(XhtPhoneLoginToken.class,
                 XhtPhoneLoginTokenMixin.class);
+        context.setMixInAnnotations(XhtQrLoginToken.class,
+                XhtQrLoginTokenDeserializer.class);
         context.setMixInAnnotations(HashSet.class,
                 HashSetMixin.class);
     }

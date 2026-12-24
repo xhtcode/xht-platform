@@ -48,7 +48,7 @@ public class IdpSpaController {
             query = query.replaceAll("(?i)&amp(?:%3B|;)?", "&");
         }
         String target = loginPage + path + (query != null ? "?" + query : "");
-        log.info("path={} query={} target={}", path, query, target);
+        log.debug("path={} query={} target={}", path, query, target);
         return ResponseEntity.status(HttpStatus.FOUND).location(URI.create(target)).build();
     }
 

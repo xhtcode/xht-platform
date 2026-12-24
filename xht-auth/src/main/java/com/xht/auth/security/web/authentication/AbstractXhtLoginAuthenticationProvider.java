@@ -97,6 +97,9 @@ public abstract class AbstractXhtLoginAuthenticationProvider<T extends AbstractX
         if (Objects.equals(loginType, LoginTypeEnum.PHONE)) {
             return;
         }
+        if (Objects.equals(loginType, LoginTypeEnum.QR_CODE)) {
+            return;
+        }
         if (authentication.getCredentials() == null) {
             log.debug("Failed to authenticate since no credentials provided");
             throw new BadCredentialsException("AbstractUserDetailsAuthenticationProvider.badCredentials Bad credentials");

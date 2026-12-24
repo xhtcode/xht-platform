@@ -68,9 +68,4 @@ public interface SecurityConstant {
      */
     String ROLE_PREFIX = "ROLE_";
 
-    /**
-     * 二维码信息前缀
-     */
-    String QR_CODE_KEY = "XHT_QRCODE";
-
 }
