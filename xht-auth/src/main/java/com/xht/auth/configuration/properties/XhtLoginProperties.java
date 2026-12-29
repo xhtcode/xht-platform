@@ -20,6 +20,11 @@ import org.springframework.stereotype.Component;
 public class XhtLoginProperties {
 
     /**
+     * 静态资源登录URL
+     */
+    private String staticLoginUrl;
+
+    /**
      * 二维码登录配置
      */
     private QrCodeLoginProperties qrCode = new QrCodeLoginProperties();
@@ -53,6 +58,7 @@ public class XhtLoginProperties {
 
         /**
          * 获取二维码缓存信息key
+         *
          * @param key 二维码信息
          * @return 二维码缓存信息key
          */

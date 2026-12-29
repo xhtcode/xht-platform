@@ -1,8 +1,9 @@
 package com.xht.auth.authentication.controller;
 
+import com.xht.auth.configuration.properties.XhtLoginProperties;
 import com.xht.auth.constant.AuthorizationConstant;
+import com.xht.framework.utils.AssertUtils;
 import jakarta.servlet.http.HttpServletRequest;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpStatus;
@@ -21,10 +22,15 @@ import java.net.URI;
 @Slf4j
 @Profile(AuthorizationConstant.FRONTEND_NO_BUNDLE)
 @Controller
-@RequiredArgsConstructor
 public class IdpSpaController {
 
-    private static final String loginPage = "http://www.xht.sso.com:5173";
+    private final XhtLoginProperties xhtLoginProperties;
+
+    public IdpSpaController(XhtLoginProperties xhtLoginProperties) {
+        AssertUtils.notNull(xhtLoginProperties, "XhtLoginProperties cannot be null");
+        AssertUtils.hasText(xhtLoginProperties.getStaticLoginUrl(), "Login page cannot be empty");
+        this.xhtLoginProperties = xhtLoginProperties;
+    }
 
     /**
      * 把后端端口上的页面请求转到对外入口。
@@ -38,6 +44,7 @@ public class IdpSpaController {
     @GetMapping({AuthorizationConstant.LOGIN_PAGE_URL_PATH, AuthorizationConstant.CONSENT_PAGE_URL_PATH})
     public ResponseEntity<Void> redirectToPortal(HttpServletRequest request) {
         String origin = ServletUriComponentsBuilder.fromCurrentContextPath().build().toUriString();
+        String loginPage = xhtLoginProperties.getStaticLoginUrl();
         if (origin.equals(loginPage)) {
             return ResponseEntity.notFound().build();
         }

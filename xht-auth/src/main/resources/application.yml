@@ -116,6 +116,7 @@ xht:
         phone-parameter: phone
         phone-code-parameter: phoneCode
         agreement-parameter: agreement
+      static-login-url: http://www.xht.sso.com:5173
   oauth2:
     grant-type:
       pass-word: 123456
