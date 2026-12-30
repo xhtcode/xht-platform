@@ -1,7 +1,7 @@
 package com.xht.platform.blog.client.fallback;
 
 import com.xht.framework.common.domain.R;
-import com.xht.framework.log.dto.BLogDTO;
+import com.xht.platform.common.audit.dto.BLogDTO;
 import com.xht.framework.openfeign.fallback.BasicFallback;
 import com.xht.platform.blog.client.BLogFeignClient;
 

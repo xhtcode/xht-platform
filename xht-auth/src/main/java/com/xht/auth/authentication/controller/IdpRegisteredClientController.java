@@ -7,7 +7,7 @@ import com.xht.auth.authentication.domain.response.IdpRegisteredClientResponse;
 import com.xht.auth.authentication.service.IIdpRegisteredClientService;
 import com.xht.framework.common.domain.R;
 import com.xht.framework.common.domain.response.PageResponse;
-import com.xht.framework.log.annotations.BLog;
+import com.xht.platform.common.audit.annotations.BLog;
 import com.xht.framework.oauth2.annotation.CheckMenu;
 import com.xht.framework.validation.Groups;
 import io.swagger.v3.oas.annotations.Operation;

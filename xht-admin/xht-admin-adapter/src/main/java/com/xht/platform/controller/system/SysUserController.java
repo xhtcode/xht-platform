@@ -3,7 +3,7 @@ package com.xht.platform.controller.system;
 import com.xht.framework.common.domain.R;
 import com.xht.framework.common.domain.response.PageResponse;
 import com.xht.framework.common.enums.UserStatusEnum;
-import com.xht.framework.log.annotations.BLog;
+import com.xht.platform.common.audit.annotations.BLog;
 import com.xht.framework.oauth2.annotation.CheckMenu;
 import com.xht.framework.oauth2.annotation.IsAdmin;
 import com.xht.framework.validation.Groups;

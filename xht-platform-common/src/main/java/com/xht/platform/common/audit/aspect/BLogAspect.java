@@ -1,15 +1,15 @@
-package com.xht.framework.log.aspect;
+package com.xht.platform.common.audit.aspect;
 
 import cn.hutool.core.net.NetUtil;
 import com.xht.framework.common.constant.StringConstant;
 import com.xht.framework.common.enums.LogStatusEnum;
 import com.xht.framework.jackson.JsonUtils;
-import com.xht.framework.log.annotations.BLog;
-import com.xht.framework.log.dto.BLogDTO;
-import com.xht.framework.log.repository.BLogRepository;
+import com.xht.platform.common.audit.dto.BLogDTO;
 import com.xht.framework.utils.IpUtils;
 import com.xht.framework.utils.ServletUtils;
 import com.xht.framework.utils.mdc.TraceIdUtils;
+import com.xht.platform.common.audit.annotations.BLog;
+import com.xht.platform.common.audit.api.IBLogClient;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.Data;
@@ -23,6 +23,7 @@ import org.aspectj.lang.reflect.CodeSignature;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.stereotype.Component;
 import org.springframework.util.StopWatch;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -41,6 +42,7 @@ import java.util.regex.Pattern;
  */
 @Slf4j
 @Aspect
+@Component
 @RequiredArgsConstructor
 public class BLogAspect {
 
@@ -50,7 +52,7 @@ public class BLogAspect {
     private static final Pattern SENSITIVE_FIELD_PATTERN = Pattern.compile(
             "(?i)\"(password|oldPassword|newPassword|confirmPassword|secret|clientSecret|accessToken|refreshToken|token|authorization)\"\\s*:\\s*\"[^\"]*\"");
 
-    private final BLogRepository bLogRepository;
+    private final IBLogClient ibLogClient;
 
     @Value("${spring.application.name:unknown}")
     private String applicationName;
@@ -101,7 +103,7 @@ public class BLogAspect {
             stopWatch.stop();
             bLogDTO.setExecuteCost(stopWatch.getTotalTimeMillis());
             try {
-                bLogRepository.save(bLogDTO);
+                ibLogClient.saveLog(bLogDTO);
             } catch (Exception e) {
                 log.error("日志保存失败 {}", e.getMessage(), e);
             }

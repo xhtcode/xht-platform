@@ -1,7 +1,7 @@
 package com.xht.platform.common.audit.api;
 
 import com.xht.framework.common.domain.R;
-import com.xht.framework.log.dto.BLogDTO;
+import com.xht.platform.common.audit.dto.BLogDTO;
 
 /**
  * 描述：日志存储契约

@@ -1,4 +1,4 @@
-package com.xht.framework.log.annotations;
+package com.xht.platform.common.audit.annotations;
 
 import java.lang.annotation.*;
 

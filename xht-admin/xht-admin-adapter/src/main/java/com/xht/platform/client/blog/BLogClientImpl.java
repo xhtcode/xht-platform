@@ -1,7 +1,7 @@
 package com.xht.platform.client.blog;
 
 import com.xht.framework.common.domain.R;
-import com.xht.framework.log.dto.BLogDTO;
+import com.xht.platform.common.audit.dto.BLogDTO;
 import com.xht.framework.security.annotation.IgnoreAuth;
 import com.xht.platform.audit.service.IBLogService;
 import com.xht.platform.common.audit.api.IBLogClient;

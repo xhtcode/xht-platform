@@ -1,10 +1,7 @@
 package com.xht.framework.log.autoconfigure;
 
-import com.xht.framework.log.aspect.BLogAspect;
 import com.xht.framework.log.aspect.MethodTimeAspect;
-import com.xht.framework.log.repository.BLogRepository;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -19,17 +16,6 @@ public class LogAutoConfiguration {
 
     public LogAutoConfiguration() {
         log.debug("【xht-log-spring-boot-starter】 启动成功！");
-    }
-
-    /**
-     * 日志切面
-     *
-     * @return {@link BLogAspect}
-     */
-    @Bean
-    @ConditionalOnBean(BLogRepository.class)
-    public BLogAspect logAspect(BLogRepository bLogRepository) {
-        return new BLogAspect(bLogRepository);
     }
 
     /**

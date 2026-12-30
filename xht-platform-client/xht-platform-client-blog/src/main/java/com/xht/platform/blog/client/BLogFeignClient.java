@@ -1,7 +1,7 @@
 package com.xht.platform.blog.client;
 
 import com.xht.framework.common.domain.R;
-import com.xht.framework.log.dto.BLogDTO;
+import com.xht.platform.common.audit.dto.BLogDTO;
 import com.xht.framework.openfeign.annotation.FeignIgnoreAuth;
 import com.xht.platform.blog.client.factory.BLogClientFallbackFactory;
 import com.xht.platform.common.AdminConstants;

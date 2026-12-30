@@ -1,7 +1,7 @@
 package com.xht.platform.controller.area;
 
 import com.xht.framework.common.domain.R;
-import com.xht.framework.log.annotations.BLog;
+import com.xht.platform.common.audit.annotations.BLog;
 import com.xht.framework.oauth2.annotation.CheckMenu;
 import com.xht.framework.security.annotation.IgnoreAuth;
 import com.xht.framework.validation.Groups;

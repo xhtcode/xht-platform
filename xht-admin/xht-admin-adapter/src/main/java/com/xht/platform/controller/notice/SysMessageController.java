@@ -2,7 +2,7 @@ package com.xht.platform.controller.notice;
 
 import com.xht.framework.common.domain.R;
 import com.xht.framework.common.domain.response.PageResponse;
-import com.xht.framework.log.annotations.BLog;
+import com.xht.platform.common.audit.annotations.BLog;
 import com.xht.platform.notice.domain.query.SysMessageInfoQuery;
 import com.xht.platform.notice.domain.query.SysMessageQuery;
 import com.xht.platform.notice.domain.response.SysMessageResponse;

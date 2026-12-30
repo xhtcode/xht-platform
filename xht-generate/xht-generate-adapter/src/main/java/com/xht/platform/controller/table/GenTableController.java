@@ -2,7 +2,7 @@ package com.xht.platform.controller.table;
 
 import com.xht.framework.common.domain.R;
 import com.xht.framework.common.domain.response.PageResponse;
-import com.xht.framework.log.annotations.BLog;
+import com.xht.platform.common.audit.annotations.BLog;
 import com.xht.framework.validation.Groups;
 import com.xht.platform.table.domain.form.ImportTableForm;
 import com.xht.platform.table.domain.form.TableColumnForm;

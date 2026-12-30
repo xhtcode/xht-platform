@@ -1,7 +1,7 @@
 package com.xht.framework.log.aspect;
 
 import com.xht.framework.utils.StringUtils;
-import com.xht.framework.log.annotations.MethodTimeAnnotation;
+import com.xht.platform.common.audit.annotations.MethodTimeAnnotation;
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
@@ -24,7 +24,7 @@ public class MethodTimeAspect {
     /**
      * 定义切面需要使用的注释
      */
-    @Pointcut("@annotation(com.xht.framework.log.annotations.MethodTimeAnnotation)")
+    @Pointcut("@annotation(com.xht.platform.common.audit.annotations.MethodTimeAnnotation)")
     public void point() {
     }
 

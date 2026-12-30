@@ -1,7 +1,7 @@
 package com.xht.platform.controller.datasource;
 
 import com.xht.framework.common.domain.R;
-import com.xht.framework.log.annotations.BLog;
+import com.xht.platform.common.audit.annotations.BLog;
 import com.xht.framework.validation.Groups;
 import com.xht.platform.datasource.domain.form.GenDataSourceForm;
 import com.xht.platform.datasource.domain.query.GenDataSourceQuery;

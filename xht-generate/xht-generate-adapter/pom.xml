@@ -28,6 +28,10 @@
             <groupId>com.xht.framework</groupId>
             <artifactId>xht-spring-boot-starter-log</artifactId>
         </dependency>
+        <dependency>
+            <groupId>com.xht.platform</groupId>
+            <artifactId>xht-platform-common</artifactId>
+        </dependency>
     </dependencies>
 
     <build>

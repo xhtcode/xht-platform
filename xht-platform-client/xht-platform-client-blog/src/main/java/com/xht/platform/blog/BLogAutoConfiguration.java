@@ -1,11 +1,7 @@
 package com.xht.platform.blog;
 
-import com.xht.framework.log.annotations.ConditionalOnBLog;
-import com.xht.framework.log.configurers.BLogProperties;
-import com.xht.framework.log.repository.BLogRepository;
 import com.xht.platform.blog.client.BLogFeignClient;
 import com.xht.platform.blog.client.factory.BLogClientFallbackFactory;
-import com.xht.platform.blog.repository.BLogRepositoryImpl;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cloud.openfeign.EnableFeignClients;
 import org.springframework.context.annotation.Bean;
@@ -36,16 +32,4 @@ public class BLogAutoConfiguration {
     public BLogClientFallbackFactory bLogClientFallbackFactory() {
         return new BLogClientFallbackFactory();
     }
-
-    /**
-     * feign 方式的 blog 日志监听器
-     *
-     * @return blog 日志监听器
-     */
-    @Bean
-    @ConditionalOnBLog(value = BLogProperties.RepositoryType.FEIGN)
-    public BLogRepository bLogRepository() {
-        return new BLogRepositoryImpl();
-    }
-
 }
