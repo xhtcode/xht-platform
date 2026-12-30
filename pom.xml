@@ -43,12 +43,7 @@
         <dependencies>
             <dependency>
                 <groupId>com.xht.platform</groupId>
-                <artifactId>xht-admin-common</artifactId>
-                <version>1.0.0</version>
-            </dependency>
-            <dependency>
-                <groupId>com.xht.platform</groupId>
-                <artifactId>xht-generate-common</artifactId>
+                <artifactId>xht-platform-common</artifactId>
                 <version>1.0.0</version>
             </dependency>
             <dependency>

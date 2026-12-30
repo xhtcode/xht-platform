@@ -11,11 +11,17 @@
 
     <name>xht-platform-common</name>
     <artifactId>xht-platform-common</artifactId>
-    <packaging>pom</packaging>
+    <packaging>jar</packaging>
     <description>xht-common - 通用工具类</description>
 
-    <modules>
-        <module>xht-admin-common</module>
-    </modules>
-
+    <dependencies>
+        <dependency>
+            <groupId>com.xht.framework</groupId>
+            <artifactId>xht-framework-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.xht.framework</groupId>
+            <artifactId>xht-spring-boot-starter-log</artifactId>
+        </dependency>
+    </dependencies>
 </project>

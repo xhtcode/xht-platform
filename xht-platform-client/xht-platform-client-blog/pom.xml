@@ -17,7 +17,7 @@
     <dependencies>
         <dependency>
             <groupId>com.xht.platform</groupId>
-            <artifactId>xht-admin-common</artifactId>
+            <artifactId>xht-platform-common</artifactId>
         </dependency>
         <dependency>
             <groupId>com.xht.framework</groupId>

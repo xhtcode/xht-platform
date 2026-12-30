@@ -17,10 +17,6 @@
     <dependencies>
         <dependency>
             <groupId>com.xht.platform</groupId>
-            <artifactId>xht-generate-common</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.xht.platform</groupId>
             <artifactId>xht-generate-domain</artifactId>
         </dependency>
         <dependency>
