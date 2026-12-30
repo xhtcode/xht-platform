@@ -1,7 +1,7 @@
 package com.xht.platform.type.domain.query;
 
 import com.xht.framework.common.domain.query.PageBasicQuery;
-import com.xht.platform.common.enums.DataBaseTypeEnum;
+import com.xht.platform.datasource.enums.DataBaseTypeEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;

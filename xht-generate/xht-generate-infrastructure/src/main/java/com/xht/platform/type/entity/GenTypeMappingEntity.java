@@ -5,7 +5,7 @@ import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.xht.framework.mybatis.domain.entity.BasicEntity;
-import com.xht.platform.common.enums.DataBaseTypeEnum;
+import com.xht.platform.datasource.enums.DataBaseTypeEnum;
 import lombok.Data;
 
 import java.io.Serializable;

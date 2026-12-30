@@ -1,4 +1,4 @@
-package com.xht.platform.common.constant;
+package com.xht.platform.constant;
 
 /**
  * @author xht

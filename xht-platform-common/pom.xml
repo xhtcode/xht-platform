@@ -16,7 +16,6 @@
 
     <modules>
         <module>xht-admin-common</module>
-        <module>xht-generate-common</module>
     </modules>
 
 </project>

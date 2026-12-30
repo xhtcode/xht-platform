@@ -6,8 +6,8 @@ import cn.hutool.core.util.StrUtil;
 import com.xht.framework.exception.UtilException;
 import com.xht.framework.utils.CollectionUtils;
 import com.xht.framework.utils.spring.SpringContextUtils;
-import com.xht.platform.common.enums.DataBaseTypeEnum;
-import com.xht.platform.common.enums.PageStyleEnum;
+import com.xht.platform.datasource.enums.DataBaseTypeEnum;
+import com.xht.platform.table.enums.PageStyleEnum;
 import com.xht.platform.datasource.entity.GenDataSourceEntity;
 import com.xht.platform.generate.bo.ColumnBO;
 import com.xht.platform.generate.bo.TableBO;
@@ -22,7 +22,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import static com.xht.platform.common.constant.GenConstant.COLUMN_NOT_FORM;
+import static com.xht.platform.constant.GenConstant.COLUMN_NOT_FORM;
 
 /**
  * 生成信息辅助类

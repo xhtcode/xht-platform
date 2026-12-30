@@ -4,7 +4,7 @@ import cn.hutool.core.util.StrUtil;
 import com.xht.framework.exception.BusinessException;
 import com.xht.framework.exception.core.BusinessErrorCode;
 import com.xht.framework.utils.AssertUtils;
-import com.xht.platform.common.constant.GenConstant;
+import com.xht.platform.constant.GenConstant;
 import com.xht.platform.template.domain.form.GenTemplateForm;
 import com.xht.platform.template.converter.GenTemplateConverter;
 import com.xht.platform.template.dao.GenTemplateDao;

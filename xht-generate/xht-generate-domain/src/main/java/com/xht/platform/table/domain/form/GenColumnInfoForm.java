@@ -2,8 +2,8 @@ package com.xht.platform.table.domain.form;
 
 import com.xht.framework.common.domain.form.BasicForm;
 import com.xht.framework.validation.Groups;
-import com.xht.platform.common.enums.GenStatusEnum;
-import com.xht.platform.common.enums.IdPrimaryKeyEnum;
+import com.xht.platform.generate.enums.GenStatusEnum;
+import com.xht.platform.table.enums.IdPrimaryKeyEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Null;

@@ -4,13 +4,13 @@ import cn.hutool.core.util.StrUtil;
 import com.xht.framework.common.constant.StringConstant;
 import com.xht.framework.common.domain.bo.XhtBO;
 import com.xht.framework.utils.StringUtils;
-import com.xht.platform.common.constant.GenConstant;
+import com.xht.platform.constant.GenConstant;
 import lombok.Data;
 
 import java.io.Serial;
 import java.time.LocalDateTime;
 
-import static com.xht.platform.common.constant.GenConstant.PATH_SEPARATOR;
+import static com.xht.platform.constant.GenConstant.PATH_SEPARATOR;
 
 /**
  * 表信息 业务对象

@@ -1,7 +1,7 @@
 package com.xht.platform.strategy.database;
 
 import com.xht.framework.utils.AssertUtils;
-import com.xht.platform.common.enums.DataBaseTypeEnum;
+import com.xht.platform.datasource.enums.DataBaseTypeEnum;
 import com.xht.platform.generate.bo.ColumnBO;
 import com.xht.platform.generate.bo.TableBO;
 import com.xht.platform.strategy.sql.ColumnInfoRowMapper;

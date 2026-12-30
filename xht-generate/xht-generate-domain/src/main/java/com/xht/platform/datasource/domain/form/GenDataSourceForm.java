@@ -2,7 +2,7 @@ package com.xht.platform.datasource.domain.form;
 
 import com.xht.framework.common.domain.form.BasicForm;
 import com.xht.framework.validation.Groups;
-import com.xht.platform.common.enums.DataBaseTypeEnum;
+import com.xht.platform.datasource.enums.DataBaseTypeEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

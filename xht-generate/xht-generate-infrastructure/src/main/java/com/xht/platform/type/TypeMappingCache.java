@@ -1,7 +1,7 @@
 package com.xht.platform.type;
 
 import com.xht.framework.utils.AssertUtils;
-import com.xht.platform.common.enums.DataBaseTypeEnum;
+import com.xht.platform.datasource.enums.DataBaseTypeEnum;
 import com.xht.platform.type.dao.GenTypeMappingDao;
 import com.xht.platform.type.entity.GenTypeMappingEntity;
 import jakarta.annotation.PostConstruct;

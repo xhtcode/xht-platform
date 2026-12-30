@@ -1,4 +1,4 @@
-package com.xht.platform.common.enums;
+package com.xht.platform.generate.enums;
 
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.xht.framework.common.enums.XhtEnum;

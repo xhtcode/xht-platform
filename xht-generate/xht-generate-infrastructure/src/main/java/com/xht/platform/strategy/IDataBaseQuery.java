@@ -1,6 +1,6 @@
 package com.xht.platform.strategy;
 
-import com.xht.platform.common.enums.DataBaseTypeEnum;
+import com.xht.platform.datasource.enums.DataBaseTypeEnum;
 import com.xht.platform.generate.bo.ColumnBO;
 import com.xht.platform.generate.bo.TableBO;
 import org.springframework.jdbc.core.JdbcTemplate;

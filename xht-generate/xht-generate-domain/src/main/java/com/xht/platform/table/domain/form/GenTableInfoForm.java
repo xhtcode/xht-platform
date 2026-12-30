@@ -2,8 +2,8 @@ package com.xht.platform.table.domain.form;
 
 import com.xht.framework.common.domain.form.BasicForm;
 import com.xht.framework.validation.Groups;
-import com.xht.platform.common.enums.DataBaseTypeEnum;
-import com.xht.platform.common.enums.PageStyleEnum;
+import com.xht.platform.datasource.enums.DataBaseTypeEnum;
+import com.xht.platform.table.enums.PageStyleEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Null;

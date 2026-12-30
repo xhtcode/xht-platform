@@ -1,8 +1,8 @@
 package com.xht.platform.table.domain.response;
 
 import com.xht.framework.common.domain.response.MetaResponse;
-import com.xht.platform.common.enums.GenStatusEnum;
-import com.xht.platform.common.enums.IdPrimaryKeyEnum;
+import com.xht.platform.generate.enums.GenStatusEnum;
+import com.xht.platform.table.enums.IdPrimaryKeyEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 

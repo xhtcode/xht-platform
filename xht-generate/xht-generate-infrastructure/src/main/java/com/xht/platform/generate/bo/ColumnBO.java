@@ -5,16 +5,16 @@ import cn.hutool.core.util.StrUtil;
 import com.xht.framework.common.constant.StringConstant;
 import com.xht.framework.common.domain.bo.XhtBO;
 import com.xht.framework.utils.StringUtils;
-import com.xht.platform.common.enums.GenStatusEnum;
-import com.xht.platform.common.enums.IdPrimaryKeyEnum;
+import com.xht.platform.generate.enums.GenStatusEnum;
+import com.xht.platform.table.enums.IdPrimaryKeyEnum;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.io.Serial;
 import java.util.Objects;
 
-import static com.xht.platform.common.constant.GenConstant.COLUMN_NOT_FORM;
-import static com.xht.platform.common.constant.GenConstant.COLUMN_NOT_LIST;
+import static com.xht.platform.constant.GenConstant.COLUMN_NOT_FORM;
+import static com.xht.platform.constant.GenConstant.COLUMN_NOT_LIST;
 
 /**
  * 字段业务对象

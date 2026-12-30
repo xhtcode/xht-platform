@@ -9,7 +9,7 @@ import com.xht.framework.mybatis.utils.PageTool;
 import com.xht.framework.utils.CollectionUtils;
 import com.xht.framework.utils.AssertUtils;
 import com.xht.framework.utils.spring.SpringContextUtils;
-import com.xht.platform.common.enums.DataBaseTypeEnum;
+import com.xht.platform.datasource.enums.DataBaseTypeEnum;
 import com.xht.platform.datasource.dao.GenDataSourceDao;
 import com.xht.platform.datasource.entity.GenDataSourceEntity;
 import com.xht.platform.generate.bo.ColumnBO;

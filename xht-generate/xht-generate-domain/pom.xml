@@ -15,14 +15,9 @@
     <description>xht-generate-domain 代码生成器 domain 层</description>
 
     <dependencies>
-        <!-- Swagger Core -->
         <dependency>
-            <groupId>io.swagger.core.v3</groupId>
-            <artifactId>swagger-annotations-jakarta</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.xht.platform</groupId>
-            <artifactId>xht-generate-common</artifactId>
+            <groupId>com.xht.framework</groupId>
+            <artifactId>xht-framework-core</artifactId>
         </dependency>
     </dependencies>
 

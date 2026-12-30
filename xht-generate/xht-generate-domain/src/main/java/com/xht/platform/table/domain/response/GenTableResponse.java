@@ -2,8 +2,8 @@ package com.xht.platform.table.domain.response;
 
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.xht.framework.common.domain.response.MetaResponse;
-import com.xht.platform.common.enums.DataBaseTypeEnum;
-import com.xht.platform.common.enums.PageStyleEnum;
+import com.xht.platform.datasource.enums.DataBaseTypeEnum;
+import com.xht.platform.table.enums.PageStyleEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 

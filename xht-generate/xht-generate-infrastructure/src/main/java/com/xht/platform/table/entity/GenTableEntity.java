@@ -5,8 +5,8 @@ import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.xht.framework.mybatis.domain.entity.NoneDeleteEntity;
-import com.xht.platform.common.enums.DataBaseTypeEnum;
-import com.xht.platform.common.enums.PageStyleEnum;
+import com.xht.platform.datasource.enums.DataBaseTypeEnum;
+import com.xht.platform.table.enums.PageStyleEnum;
 import lombok.Data;
 
 import java.io.Serializable;

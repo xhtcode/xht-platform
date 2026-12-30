@@ -7,7 +7,7 @@ import com.xht.framework.exception.BusinessException;
 import com.xht.framework.exception.UtilException;
 import com.xht.framework.utils.CollectionUtils;
 import com.xht.framework.utils.StringUtils;
-import com.xht.platform.common.constant.GenConstant;
+import com.xht.platform.constant.GenConstant;
 import com.xht.platform.generate.bo.GenCodeCoreBO;
 import com.xht.platform.generate.bo.TableInfoBO;
 import com.xht.platform.generate.domain.form.GenCodeCoreForm;

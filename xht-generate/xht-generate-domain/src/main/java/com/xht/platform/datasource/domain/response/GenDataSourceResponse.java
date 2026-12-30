@@ -1,7 +1,7 @@
 package com.xht.platform.datasource.domain.response;
 
 import com.xht.framework.common.domain.response.MetaResponse;
-import com.xht.platform.common.enums.DataBaseTypeEnum;
+import com.xht.platform.datasource.enums.DataBaseTypeEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
