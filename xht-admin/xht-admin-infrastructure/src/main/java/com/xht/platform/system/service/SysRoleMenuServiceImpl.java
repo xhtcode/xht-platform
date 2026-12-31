@@ -16,6 +16,7 @@ import com.xht.platform.system.entity.SysRoleMenuEntity;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -46,6 +47,7 @@ public class SysRoleMenuServiceImpl implements ISysRoleMenuService {
      * @param bindRequest 角色菜单绑定请求
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void roleMenuBind(SysRoleMenuBindForm bindRequest) {
         Long roleId = bindRequest.getRoleId();
         SysRoleEntity role = sysRoleDao.findByIdOptional(roleId).orElse(null);

@@ -19,6 +19,15 @@ import lombok.Data;
 public class GenTemplateGroupForm extends BasicForm {
 
     /**
+     * Id
+     */
+    @Null(message = "Id必须为空", groups = {Groups.Create.class})
+    @NotNull(message = "Id参数不合法", groups = {Groups.Update.class})
+    @Positive(message = "Id参数不合法", groups = {Groups.Update.class})
+    @Schema(description = "Id")
+    private Long id;
+
+    /**
      * 分组名称
      */
     @NotBlank(message = "分组名称不能为空", groups = {Groups.Create.class, Groups.Update.class})
@@ -26,9 +35,9 @@ public class GenTemplateGroupForm extends BasicForm {
     private String groupName;
 
     /**
-     * 分组描述
+     * 分组排序
      */
-    @Schema(description = "分组描述")
+    @Schema(description = "分组排序")
     private Integer groupSort;
 
     /**

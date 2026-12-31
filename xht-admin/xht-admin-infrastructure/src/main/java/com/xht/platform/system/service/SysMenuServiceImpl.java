@@ -101,6 +101,7 @@ public class SysMenuServiceImpl implements ISysMenuService {
      * @param status 菜单状态
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void updateStatus(Long menuId, MenuStatusEnum status) {
         boolean exists = sysMenuDao.existsById(menuId);
         AssertUtils.isTrue(exists, BusinessErrorCode.DATA_NOT_EXIST, "菜单不存在");

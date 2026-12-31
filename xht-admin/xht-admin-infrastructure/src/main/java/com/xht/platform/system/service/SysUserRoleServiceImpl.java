@@ -14,6 +14,7 @@ import com.xht.platform.system.enums.RoleStatusEnum;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -38,12 +39,13 @@ public class SysUserRoleServiceImpl implements ISysUserRoleService {
 
 
     /**
-     * 根据用户ID查询角色ID列表
+     * 用户绑定角色
      *
      * @param userId  用户ID
      * @param roleIds 角色ID
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void userBindRole(Long userId, List<Long> roleIds) {
         boolean userExists = sysUserDao.existsById(userId);
         AssertUtils.isTrue(userExists, BusinessErrorCode.DATA_NOT_EXIST, "账号未注册或已注销");

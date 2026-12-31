@@ -54,6 +54,7 @@ public class SysUserServiceImpl implements ISysUserService {
      * @param userForm 用户创建请求对象
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void create(SysUserForm userForm) {
         SysUserDetailForm detail = userForm.getProfile();
         String idCard = detail.getIdCard();
@@ -141,6 +142,7 @@ public class SysUserServiceImpl implements ISysUserService {
      * @param form 用户更新请求对象
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void updatePassword(UpdatePwdFrom form) {
         Long userId = SecurityUtils.getUserId();
         SysUserEntity sysUserEntity = sysUserDao.findById(userId);
@@ -172,6 +174,7 @@ public class SysUserServiceImpl implements ISysUserService {
      * @param status 状态
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void updateStatus(Long userId, UserStatusEnum status) {
         boolean exists = sysUserDao.existsById(userId);
         AssertUtils.isTrue(!exists, BusinessErrorCode.DATA_NOT_EXIST, "用户不存在");

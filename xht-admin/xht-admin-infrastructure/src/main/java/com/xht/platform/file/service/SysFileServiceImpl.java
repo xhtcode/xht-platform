@@ -22,7 +22,7 @@ import java.util.Objects;
 
 /**
  * 描述： 系统文件服务实现
- * <p>文件元数据 CRUD、预览会话初始化、状态查询、内容输出与下载</p>
+ * <p>文件元数据上传、查询、分页与逻辑删除</p>
  *
  * @author xht
  **/
@@ -38,11 +38,12 @@ public class SysFileServiceImpl implements ISysFileService {
     private final FileStorageDao fileStorageDao;
 
     /**
-     * 根据文件ID删除文件记录（逻辑删除），并同步删除物理文件
+     * 根据文件ID删除文件记录（逻辑删除）
      *
      * @param fileId 文件ID
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void removeById(Long fileId) {
         AssertUtils.notNull(fileId, BusinessErrorCode.PARAM_ERROR);
         SysFileEntity sysFileEntity = sysFileDao.findById(fileId);

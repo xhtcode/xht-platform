@@ -41,6 +41,7 @@ public class GenTemplateServiceImpl implements IGenTemplateService {
      * 创建模板
      *
      * @param form 模板表单请求参数
+     * @return 模板ID
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -88,6 +89,11 @@ public class GenTemplateServiceImpl implements IGenTemplateService {
         genTemplateDao.updateFormRequest(form);
     }
 
+    /**
+     * 格式化模板路径与文件名：路径统一以分隔符开头和结尾，文件名去除前缀分隔符
+     *
+     * @param form 模板表单请求参数
+     */
     private void formatTemplate(GenTemplateForm form) {
         form.setTemplateFilePath(StrUtil.addSuffixIfNot(form.getTemplateFilePath(), GenConstant.PATH_SEPARATOR));
         form.setTemplateFilePath(StrUtil.addPrefixIfNot(form.getTemplateFilePath(), GenConstant.PATH_SEPARATOR));

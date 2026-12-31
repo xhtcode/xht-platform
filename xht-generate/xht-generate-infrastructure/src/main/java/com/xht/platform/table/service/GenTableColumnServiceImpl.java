@@ -29,7 +29,7 @@ public class GenTableColumnServiceImpl implements IGenTableColumnService {
      * 根据ID查询字段信息
      *
      * @param id 字段信息ID
-     * @return 字段信息信息
+     * @return 字段信息
      */
     @Override
     public GenTableColumnResponse findById(Long id) {
@@ -40,7 +40,7 @@ public class GenTableColumnServiceImpl implements IGenTableColumnService {
      * 根据表id查询字段信息
      *
      * @param tableId 表id
-     * @return 字段信息分页信息
+     * @return 字段信息列表
      */
     @Override
     public List<GenTableColumnResponse> listByTableId(Long tableId) {

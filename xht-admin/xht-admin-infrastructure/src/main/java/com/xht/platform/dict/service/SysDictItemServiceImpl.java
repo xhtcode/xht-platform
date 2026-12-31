@@ -103,9 +103,10 @@ public class SysDictItemServiceImpl implements ISysDictItemService {
     }
 
     /**
-     * 验证字典项是否存在 并判断是否是系统内置字典
+     * 校验系统字典项是否存在
      *
      * @param dictItemId 系统字典项ID
+     * @return 系统字典项实体
      */
     public SysDictItemEntity validateDictItemId(Long dictItemId) {
         // 检查系统字典管理器中是否存在指定ID的字典项

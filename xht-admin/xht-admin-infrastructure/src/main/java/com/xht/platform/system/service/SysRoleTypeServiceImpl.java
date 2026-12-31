@@ -58,6 +58,7 @@ public class SysRoleTypeServiceImpl implements ISysRoleTypeService {
      * @param form 角色类型表单请求参数
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void create(SysRoleTypeForm form) {
         Boolean exists = sysRoleTypeDao.existsTypeCode(null, form.getTypeCode());
         AssertUtils.isTrue(!exists, BusinessErrorCode.DATA_EXIST, "角色类型编码已存在");
@@ -162,6 +163,7 @@ public class SysRoleTypeServiceImpl implements ISysRoleTypeService {
      * @param bindRequest 角色类型菜单绑定请求
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void roleTypeMenuBind(SysRoleTypeMenuBindForm bindRequest) {
         Long roleTypeId = bindRequest.getRoleTypeId();
         SysRoleTypeEntity roleType = sysRoleTypeDao.findByIdOptional(roleTypeId).orElse(null);

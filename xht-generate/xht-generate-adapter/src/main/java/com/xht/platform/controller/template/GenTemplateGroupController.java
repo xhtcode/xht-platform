@@ -67,15 +67,14 @@ public class GenTemplateGroupController {
     /**
      * 根据ID更新模板分组
      *
-     * @param id   模板分组id
      * @param form 模板分组更新请求参数
      * @return 统一响应结果
      */
     @BLog(value = "模板分组管理", description = "修改模板分组")
     @Operation(summary = "根据ID更新模板分组", description = "根据提供的模板分组更新请求参数更新模板分组")
-    @PostMapping("/update/{id}")
-    public R<Void> updateById(@PathVariable Long id, @Validated(value = {Groups.Update.class}) @RequestBody GenTemplateGroupForm form) {
-        genTemplateGroupService.updateById(id, form);
+    @PostMapping("/update")
+    public R<Void> updateById(@Validated(value = {Groups.Update.class}) @RequestBody GenTemplateGroupForm form) {
+        genTemplateGroupService.updateById(form);
         return R.ok().build();
     }
 

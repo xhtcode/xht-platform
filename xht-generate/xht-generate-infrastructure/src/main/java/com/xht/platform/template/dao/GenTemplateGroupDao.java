@@ -17,12 +17,11 @@ import java.util.List;
 public interface GenTemplateGroupDao extends MapperRepository<GenTemplateGroupEntity, Long> {
 
     /**
-     * 更新菜单信息
+     * 更新模板分组信息
      *
-     * @param id 模板分组id
-     * @param form 菜单信息
+     * @param form 模板分组信息
      */
-    void updateFormRequest(Long id, GenTemplateGroupForm form);
+    void updateFormRequest(GenTemplateGroupForm form);
 
     /**
      * 根据提供的查询请求参数分页查询代码生成模板组信息

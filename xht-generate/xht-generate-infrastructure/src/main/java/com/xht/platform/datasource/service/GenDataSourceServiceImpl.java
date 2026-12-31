@@ -40,6 +40,7 @@ public class GenDataSourceServiceImpl implements IGenDataSourceService {
      * @param form 数据源表单请求参数
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void create(GenDataSourceForm form) {
         GenDataSourceEntity entity = genDataSourceConverter.toEntity(form);
         genDataSourceDao.save(entity);
@@ -52,6 +53,7 @@ public class GenDataSourceServiceImpl implements IGenDataSourceService {
      * @param id 数据源ID
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void removeById(Long id) {
         genDataSourceDao.deleteById(id);
     }
@@ -62,6 +64,7 @@ public class GenDataSourceServiceImpl implements IGenDataSourceService {
      * @param form 数据源更新请求参数
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void updateById(GenDataSourceForm form) {
         boolean menuExists = genDataSourceDao.existsById(form.getId());
         AssertUtils.isTrue(menuExists, BusinessErrorCode.DATA_NOT_EXIST, "数据源不存在");
@@ -83,7 +86,7 @@ public class GenDataSourceServiceImpl implements IGenDataSourceService {
      * 按条件查询数据源
      *
      * @param query 数据源查询请求参数
-     * @return 数据源分页信息
+     * @return 数据源列表
      */
     @Override
     public List<GenDataSourceResponse> findList(GenDataSourceQuery query) {
@@ -92,7 +95,7 @@ public class GenDataSourceServiceImpl implements IGenDataSourceService {
     }
 
     /**
-     * 测试链接
+     * 测试连接
      *
      * @param id 数据源ID
      * @return 测试结果 true:成功 false:失败

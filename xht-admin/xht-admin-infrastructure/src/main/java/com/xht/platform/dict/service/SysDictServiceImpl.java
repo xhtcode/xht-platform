@@ -18,6 +18,7 @@ import com.xht.platform.dict.entity.SysDictEntity;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Objects;
 
@@ -45,6 +46,7 @@ public class SysDictServiceImpl implements ISysDictService {
      * @param form 创建请求
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void create(SysDictForm form) {
         Boolean checkDictCode = sysDictDao.checkDictCode(null, form.getDictCode());
         AssertUtils.isTrue(!checkDictCode, BusinessErrorCode.DICT_CODE_EXIST);
@@ -59,6 +61,7 @@ public class SysDictServiceImpl implements ISysDictService {
      * @param dictId ID列表
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void removeById(Long dictId) {
         AssertUtils.notNull(dictId, BusinessErrorCode.PARAM_ERROR);
         SysDictEntity sysDictEntity = validateDictId(dictId);
@@ -69,7 +72,7 @@ public class SysDictServiceImpl implements ISysDictService {
     }
 
     /**
-     * 根据字典编码清楚缓存
+     * 根据字典编码清除缓存
      *
      * @param dictCode 字典编码
      */
@@ -86,6 +89,7 @@ public class SysDictServiceImpl implements ISysDictService {
      * @param form   更新请求
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void updateById(Long dictId, SysDictForm form) {
         AssertUtils.notNull(dictId, BusinessErrorCode.PARAM_ERROR);
         SysDictEntity exists = validateDictId(dictId);

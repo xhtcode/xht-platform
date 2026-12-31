@@ -34,6 +34,7 @@ public class SysNoticeTypeServiceImpl implements ISysNoticeTypeService {
      * @param form 通知类型表单请求参数
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void create(SysNoticeTypeForm form) {
         SysNoticeTypeEntity entity = sysNoticeTypeConverter.toEntity(form);
         sysNoticeTypeDao.save(entity);
@@ -57,6 +58,7 @@ public class SysNoticeTypeServiceImpl implements ISysNoticeTypeService {
      * @param form         通知类型更新请求参数
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void updateById(Long noticeTypeId, SysNoticeTypeForm form) {
         sysNoticeTypeDao.updateFormRequest(noticeTypeId, form);
     }
@@ -74,6 +76,7 @@ public class SysNoticeTypeServiceImpl implements ISysNoticeTypeService {
 
     /**
      * 查询所有通知类型
+     *
      * @param query 通知类型查询请求参数
      * @return 通知类型列表
      */

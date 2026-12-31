@@ -190,7 +190,7 @@ public class GenTableServiceImpl implements IGenTableService, InitializingBean {
     }
 
     /**
-     * 根据ID更新表信息
+     * 更新表信息、字段信息及查询字段配置
      *
      * @param form 表信息更新请求参数
      */
@@ -248,10 +248,10 @@ public class GenTableServiceImpl implements IGenTableService, InitializingBean {
     }
 
     /**
-     * 分页查询不存在的表信息
+     * 查询尚未导入的表列表
      *
-     * @param query 数据库查询条件封装对象，包含分页参数和数据库连接信息
-     * @return 分页结果封装对象，包含表信息列表和分页信息
+     * @param query 查询条件，包含数据源ID和表名关键字
+     * @return 表信息列表
      */
     @Override
     public List<GenTableResponse> selectNoExistsList(DataBaseQuery query) {
@@ -286,6 +286,9 @@ public class GenTableServiceImpl implements IGenTableService, InitializingBean {
     }
 
 
+    /**
+     * 初始化数据库查询策略映射
+     */
     @Override
     public void afterPropertiesSet() {
         Map<String, IDataBaseQuery> beansOfType = SpringContextUtils.getBeansOfType(IDataBaseQuery.class);

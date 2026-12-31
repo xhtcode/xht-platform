@@ -89,14 +89,19 @@ public class SysNoticeServiceImpl implements ISysNoticeService {
         }
         // 处理跳转URL
         handleJumpUrlValidation(noticeEntity);
-        // 3、保存通知详情
+        // 2、保存通知详情
         sysNoticeDao.save(noticeEntity);
-        // 4、保存通知附件
+        // 3、保存通知附件
         if (!CollectionUtils.isEmpty(attachmentEntityList)) {
             sysNoticeAttachmentDao.saveBatch(attachmentEntityList);
         }
     }
 
+    /**
+     * 校验跳转地址：无需跳转时清空跳转地址，需要跳转时跳转地址不能为空
+     *
+     * @param noticeEntity 通知实体
+     */
     private void handleJumpUrlValidation(SysNoticeEntity noticeEntity) {
         if (Objects.equals(NoticeJumpTypeEnum.NO_JUMP, noticeEntity.getNoticeJumpType())) {
             noticeEntity.setNoticeJumpUrl(null);
@@ -149,9 +154,9 @@ public class SysNoticeServiceImpl implements ISysNoticeService {
         } else {
             AssertUtils.hasText(form.getNoticeJumpUrl(), "跳转地址不能为空");
         }
-        // 3、更新通知详情
+        // 更新通知详情
         sysNoticeDao.updateFormRequest(noticeId, form);
-        // 4、删除旧附件并保存新附件
+        // 删除旧附件并保存新附件
         sysNoticeAttachmentDao.removeByNoticeId(noticeId);
         if (!CollectionUtils.isEmpty(attachmentEntityList)) {
             sysNoticeAttachmentDao.saveBatch(attachmentEntityList);
@@ -201,7 +206,7 @@ public class SysNoticeServiceImpl implements ISysNoticeService {
     }
 
     /**
-     * 根据通知id 置顶
+     * 根据通知ID设置或取消置顶
      *
      * @param noticeId 通知id
      * @param isTop    是否置顶

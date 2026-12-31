@@ -47,6 +47,7 @@ public class SysRoleServiceImpl implements ISysRoleService {
      * @param form 角色表单请求参数
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void create(SysRoleForm form) {
         Boolean exists = sysRoleDao.existsRoleCode(null, form.getRoleCode());
         AssertUtils.isTrue(!exists, BusinessErrorCode.DATA_EXIST, "角色编码已存在");
@@ -57,7 +58,7 @@ public class SysRoleServiceImpl implements ISysRoleService {
     }
 
     /**
-     * 批量删除角色
+     * 根据ID删除角色
      *
      * @param roleId 角色id
      */

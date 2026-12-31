@@ -20,7 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
  * 描述： 文件预览类型配置服务实现
  * <p>
  * 提供文件预览类型配置（sys_file_type）的元数据 CRUD；创建/更新前校验文件后缀唯一
- * （非空时不允许重复，唯一约束对应 uk_suffix），删除/更新前校验配置存在
+ * （空值按 NULL 判重，唯一约束对应 uk_suffix）
  *
  * @author xht
  **/
@@ -48,7 +48,6 @@ public class SysFileTypeServiceImpl implements ISysFileTypeService {
 
     /**
      * 根据ID删除文件预览类型配置
-     * <p>同时清理该类型在用途授权关系中的残留记录，避免授权数据与类型配置不一致</p>
      *
      * @param fileTypeId 配置ID
      */

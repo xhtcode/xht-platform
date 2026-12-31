@@ -13,6 +13,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * 系统日志
@@ -35,6 +36,7 @@ public class BLogServiceImpl implements IBLogService {
      */
     @Async
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void create(BLogDTO bLogDTO) {
         BLogEntity entity = bLogConverter.toEntity(bLogDTO);
         bLogDao.save(entity);
@@ -53,10 +55,10 @@ public class BLogServiceImpl implements IBLogService {
     }
 
     /**
-     * 分页查询系统日志岗位
+     * 分页查询系统日志
      *
-     * @param query 系统日志岗位查询请求参数
-     * @return 系统日志岗位分页信息
+     * @param query 系统日志查询请求参数
+     * @return 系统日志分页信息
      */
     @Override
     public PageResponse<BLogResponse> findPageList(BLogQuery query) {

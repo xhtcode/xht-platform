@@ -15,6 +15,7 @@ import com.xht.platform.type.entity.GenTypeMappingEntity;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -41,6 +42,7 @@ public class GenTypeMappingServiceImpl implements IGenTypeMappingService {
      * @param form 字段映射表单请求参数
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void create(GenTypeMappingForm form) {
         GenTypeMappingEntity entity = genTypeMappingConverter.toEntity(form);
         genTypeMappingDao.save(entity);
@@ -53,6 +55,7 @@ public class GenTypeMappingServiceImpl implements IGenTypeMappingService {
      * @param id 字段映射ID
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void removeById(Long id) {
         genTypeMappingDao.deleteById(id);
     }
@@ -63,6 +66,7 @@ public class GenTypeMappingServiceImpl implements IGenTypeMappingService {
      * @param form 字段映射更新请求参数
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void updateById(GenTypeMappingForm form) {
         boolean menuExists = genTypeMappingDao.existsById(form.getId());
         AssertUtils.isTrue(menuExists, BusinessErrorCode.DATA_NOT_EXIST, "字段映射不存在");
@@ -93,7 +97,7 @@ public class GenTypeMappingServiceImpl implements IGenTypeMappingService {
     }
 
     /**
-     * 根据数据库类型和目标编程语言类型查询所有的映射关系
+     * 根据数据库类型查询所有字段映射关系
      *
      * @param query 字段映射查询请求参数
      * @return 字段映射信息

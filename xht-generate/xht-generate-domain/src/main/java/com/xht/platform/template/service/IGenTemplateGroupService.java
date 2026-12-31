@@ -32,10 +32,9 @@ public interface IGenTemplateGroupService {
     /**
      * 根据ID更新模板分组
      *
-     * @param id 模板分组id
      * @param form 模板分组更新请求参数
      */
-    void updateById(Long id, GenTemplateGroupForm form);
+    void updateById(GenTemplateGroupForm form);
 
     /**
      * 根据ID查询模板分组

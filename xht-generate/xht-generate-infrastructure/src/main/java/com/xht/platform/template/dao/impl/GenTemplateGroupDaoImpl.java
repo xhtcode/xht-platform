@@ -31,21 +31,20 @@ public class GenTemplateGroupDaoImpl extends MapperRepositoryImpl<GenTemplateGro
     private final GenTemplateMapper genTemplateMapper;
 
     /**
-     * 更新菜单信息
+     * 更新模板分组信息
      *
-     * @param id   模板分组id
-     * @param form 菜单信息
+     * @param form 模板分组信息
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public void updateFormRequest(Long id, GenTemplateGroupForm form) {
-        long templateCount = genTemplateMapper.selectCount(GenTemplateEntity::getGroupId, id);
+    public void updateFormRequest(GenTemplateGroupForm form) {
+        long templateCount = genTemplateMapper.selectCount(GenTemplateEntity::getGroupId, form.getId());
         LambdaUpdateWrapper<GenTemplateGroupEntity> updateWrapper = new LambdaUpdateWrapper<>();
         updateWrapper.set(GenTemplateGroupEntity::getTemplateCount, templateCount);
         updateWrapper.set(condition(form.getGroupName()), GenTemplateGroupEntity::getGroupName, form.getGroupName());
         updateWrapper.set(condition(form.getGroupSort()), GenTemplateGroupEntity::getGroupSort, form.getGroupSort());
         updateWrapper.set(condition(form.getGroupDesc()), GenTemplateGroupEntity::getGroupDesc, form.getGroupDesc());
-        updateWrapper.eq(GenTemplateGroupEntity::getId, id);
+        updateWrapper.eq(GenTemplateGroupEntity::getId, form.getId());
         baseMapper.update(updateWrapper);
     }
 

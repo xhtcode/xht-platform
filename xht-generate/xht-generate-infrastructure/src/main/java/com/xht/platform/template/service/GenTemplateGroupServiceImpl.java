@@ -15,12 +15,13 @@ import com.xht.platform.template.entity.GenTemplateGroupEntity;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 
 /**
- * 项目管理Service实现
+ * 模板分组管理Service实现
  *
  * @author xht
  **/
@@ -36,11 +37,12 @@ public class GenTemplateGroupServiceImpl implements IGenTemplateGroupService {
     private final GenTemplateDao genTemplateDao;
 
     /**
-     * 创建项目
+     * 创建模板分组
      *
-     * @param form 项目表单请求参数
+     * @param form 模板分组表单请求参数
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void create(GenTemplateGroupForm form) {
         GenTemplateGroupEntity entity = genTemplateGroupConverter.toEntity(form);
         entity.setTemplateCount(0);
@@ -49,11 +51,12 @@ public class GenTemplateGroupServiceImpl implements IGenTemplateGroupService {
 
 
     /**
-     * 根据ID删除项目
+     * 根据ID删除模板分组
      *
-     * @param id 项目ID
+     * @param id 模板分组ID
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void removeById(Long id) {
         boolean exists = genTemplateDao.existsById(id);
         AssertUtils.isTrue(!exists, BusinessErrorCode.DATA_EXIST, "项目下存在模板，不能删除");
@@ -61,23 +64,23 @@ public class GenTemplateGroupServiceImpl implements IGenTemplateGroupService {
     }
 
     /**
-     * 根据ID更新项目
+     * 根据ID更新模板分组
      *
-     * @param id   模板分组id
-     * @param form 项目更新请求参数
+     * @param form 模板分组更新请求参数
      */
     @Override
-    public void updateById(Long id, GenTemplateGroupForm form) {
-        boolean menuExists = genTemplateGroupDao.existsById(id);
-        AssertUtils.isTrue(menuExists, BusinessErrorCode.DATA_NOT_EXIST, "项目不存在");
-        genTemplateGroupDao.updateFormRequest(id, form);
+    @Transactional(rollbackFor = Exception.class)
+    public void updateById(GenTemplateGroupForm form) {
+        boolean exists = genTemplateGroupDao.existsById(form.getId());
+        AssertUtils.isTrue(exists, BusinessErrorCode.DATA_NOT_EXIST, "项目不存在");
+        genTemplateGroupDao.updateFormRequest(form);
     }
 
     /**
-     * 根据ID查询项目
+     * 根据ID查询模板分组
      *
-     * @param id 项目ID
-     * @return 项目信息
+     * @param id 模板分组ID
+     * @return 模板分组信息
      */
     @Override
     public GenTemplateGroupResponse findById(Long id) {
@@ -85,9 +88,9 @@ public class GenTemplateGroupServiceImpl implements IGenTemplateGroupService {
     }
 
     /**
-     * 获取代码生成模板组列表
+     * 获取代码生成模板分组列表
      *
-     * @return 代码生成模板组列表响应结果
+     * @return 代码生成模板分组列表响应结果
      */
     public List<GenTemplateGroupResponse> findAll() {
         List<GenTemplateGroupEntity> entityList = genTemplateGroupDao.findAllBy();
@@ -96,10 +99,10 @@ public class GenTemplateGroupServiceImpl implements IGenTemplateGroupService {
 
 
     /**
-     * 根据提供的查询请求参数分页查询代码生成模板组信息
+     * 根据提供的查询请求参数分页查询代码生成模板分组信息
      *
      * @param query 查询参数
-     * @return 代码生成模板组列表响应结果
+     * @return 代码生成模板分组分页结果
      */
     @Override
     public PageResponse<GenTemplateGroupResponse> findPageList(GenTemplateGroupQuery query) {

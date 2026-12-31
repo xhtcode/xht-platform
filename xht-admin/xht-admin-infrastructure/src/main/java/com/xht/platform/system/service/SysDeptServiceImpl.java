@@ -100,6 +100,7 @@ public class SysDeptServiceImpl implements ISysDeptService {
      * @param status 部门状态
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void updateStatus(Long deptId, DeptStatusEnum status) {
         boolean exists = sysDeptDao.existsById(deptId);
         AssertUtils.isTrue(exists, BusinessErrorCode.DATA_NOT_EXIST, "部门不存在");

@@ -187,7 +187,7 @@ public class SysMessageServiceImpl implements ISysMessageService {
     }
 
     /**
-     * 查询站内信详情
+     * 查询站内信详情（未读时标记为已读）
      *
      * @param messageId 站内信ID
      */
