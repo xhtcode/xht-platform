@@ -2,8 +2,8 @@ package com.xht.platform.table.service;
 
 import com.xht.platform.table.converter.GenTableColumnConverter;
 import com.xht.platform.table.dao.GenTableColumnDao;
-import com.xht.platform.table.entity.GenTableColumnEntity;
 import com.xht.platform.table.domain.response.GenTableColumnResponse;
+import com.xht.platform.table.entity.GenTableColumnEntity;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -43,9 +43,9 @@ public class GenTableColumnServiceImpl implements IGenTableColumnService {
      * @return 字段信息分页信息
      */
     @Override
-    public List<GenTableColumnResponse> listByTableId(String tableId) {
-        List<GenTableColumnEntity> page = genTableColumnDao.findList(GenTableColumnEntity::getTableId, tableId);
-        return genTableColumnConverter.toResponse(page);
+    public List<GenTableColumnResponse> listByTableId(Long tableId) {
+        List<GenTableColumnEntity> entityList = genTableColumnDao.findByTableId(tableId);
+        return genTableColumnConverter.toResponse(entityList);
     }
 
 }

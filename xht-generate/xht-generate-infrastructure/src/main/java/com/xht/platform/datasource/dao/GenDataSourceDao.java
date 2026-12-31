@@ -2,8 +2,8 @@ package com.xht.platform.datasource.dao;
 
 import com.xht.framework.mybatis.repository.MapperRepository;
 import com.xht.platform.datasource.domain.form.GenDataSourceForm;
-import com.xht.platform.datasource.entity.GenDataSourceEntity;
 import com.xht.platform.datasource.domain.query.GenDataSourceQuery;
+import com.xht.platform.datasource.entity.GenDataSourceEntity;
 
 import java.util.List;
 
@@ -13,7 +13,7 @@ import java.util.List;
  *
  * @author xht
  **/
-public interface GenDataSourceDao extends MapperRepository<GenDataSourceEntity> {
+public interface GenDataSourceDao extends MapperRepository<GenDataSourceEntity, Long> {
 
     /**
      * 更新数据源信息

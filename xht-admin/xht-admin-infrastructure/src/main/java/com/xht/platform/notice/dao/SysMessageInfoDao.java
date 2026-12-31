@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
  *
  * @author xht
  **/
-public interface SysMessageInfoDao extends MapperRepository<SysMessageInfoEntity> {
+public interface SysMessageInfoDao extends MapperRepository<SysMessageInfoEntity, Long> {
 
     /**
      * 已读站内信（收件人侧）
@@ -28,8 +28,8 @@ public interface SysMessageInfoDao extends MapperRepository<SysMessageInfoEntity
     /**
      * 收藏站内信（收件人侧）
      *
-     * @param messageId        站内信ID
-     * @param userId           用户ID
+     * @param messageId       站内信ID
+     * @param userId          用户ID
      * @param messageStarEnum 站内信收藏枚举
      */
     void updateStartById(Long messageId, Long userId, MessageStarEnum messageStarEnum);
@@ -37,8 +37,8 @@ public interface SysMessageInfoDao extends MapperRepository<SysMessageInfoEntity
     /**
      * 置顶站内信（收件人侧）
      *
-     * @param messageId       站内信ID
-     * @param userId           用户ID
+     * @param messageId      站内信ID
+     * @param userId         用户ID
      * @param messageTopEnum 站内信置顶枚举
      */
     void updateTopById(Long messageId, Long userId, MessageTopEnum messageTopEnum);
@@ -54,7 +54,7 @@ public interface SysMessageInfoDao extends MapperRepository<SysMessageInfoEntity
     /**
      * 撤回站内信（全部）
      *
-     * @param messageId 站内信ID
+     * @param messageId  站内信ID
      * @param cancelTime 撤销时间
      */
     void updateCancelByMessageId(Long messageId, LocalDateTime cancelTime);
@@ -80,7 +80,7 @@ public interface SysMessageInfoDao extends MapperRepository<SysMessageInfoEntity
      *
      * @param page  分页参数
      * @param query 查询参数
-     * @return  站内信分页
+     * @return 站内信分页
      */
     Page<MessageInfoVO> findMyMessagePageList(Page<SysMessageInfoEntity> page, SysMessageInfoQuery query);
 

@@ -160,7 +160,7 @@ public class SysRoleController {
      */
     @Operation(summary = "角色拥有的菜单", description = "获取当前角色拥有的菜单ID列表")
     @GetMapping("/select/menu/{roleId}")
-    public R<RoleSelectedMenuResponse> selectMenuIdByRoleId(@PathVariable String roleId) {
+    public R<RoleSelectedMenuResponse> selectMenuIdByRoleId(@PathVariable Long roleId) {
         return R.ok().build(sysRoleMenuService.selectMenuIdByRoleId(roleId));
     }
 

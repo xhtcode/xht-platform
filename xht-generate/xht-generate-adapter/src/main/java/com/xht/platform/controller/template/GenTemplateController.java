@@ -90,7 +90,7 @@ public class GenTemplateController {
      * @return 模板响应列表
      */
     @GetMapping("/list/{groupId}")
-    public R<List<GenTemplateResponse>> listByGroupId(@PathVariable String groupId) {
+    public R<List<GenTemplateResponse>> listByGroupId(@PathVariable Long groupId) {
         return R.ok().build(genTemplateService.listByGroupId(groupId));
     }
 

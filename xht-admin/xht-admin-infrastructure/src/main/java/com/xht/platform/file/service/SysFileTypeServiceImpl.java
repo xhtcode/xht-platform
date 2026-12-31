@@ -56,7 +56,7 @@ public class SysFileTypeServiceImpl implements ISysFileTypeService {
     @Transactional(rollbackFor = Exception.class)
     public void removeById(Long fileTypeId) {
         AssertUtils.notNull(fileTypeId, BusinessErrorCode.PARAM_ERROR);
-        sysFileTypeDao.removeById(fileTypeId);
+        sysFileTypeDao.deleteById(fileTypeId);
     }
 
     /**

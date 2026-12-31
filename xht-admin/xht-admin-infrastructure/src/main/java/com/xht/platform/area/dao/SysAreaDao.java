@@ -12,7 +12,7 @@ import java.util.List;
  *
  * @author xht
  **/
-public interface SysAreaDao extends MapperRepository<SysAreaEntity> {
+public interface SysAreaDao extends MapperRepository<SysAreaEntity, Long> {
 
     /**
      * 修改节点 hasChild属性

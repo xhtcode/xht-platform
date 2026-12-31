@@ -47,7 +47,7 @@ public class SysNoticeTypeServiceImpl implements ISysNoticeTypeService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void removeById(Long noticeTypeId) {
-        sysNoticeTypeDao.removeById(noticeTypeId);
+        sysNoticeTypeDao.deleteById(noticeTypeId);
     }
 
     /**

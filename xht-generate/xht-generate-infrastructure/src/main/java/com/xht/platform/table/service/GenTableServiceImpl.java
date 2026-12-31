@@ -6,12 +6,12 @@ import com.xht.framework.common.domain.response.PageResponse;
 import com.xht.framework.exception.BusinessException;
 import com.xht.framework.exception.core.BusinessErrorCode;
 import com.xht.framework.mybatis.utils.PageTool;
-import com.xht.framework.utils.CollectionUtils;
 import com.xht.framework.utils.AssertUtils;
+import com.xht.framework.utils.CollectionUtils;
 import com.xht.framework.utils.spring.SpringContextUtils;
-import com.xht.platform.datasource.enums.DataBaseTypeEnum;
 import com.xht.platform.datasource.dao.GenDataSourceDao;
 import com.xht.platform.datasource.entity.GenDataSourceEntity;
+import com.xht.platform.datasource.enums.DataBaseTypeEnum;
 import com.xht.platform.generate.bo.ColumnBO;
 import com.xht.platform.generate.bo.TableBO;
 import com.xht.platform.strategy.IDataBaseQuery;
@@ -112,13 +112,13 @@ public class GenTableServiceImpl implements IGenTableService, InitializingBean {
                 }
             }
             if (!CollectionUtils.isEmpty(saveTableEntity)) {
-                genTableDao.saveAll(saveTableEntity);
+                genTableDao.saveBatch(saveTableEntity);
             }
             if (!CollectionUtils.isEmpty(saveColumnEntity)) {
-                genTableColumnDao.saveAll(saveColumnEntity);
+                genTableColumnDao.saveBatch(saveColumnEntity);
             }
             if (!CollectionUtils.isEmpty(queryColumnEntity)) {
-                genTableColumnQueryDao.saveAll(queryColumnEntity);
+                genTableColumnQueryDao.saveBatch(queryColumnEntity);
             }
         } catch (Exception e) {
             log.error("导入失败 {}", e.getMessage(), e);
@@ -162,9 +162,9 @@ public class GenTableServiceImpl implements IGenTableService, InitializingBean {
             genTableColumnDao.deleteByTableId(tableId);
             genTableColumnQueryDao.deleteByTableId(tableId);
             genTableDao.updateById(tableEntity);
-            genTableColumnDao.saveAll(saveColumnEntity);
+            genTableColumnDao.saveBatch(saveColumnEntity);
             if (!CollectionUtils.isEmpty(queryEntities)) {
-                genTableColumnQueryDao.saveAll(queryEntities);
+                genTableColumnQueryDao.saveBatch(queryEntities);
             }
         } catch (Exception e) {
             log.error("表同步失败 {}", e.getMessage(), e);
@@ -184,7 +184,7 @@ public class GenTableServiceImpl implements IGenTableService, InitializingBean {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void removeById(Long tableId) {
-        genTableDao.removeById(tableId);
+        genTableDao.deleteById(tableId);
         genTableColumnDao.deleteByTableId(tableId);
         genTableColumnQueryDao.deleteByTableId(tableId);
     }
@@ -201,7 +201,7 @@ public class GenTableServiceImpl implements IGenTableService, InitializingBean {
         List<GenColumnInfoForm> columns = form.getColumnInfos();
         List<GenTableColumnQueryForm> queryColumns = form.getQueryColumns();
         AssertUtils.notEmpty(columns, "字段信息不能为空");
-        Boolean menuExists = genTableDao.exists(GenTableEntity::getId, tableInfo.getId());
+        boolean menuExists = genTableDao.existsById(tableInfo.getId());
         AssertUtils.isTrue(menuExists, BusinessErrorCode.DATA_NOT_EXIST, "表信息不存在");
         for (GenColumnInfoForm column : columns) {
             genTableColumnDao.updateFormRequest(column);
@@ -211,7 +211,7 @@ public class GenTableServiceImpl implements IGenTableService, InitializingBean {
             List<GenTableColumnQueryForm> saveQueryColumns = new ArrayList<>();
             Map<String, List<GenTableColumnQueryForm>> collect = queryColumns.stream().collect(Collectors.groupingBy(item -> item.getColumnId() + item.getQueryType()));
             collect.forEach((k, v) -> saveQueryColumns.add(v.get(0)));
-            genTableColumnQueryDao.saveAll(genTableColumnQueryConverter.toEntity(saveQueryColumns));
+            genTableColumnQueryDao.saveBatch(genTableColumnQueryConverter.toEntity(saveQueryColumns));
         }
         genTableDao.updateFormRequest(form.getTableInfo());
     }

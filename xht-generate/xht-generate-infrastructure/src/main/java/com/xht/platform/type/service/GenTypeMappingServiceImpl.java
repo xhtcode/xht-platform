@@ -6,12 +6,12 @@ import com.xht.framework.exception.core.BusinessErrorCode;
 import com.xht.framework.mybatis.utils.PageTool;
 import com.xht.framework.utils.AssertUtils;
 import com.xht.platform.type.TypeMappingCache;
-import com.xht.platform.type.domain.form.GenTypeMappingForm;
 import com.xht.platform.type.converter.GenTypeMappingConverter;
 import com.xht.platform.type.dao.GenTypeMappingDao;
-import com.xht.platform.type.entity.GenTypeMappingEntity;
+import com.xht.platform.type.domain.form.GenTypeMappingForm;
 import com.xht.platform.type.domain.query.GenTypeMappingQuery;
 import com.xht.platform.type.domain.response.GenTypeMappingResponse;
+import com.xht.platform.type.entity.GenTypeMappingEntity;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -43,7 +43,7 @@ public class GenTypeMappingServiceImpl implements IGenTypeMappingService {
     @Override
     public void create(GenTypeMappingForm form) {
         GenTypeMappingEntity entity = genTypeMappingConverter.toEntity(form);
-        genTypeMappingDao.saveTransactional(entity);
+        genTypeMappingDao.save(entity);
     }
 
 
@@ -54,7 +54,7 @@ public class GenTypeMappingServiceImpl implements IGenTypeMappingService {
      */
     @Override
     public void removeById(Long id) {
-        genTypeMappingDao.removeByIdTransactional(id);
+        genTypeMappingDao.deleteById(id);
     }
 
     /**
@@ -64,7 +64,7 @@ public class GenTypeMappingServiceImpl implements IGenTypeMappingService {
      */
     @Override
     public void updateById(GenTypeMappingForm form) {
-        Boolean menuExists = genTypeMappingDao.exists(GenTypeMappingEntity::getId, form.getId());
+        boolean menuExists = genTypeMappingDao.existsById(form.getId());
         AssertUtils.isTrue(menuExists, BusinessErrorCode.DATA_NOT_EXIST, "字段映射不存在");
         genTypeMappingDao.updateFormRequest(form);
     }

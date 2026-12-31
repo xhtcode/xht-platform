@@ -2,7 +2,6 @@ package com.xht.platform.file.dao.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.xht.framework.mybatis.repository.impl.MapperRepositoryImpl;
 import com.xht.framework.utils.StringUtils;
@@ -24,7 +23,7 @@ import org.springframework.stereotype.Repository;
 @Slf4j
 @Repository
 @RequiredArgsConstructor
-public class SysFileTypeDaoImpl extends MapperRepositoryImpl<SysFileTypeMapper, SysFileTypeEntity> implements SysFileTypeDao {
+public class SysFileTypeDaoImpl extends MapperRepositoryImpl<SysFileTypeMapper, SysFileTypeEntity, Long> implements SysFileTypeDao {
 
     /**
      * 分页查询文件预览类型配置
@@ -37,7 +36,7 @@ public class SysFileTypeDaoImpl extends MapperRepositoryImpl<SysFileTypeMapper, 
     public Page<SysFileTypeEntity> findPageList(Page<SysFileTypeEntity> page, SysFileTypeQuery query) {
         LambdaQueryWrapper<SysFileTypeEntity> wrapper = buildQueryWrapper(query);
         wrapper.orderByAsc(SysFileTypeEntity::getId);
-        return page(page, wrapper);
+        return baseMapper.selectPage(page, wrapper);
     }
 
     /**
@@ -56,7 +55,7 @@ public class SysFileTypeDaoImpl extends MapperRepositoryImpl<SysFileTypeMapper, 
             wrapper.isNull(SysFileTypeEntity::getFileSuffix);
         }
         wrapper.ne(condition(excludeId), SysFileTypeEntity::getId, excludeId);
-        return exists(wrapper);
+        return baseMapper.exists(wrapper);
     }
 
     /**
@@ -73,7 +72,7 @@ public class SysFileTypeDaoImpl extends MapperRepositoryImpl<SysFileTypeMapper, 
         wrapper.set(SysFileTypeEntity::getFileSuffix, form.getFileSuffix());
         wrapper.set(SysFileTypeEntity::getSort, form.getSort() == null ? 0 : form.getSort());
         wrapper.eq(SysFileTypeEntity::getId, fileTypeId);
-        update(wrapper);
+        baseMapper.update(wrapper);
     }
 
     /**
@@ -88,16 +87,6 @@ public class SysFileTypeDaoImpl extends MapperRepositoryImpl<SysFileTypeMapper, 
         wrapper.like(condition(query.getPreviewName()), SysFileTypeEntity::getPreviewName, query.getPreviewName());
         wrapper.eq(condition(query.getFileSuffix()), SysFileTypeEntity::getFileSuffix, query.getFileSuffix());
         return wrapper;
-    }
-
-    /**
-     * 获取主键字段名
-     *
-     * @return 主键字段名
-     */
-    @Override
-    protected SFunction<SysFileTypeEntity, ?> getFieldId() {
-        return SysFileTypeEntity::getId;
     }
 
 }

@@ -2,17 +2,15 @@ package com.xht.platform.system.dao.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.baomidou.mybatisplus.extension.toolkit.SqlHelper;
 import com.xht.framework.mybatis.repository.impl.MapperRepositoryImpl;
+import com.xht.framework.utils.CollectionUtils;
 import com.xht.platform.system.dao.SysRoleTypeDao;
 import com.xht.platform.system.dao.mapper.SysRoleTypeMapper;
 import com.xht.platform.system.domain.form.SysRoleTypeForm;
 import com.xht.platform.system.domain.query.SysRoleTypeQuery;
 import com.xht.platform.system.entity.SysRoleTypeEntity;
 import com.xht.platform.system.enums.RoleStatusEnum;
-import com.xht.framework.utils.CollectionUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -29,7 +27,7 @@ import java.util.Objects;
  **/
 @Slf4j
 @Repository
-public class SysRoleTypeDaoImpl extends MapperRepositoryImpl<SysRoleTypeMapper, SysRoleTypeEntity> implements SysRoleTypeDao {
+public class SysRoleTypeDaoImpl extends MapperRepositoryImpl<SysRoleTypeMapper, SysRoleTypeEntity, Long> implements SysRoleTypeDao {
 
     /**
      * 更新角色类型信息
@@ -49,7 +47,7 @@ public class SysRoleTypeDaoImpl extends MapperRepositoryImpl<SysRoleTypeMapper, 
         updateWrapper.set(SysRoleTypeEntity::getMaxRoleCount, form.getMaxRoleCount());
         updateWrapper.set(condition(form.getRemark()), SysRoleTypeEntity::getRemark, form.getRemark());
         updateWrapper.eq(SysRoleTypeEntity::getId, id);
-        update(updateWrapper);
+        baseMapper.update(updateWrapper);
     }
 
     /**
@@ -64,7 +62,7 @@ public class SysRoleTypeDaoImpl extends MapperRepositoryImpl<SysRoleTypeMapper, 
         LambdaUpdateWrapper<SysRoleTypeEntity> updateWrapper = new LambdaUpdateWrapper<>();
         updateWrapper.set(SysRoleTypeEntity::getTypeStatus, status);
         updateWrapper.eq(SysRoleTypeEntity::getId, id);
-        update(updateWrapper);
+        baseMapper.update(updateWrapper);
     }
 
     /**
@@ -79,7 +77,7 @@ public class SysRoleTypeDaoImpl extends MapperRepositoryImpl<SysRoleTypeMapper, 
         LambdaQueryWrapper<SysRoleTypeEntity> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(SysRoleTypeEntity::getTypeCode, typeCode)
                 .ne(Objects.nonNull(id), SysRoleTypeEntity::getId, id);
-        return SqlHelper.retBool(count(queryWrapper));
+        return baseMapper.exists(queryWrapper);
     }
 
     /**
@@ -95,7 +93,7 @@ public class SysRoleTypeDaoImpl extends MapperRepositoryImpl<SysRoleTypeMapper, 
         queryWrapper.like(condition(query.getTypeCode()), SysRoleTypeEntity::getTypeCode, query.getTypeCode());
         queryWrapper.like(condition(query.getTypeName()), SysRoleTypeEntity::getTypeName, query.getTypeName());
         queryWrapper.eq(Objects.nonNull(query.getTypeStatus()), SysRoleTypeEntity::getTypeStatus, query.getTypeStatus());
-        return page(page, queryWrapper);
+        return baseMapper.selectPage(page, queryWrapper);
     }
 
     /**
@@ -113,7 +111,7 @@ public class SysRoleTypeDaoImpl extends MapperRepositoryImpl<SysRoleTypeMapper, 
                 .eq(SysRoleTypeEntity::getTypeStatus, typeStatus)
                 .orderByDesc(SysRoleTypeEntity::getTypeSort);
         // @formatter:on
-        return list(queryWrapper);
+        return baseMapper.selectList(queryWrapper);
     }
 
     /**
@@ -129,16 +127,7 @@ public class SysRoleTypeDaoImpl extends MapperRepositoryImpl<SysRoleTypeMapper, 
         }
         LambdaQueryWrapper<SysRoleTypeEntity> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.in(SysRoleTypeEntity::getId, ids);
-        return list(queryWrapper);
+        return baseMapper.selectList(queryWrapper);
     }
 
-    /**
-     * 获取主键字段名
-     *
-     * @return 主键字段名
-     */
-    @Override
-    protected SFunction<SysRoleTypeEntity, ?> getFieldId() {
-        return SysRoleTypeEntity::getId;
-    }
 }

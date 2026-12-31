@@ -1,7 +1,6 @@
 package com.xht.auth.authentication.dao.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.xht.auth.authentication.dao.IdpAuthorizationConsentDao;
 import com.xht.auth.authentication.dao.mapper.IdpAuthorizationConsentMapper;
 import com.xht.auth.authentication.entity.IdpAuthorizationConsentEntity;
@@ -19,17 +18,7 @@ import java.util.List;
 @Slf4j
 @Repository
 @RequiredArgsConstructor
-public class IdpAuthorizationConsentDaoImpl extends MapperRepositoryImpl<IdpAuthorizationConsentMapper, IdpAuthorizationConsentEntity> implements IdpAuthorizationConsentDao {
-
-    /**
-     * 获取主键字段名
-     *
-     * @return 主键字段名
-     */
-    @Override
-    protected SFunction<IdpAuthorizationConsentEntity, ?> getFieldId() {
-        return IdpAuthorizationConsentEntity::getId;
-    }
+public class IdpAuthorizationConsentDaoImpl extends MapperRepositoryImpl<IdpAuthorizationConsentMapper, IdpAuthorizationConsentEntity, Long> implements IdpAuthorizationConsentDao {
 
     /**
      * 根据授权确认信息id删除拥有的授权确认信息
@@ -42,7 +31,7 @@ public class IdpAuthorizationConsentDaoImpl extends MapperRepositoryImpl<IdpAuth
         LambdaQueryWrapper<IdpAuthorizationConsentEntity> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(IdpAuthorizationConsentEntity::getId, id);
         queryWrapper.eq(IdpAuthorizationConsentEntity::getPrincipalName, principalName);
-        remove(queryWrapper);
+        baseMapper.delete(queryWrapper);
     }
 
     /**
@@ -56,7 +45,7 @@ public class IdpAuthorizationConsentDaoImpl extends MapperRepositoryImpl<IdpAuth
         LambdaQueryWrapper<IdpAuthorizationConsentEntity> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(IdpAuthorizationConsentEntity::getRegisteredClientId, registeredClientId);
         queryWrapper.eq(IdpAuthorizationConsentEntity::getPrincipalName, principalName);
-        remove(queryWrapper);
+        baseMapper.delete(queryWrapper);
     }
 
     /**
@@ -71,7 +60,7 @@ public class IdpAuthorizationConsentDaoImpl extends MapperRepositoryImpl<IdpAuth
         LambdaQueryWrapper<IdpAuthorizationConsentEntity> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(IdpAuthorizationConsentEntity::getRegisteredClientId, registeredClientId);
         queryWrapper.eq(IdpAuthorizationConsentEntity::getPrincipalName, principalName);
-        return list(queryWrapper);
+        return baseMapper.selectList(queryWrapper);
     }
 
     /**
@@ -84,7 +73,7 @@ public class IdpAuthorizationConsentDaoImpl extends MapperRepositoryImpl<IdpAuth
     public List<IdpAuthorizationConsentEntity> findByPrincipalName(String principalName) {
         LambdaQueryWrapper<IdpAuthorizationConsentEntity> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(IdpAuthorizationConsentEntity::getPrincipalName, principalName);
-        return list(queryWrapper);
+        return baseMapper.selectList(queryWrapper);
     }
 
 }

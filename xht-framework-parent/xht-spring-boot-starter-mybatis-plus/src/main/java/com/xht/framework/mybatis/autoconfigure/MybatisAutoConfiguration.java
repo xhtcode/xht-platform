@@ -1,6 +1,7 @@
 package com.xht.framework.mybatis.autoconfigure;
 
 import com.baomidou.mybatisplus.annotation.DbType;
+import com.baomidou.mybatisplus.autoconfigure.MybatisPlusAutoConfiguration;
 import com.baomidou.mybatisplus.autoconfigure.MybatisPlusPropertiesCustomizer;
 import com.baomidou.mybatisplus.core.config.GlobalConfig;
 import com.baomidou.mybatisplus.core.handlers.MetaObjectHandler;
@@ -20,13 +21,14 @@ import com.xht.framework.mybatis.datapermission.plugins.DataPermissionIntercepto
 import com.xht.framework.mybatis.datapermission.strategy.AbstractDataPermissionStrategy;
 import com.xht.framework.mybatis.handler.MybatisPlusMetaObjectHandler;
 import com.xht.framework.mybatis.handler.MybatisPlusSecurityMetaObjectHandler;
+import com.xht.framework.mybatis.injector.XhtSqlInjector;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.ibatis.session.SqlSessionFactory;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
 import org.springframework.security.core.context.SecurityContextHolder;
 
@@ -38,7 +40,7 @@ import java.util.List;
  * @author xht
  **/
 @Slf4j
-@Configuration(proxyBeanMethods = false)
+@AutoConfiguration(before = MybatisPlusAutoConfiguration.class)
 @ConditionalOnClass(SqlSessionFactory.class)
 public class MybatisAutoConfiguration implements CommandLineRunner {
 
@@ -63,6 +65,7 @@ public class MybatisAutoConfiguration implements CommandLineRunner {
 
     /**
      * 数据权限上下文
+     *
      * @return 数据权限上下文
      */
     @Bean
@@ -72,6 +75,7 @@ public class MybatisAutoConfiguration implements CommandLineRunner {
 
     /**
      * xht mybatis拦截器
+     *
      * @return xht mybatis拦截器
      */
     @Bean
@@ -92,6 +96,7 @@ public class MybatisAutoConfiguration implements CommandLineRunner {
         return properties -> {
             GlobalConfig globalConfig = properties.getGlobalConfig();
             globalConfig.setBanner(false);
+            globalConfig.setSqlInjector(new XhtSqlInjector());
         };
     }
 

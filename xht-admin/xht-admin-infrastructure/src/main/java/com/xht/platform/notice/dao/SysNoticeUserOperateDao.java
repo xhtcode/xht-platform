@@ -9,7 +9,7 @@ import com.xht.platform.notice.enums.NoticeOperateTypeEnum;
  *
  * @author xht
  **/
-public interface SysNoticeUserOperateDao extends MapperRepository<SysNoticeUserOperateEntity> {
+public interface SysNoticeUserOperateDao extends MapperRepository<SysNoticeUserOperateEntity, Long> {
 
     /**
      * 创建通知用户操作记录

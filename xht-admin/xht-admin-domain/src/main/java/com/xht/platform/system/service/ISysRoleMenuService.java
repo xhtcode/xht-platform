@@ -23,6 +23,6 @@ public interface ISysRoleMenuService {
      * @param roleId 角色ID
      * @return {@link RoleSelectedMenuResponse}
      */
-    RoleSelectedMenuResponse selectMenuIdByRoleId(String roleId);
+    RoleSelectedMenuResponse selectMenuIdByRoleId(Long roleId);
 
 }

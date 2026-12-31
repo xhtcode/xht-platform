@@ -2,7 +2,6 @@ package com.xht.platform.system.dao.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.toolkit.SqlHelper;
 import com.xht.framework.mybatis.repository.impl.MapperRepositoryImpl;
 import com.xht.platform.system.dao.SysDeptDao;
@@ -24,7 +23,7 @@ import java.util.Objects;
  */
 @Slf4j
 @Repository
-public class SysDeptDaoImpl extends MapperRepositoryImpl<SysDeptMapper, SysDeptEntity> implements SysDeptDao {
+public class SysDeptDaoImpl extends MapperRepositoryImpl<SysDeptMapper, SysDeptEntity, Long> implements SysDeptDao {
 
     /**
      * 保存部门初始化数据
@@ -62,7 +61,7 @@ public class SysDeptDaoImpl extends MapperRepositoryImpl<SysDeptMapper, SysDeptE
                 .set(condition(form.getRemark()), SysDeptEntity::getRemark, form.getRemark())
                 .eq(SysDeptEntity::getId, form.getId());
         // @formatter:on
-        update(updateWrapper);
+        baseMapper.update(updateWrapper);
     }
 
     /**
@@ -80,7 +79,7 @@ public class SysDeptDaoImpl extends MapperRepositoryImpl<SysDeptMapper, SysDeptE
                 .set(SysDeptEntity::getDeptStatus, status.getValue())
                 .eq(SysDeptEntity::getId, id);
         // @formatter:on
-        update(updateWrapper);
+        baseMapper.update(updateWrapper);
     }
 
     /**
@@ -98,7 +97,7 @@ public class SysDeptDaoImpl extends MapperRepositoryImpl<SysDeptMapper, SysDeptE
                 .eq(SysDeptEntity::getDeptCode, deptCode)
                 .ne(Objects.nonNull(deptId), SysDeptEntity::getId, deptId);
         //@formatter:on
-        return SqlHelper.retBool(count(lambdaQueryWrapper));
+        return baseMapper.exists(lambdaQueryWrapper);
     }
 
     /**
@@ -130,7 +129,7 @@ public class SysDeptDaoImpl extends MapperRepositoryImpl<SysDeptMapper, SysDeptE
                 SysDeptEntity::getAncestors);
         lambdaQueryWrapper.eq(SysDeptEntity::getId, parentId);
         // @formatter:on
-        return getOne(lambdaQueryWrapper);
+        return baseMapper.selectOne(lambdaQueryWrapper);
     }
 
 
@@ -149,16 +148,7 @@ public class SysDeptDaoImpl extends MapperRepositoryImpl<SysDeptMapper, SysDeptE
         queryWrapper.like(condition(query.getDeptName()), SysDeptEntity::getDeptName, query.getDeptName());
         queryWrapper.like(condition(query.getPhone()), SysDeptEntity::getPhone, query.getPhone());
         queryWrapper.like(condition(query.getEmail()), SysDeptEntity::getPhone, query.getEmail());
-        return list(queryWrapper);
+        return baseMapper.selectList(queryWrapper);
     }
 
-    /**
-     * 获取主键字段名
-     *
-     * @return 主键字段名
-     */
-    @Override
-    protected SFunction<SysDeptEntity, ?> getFieldId() {
-        return SysDeptEntity::getId;
-    }
 }

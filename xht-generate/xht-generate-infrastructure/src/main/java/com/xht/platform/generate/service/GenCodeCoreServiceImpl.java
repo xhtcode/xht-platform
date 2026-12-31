@@ -94,7 +94,7 @@ public class GenCodeCoreServiceImpl implements IGenCodeCoreService {
     public List<GenCodeCoreBO> generateCodeOriginal(GenCodeCoreForm genCodeCoreForm) {
         // 校验并获取基础数据
         List<Long> tableIds = genCodeCoreForm.getTableIds();
-        List<GenTableEntity> tableEntities = tableInfoDao.findList(GenTableEntity::getId, tableIds);
+        List<GenTableEntity> tableEntities = tableInfoDao.findByIdIn(tableIds);
         AssertUtils.notEmpty(tableEntities, "请选择要生成的表");
         // 查询查询字段
         List<GenTableColumnQueryEntity> columnQueryEntities = columnQueryDao.findByTableId(tableIds);
@@ -106,13 +106,13 @@ public class GenCodeCoreServiceImpl implements IGenCodeCoreService {
         List<GenCodeCoreBO> codeList = new ArrayList<>();
         for (Long groupId : tablesByGroup.keySet()) {
             List<GenTableEntity> genTableEntities = tablesByGroup.get(groupId);
-            List<GenTemplateEntity> groupTemplates = templateDao.findList(GenTemplateEntity::getGroupId, groupId);
+            List<GenTemplateEntity> groupTemplates = templateDao.findByGroupId(groupId);
             try {
                 // 解析模板定义
                 final List<GenCodeCoreBO> originalList = GenCodeHelper.parseTemplates(groupTemplates);
                 // 为每个表生成代码
                 for (GenTableEntity table : genTableEntities) {
-                    List<GenTableColumnEntity> tableColumns = columnInfoDao.findList(GenTableColumnEntity::getTableId, table.getId());
+                    List<GenTableColumnEntity> tableColumns = columnInfoDao.findByTableId(table.getId());
                     TableInfoBO tableInfoBO = new TableInfoBO(table, tableColumns, columnQueryMap.getOrDefault(table.getId(), Collections.emptyList()));
                     List<GenCodeCoreBO> codeCoreBOList = GenCodeHelper.generateCode(genCodeCoreForm, tableInfoBO, originalList);
                     codeList.addAll(codeCoreBOList);

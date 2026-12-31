@@ -4,7 +4,6 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.xht.framework.cache.repository.RedisRepository;
 import com.xht.framework.cache.utils.Keys;
 import com.xht.framework.common.domain.response.PageResponse;
-import com.xht.framework.exception.BusinessException;
 import com.xht.framework.exception.core.BusinessErrorCode;
 import com.xht.framework.mybatis.utils.PageTool;
 import com.xht.framework.utils.AssertUtils;
@@ -23,6 +22,7 @@ import com.xht.platform.dict.enums.DictStatusEnum;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Objects;
@@ -52,6 +52,7 @@ public class SysDictItemServiceImpl implements ISysDictItemService {
      * @param form 系统字典项表单请求参数
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void create(SysDictItemForm form) {
         Long dictId = form.getDictId();
         SysDictEntity dictEntity = sysDictDao.findById(dictId);
@@ -61,7 +62,7 @@ public class SysDictItemServiceImpl implements ISysDictItemService {
         AssertUtils.isTrue(!checkDictCode, BusinessErrorCode.DICT_ITEM_CODE_EXIST);
         SysDictItemEntity entity = sysDictItemConverter.toEntity(form);
         entity.setDictCode(dictEntity.getDictCode());
-        sysDictItemDao.saveTransactional(entity);
+        sysDictItemDao.save(entity);
         redisRepository.delete(Keys.createKey(DictConstant.DICT_CACHE_PREFIX, entity.getDictCode()));
     }
 
@@ -71,9 +72,10 @@ public class SysDictItemServiceImpl implements ISysDictItemService {
      * @param dictItemId 系统字典项ID
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void removeById(Long dictItemId) {
         SysDictItemEntity sysDictItem = validateDictItemId(dictItemId);
-        sysDictItemDao.removeById(dictItemId);
+        sysDictItemDao.deleteById(dictItemId);
         redisRepository.delete(Keys.createKey(DictConstant.DICT_CACHE_PREFIX, sysDictItem.getDictCode()));
     }
 
@@ -84,6 +86,7 @@ public class SysDictItemServiceImpl implements ISysDictItemService {
      * @param form       系统字典项更新请求参数
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void updateById(Long dictItemId, SysDictItemForm form) {
         // 校验数据是否存在
         Long dictId = form.getDictId();
@@ -144,8 +147,8 @@ public class SysDictItemServiceImpl implements ISysDictItemService {
     public List<DictVO> getByDictCode(String dictCode) {
         AssertUtils.hasText(dictCode, BusinessErrorCode.PARAM_ERROR);
         return redisRepository.getSet(Keys.createKey(DictConstant.DICT_CACHE_PREFIX, dictCode), Keys.randomExpire(30, 60), TimeUnit.MINUTES, () -> {
-            SysDictEntity sysDictEntity = sysDictDao.findOneOptional(SysDictEntity::getDictCode, dictCode)
-                    .orElseThrow(() -> new BusinessException(BusinessErrorCode.DICT_NOT_EXIST));
+            SysDictEntity sysDictEntity = sysDictDao.findByDictCode(dictCode);
+            AssertUtils.notNull(sysDictEntity, BusinessErrorCode.DICT_NOT_EXIST);
             DictShowDisabledEnum showDisabled = sysDictEntity.getShowDisabled();
             DictStatusEnum dictStatusEnum = Objects.equals(DictShowDisabledEnum.SHOW, showDisabled) ? null : DictStatusEnum.ENABLE;
             List<SysDictItemEntity> dictItemEntities = sysDictItemDao.findByDictCode(dictCode, dictStatusEnum);

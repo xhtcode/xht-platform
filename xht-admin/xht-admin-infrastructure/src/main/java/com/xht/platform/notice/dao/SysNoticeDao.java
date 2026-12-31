@@ -16,7 +16,7 @@ import java.util.List;
  *
  * @author xht
  **/
-public interface SysNoticeDao extends MapperRepository<SysNoticeEntity> {
+public interface SysNoticeDao extends MapperRepository<SysNoticeEntity, Long> {
 
     /**
      * 根据主键`id`更新系统管理-通知详情

@@ -13,7 +13,7 @@ import java.util.List;
  *
  * @author xht
  **/
-public interface SysDictDao extends MapperRepository<SysDictEntity> {
+public interface SysDictDao extends MapperRepository<SysDictEntity, Long> {
 
     /**
      * 修改系统字典
@@ -49,4 +49,11 @@ public interface SysDictDao extends MapperRepository<SysDictEntity> {
      */
     List<SysDictEntity> findAllByStatus();
 
+    /**
+     * 根据字典编码查询字典
+     *
+     * @param dictCode 字典编码
+     * @return 字典
+     */
+    SysDictEntity findByDictCode(String dictCode);
 }

@@ -12,7 +12,7 @@ import java.util.Set;
  *
  * @author xht
  **/
-public interface SysRoleMenuDao extends MapperRepository<SysRoleMenuEntity> {
+public interface SysRoleMenuDao extends MapperRepository<SysRoleMenuEntity, Long> {
 
     /**
      * 角色菜单绑定
@@ -28,7 +28,7 @@ public interface SysRoleMenuDao extends MapperRepository<SysRoleMenuEntity> {
      * @param roleId 角色ID
      * @return 菜单ID集合
      */
-    List<Long> findMenuIdByRoleId(String roleId);
+    List<Long> findMenuIdByRoleId(Long roleId);
 
     /**
      * 根据角色ID集合获取菜单ID集合

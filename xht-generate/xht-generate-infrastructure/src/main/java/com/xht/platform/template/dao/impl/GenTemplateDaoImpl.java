@@ -2,11 +2,10 @@ package com.xht.platform.template.dao.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.xht.framework.mybatis.repository.impl.MapperRepositoryImpl;
-import com.xht.platform.template.domain.form.GenTemplateForm;
 import com.xht.platform.template.dao.GenTemplateDao;
 import com.xht.platform.template.dao.mapper.GenTemplateMapper;
+import com.xht.platform.template.domain.form.GenTemplateForm;
 import com.xht.platform.template.entity.GenTemplateEntity;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Repository;
@@ -23,7 +22,7 @@ import static com.xht.framework.mybatis.constant.MapperConstant.JACKSON_TYPE_HAN
  **/
 @Slf4j
 @Repository
-public class GenTemplateDaoImpl extends MapperRepositoryImpl<GenTemplateMapper, GenTemplateEntity> implements GenTemplateDao {
+public class GenTemplateDaoImpl extends MapperRepositoryImpl<GenTemplateMapper, GenTemplateEntity, Long> implements GenTemplateDao {
 
     /**
      * 更新菜单信息
@@ -46,7 +45,7 @@ public class GenTemplateDaoImpl extends MapperRepositoryImpl<GenTemplateMapper, 
                 .set(condition(form.getTemplateSort()), GenTemplateEntity::getTemplateSort, form.getTemplateSort())
                 .eq(GenTemplateEntity::getId, form.getId());
         // @formatter:on
-        update(updateWrapper);
+        baseMapper.update(updateWrapper);
     }
 
     /**
@@ -56,20 +55,11 @@ public class GenTemplateDaoImpl extends MapperRepositoryImpl<GenTemplateMapper, 
      * @return 模板信息
      */
     @Override
-    public List<GenTemplateEntity> findByGroupId(String groupId) {
+    public List<GenTemplateEntity> findByGroupId(Long groupId) {
         LambdaQueryWrapper<GenTemplateEntity> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(GenTemplateEntity::getGroupId, groupId);
         queryWrapper.orderByAsc(GenTemplateEntity::getTemplateSort);
-        return list(queryWrapper);
+        return baseMapper.selectList(queryWrapper);
     }
 
-    /**
-     * 获取主键字段名
-     *
-     * @return 主键字段名
-     */
-    @Override
-    protected SFunction<GenTemplateEntity, ?> getFieldId() {
-        return GenTemplateEntity::getId;
-    }
 }

@@ -10,7 +10,7 @@ import com.xht.platform.audit.entity.BLogEntity;
  *
  * @author xht
  **/
-public interface BLogDao extends MapperRepository<BLogEntity> {
+public interface BLogDao extends MapperRepository<BLogEntity, Long> {
 
     /**
      * 分页查询系统日志

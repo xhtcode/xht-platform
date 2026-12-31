@@ -12,7 +12,7 @@ import java.util.List;
  *
  * @author xht
  */
-public interface SysDeptDao extends MapperRepository<SysDeptEntity> {
+public interface SysDeptDao extends MapperRepository<SysDeptEntity, Long> {
 
     /**
      * 保存部门初始化数据

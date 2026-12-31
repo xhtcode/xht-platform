@@ -12,7 +12,7 @@ import java.util.List;
  *
  * @author xht
  **/
-public interface SysNoticeTypeDao extends MapperRepository<SysNoticeTypeEntity> {
+public interface SysNoticeTypeDao extends MapperRepository<SysNoticeTypeEntity, Long> {
 
     /**
      * 更新通知类型

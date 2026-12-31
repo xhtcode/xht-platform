@@ -1,7 +1,6 @@
 package com.xht.platform.notice.dao.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.xht.framework.mybatis.repository.impl.MapperRepositoryImpl;
 import com.xht.platform.notice.dao.SysNoticeUserOperateDao;
 import com.xht.platform.notice.dao.mapper.SysNoticeUserOperateMapper;
@@ -19,7 +18,7 @@ import java.time.LocalDateTime;
  **/
 @Slf4j
 @Repository
-public class SysNoticeUserOperateDaoImpl extends MapperRepositoryImpl<SysNoticeUserOperateMapper, SysNoticeUserOperateEntity> implements SysNoticeUserOperateDao {
+public class SysNoticeUserOperateDaoImpl extends MapperRepositoryImpl<SysNoticeUserOperateMapper, SysNoticeUserOperateEntity, Long> implements SysNoticeUserOperateDao {
 
     /**
      * 创建通知用户操作记录
@@ -52,17 +51,7 @@ public class SysNoticeUserOperateDaoImpl extends MapperRepositoryImpl<SysNoticeU
         queryWrapper.eq(SysNoticeUserOperateEntity::getNoticeId, noticeId);
         queryWrapper.eq(SysNoticeUserOperateEntity::getUserId, userId);
         queryWrapper.eq(SysNoticeUserOperateEntity::getOperateType, operateType);
-        return exists(queryWrapper);
-    }
-
-    /**
-     * 获取主键字段名
-     *
-     * @return 主键字段名
-     */
-    @Override
-    protected SFunction<SysNoticeUserOperateEntity, ?> getFieldId() {
-        return SysNoticeUserOperateEntity::getId;
+        return baseMapper.exists(queryWrapper);
     }
 
 }

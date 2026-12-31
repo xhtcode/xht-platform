@@ -10,7 +10,7 @@ import java.util.List;
  *
  * @author xht
  **/
-public interface IdpAuthorizationConsentDao extends MapperRepository<IdpAuthorizationConsentEntity> {
+public interface IdpAuthorizationConsentDao extends MapperRepository<IdpAuthorizationConsentEntity, Long> {
 
     /**
      * 根据授权确认信息id删除拥有的授权确认信息

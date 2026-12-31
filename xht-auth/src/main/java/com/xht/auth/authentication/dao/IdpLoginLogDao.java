@@ -9,7 +9,7 @@ import com.xht.framework.mybatis.repository.MapperRepository;
  *
  * @author xht
  **/
-public interface IdpLoginLogDao extends MapperRepository<IdpLoginLogEntity> {
+public interface IdpLoginLogDao extends MapperRepository<IdpLoginLogEntity, Long> {
 
     /**
      * 根据用户名查询登录日志

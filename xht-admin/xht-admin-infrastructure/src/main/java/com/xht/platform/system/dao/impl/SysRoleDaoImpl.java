@@ -2,9 +2,7 @@ package com.xht.platform.system.dao.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.baomidou.mybatisplus.extension.toolkit.SqlHelper;
 import com.xht.framework.mybatis.repository.impl.MapperRepositoryImpl;
 import com.xht.platform.system.dao.SysRoleDao;
 import com.xht.platform.system.dao.mapper.SysRoleMapper;
@@ -27,7 +25,7 @@ import java.util.Objects;
  **/
 @Slf4j
 @Repository
-public class SysRoleDaoImpl extends MapperRepositoryImpl<SysRoleMapper, SysRoleEntity> implements SysRoleDao {
+public class SysRoleDaoImpl extends MapperRepositoryImpl<SysRoleMapper, SysRoleEntity, Long> implements SysRoleDao {
 
     /**
      * 更新角色信息
@@ -46,7 +44,7 @@ public class SysRoleDaoImpl extends MapperRepositoryImpl<SysRoleMapper, SysRoleE
         updateWrapper.set(condition(form.getRoleSort()), SysRoleEntity::getRoleSort, form.getRoleSort());
         updateWrapper.set(condition(form.getRemark()), SysRoleEntity::getRemark, form.getRemark());
         updateWrapper.eq(SysRoleEntity::getId, roleId);
-        update(updateWrapper);
+        baseMapper.update(updateWrapper);
     }
 
     /**
@@ -61,7 +59,7 @@ public class SysRoleDaoImpl extends MapperRepositoryImpl<SysRoleMapper, SysRoleE
         LambdaUpdateWrapper<SysRoleEntity> updateWrapper = new LambdaUpdateWrapper<>();
         updateWrapper.set(SysRoleEntity::getRoleStatus, status);
         updateWrapper.eq(SysRoleEntity::getId, id);
-        update(updateWrapper);
+        baseMapper.update(updateWrapper);
     }
 
     /**
@@ -76,7 +74,7 @@ public class SysRoleDaoImpl extends MapperRepositoryImpl<SysRoleMapper, SysRoleE
         LambdaQueryWrapper<SysRoleEntity> lambdaQueryWrapper = new LambdaQueryWrapper<>();
         lambdaQueryWrapper.eq(SysRoleEntity::getRoleCode, roleCode)
                 .ne(Objects.nonNull(roleId), SysRoleEntity::getId, roleId);
-        return SqlHelper.retBool(count(lambdaQueryWrapper));
+        return baseMapper.exists(lambdaQueryWrapper);
     }
 
     /**
@@ -106,7 +104,7 @@ public class SysRoleDaoImpl extends MapperRepositoryImpl<SysRoleMapper, SysRoleE
                 .eq(SysRoleEntity::getRoleStatus, roleStatus)
                 .orderByDesc(SysRoleEntity::getRoleSort);
         // @formatter:on
-        return list(queryWrapper);
+        return baseMapper.selectList(queryWrapper);
     }
 
     /**
@@ -120,16 +118,20 @@ public class SysRoleDaoImpl extends MapperRepositoryImpl<SysRoleMapper, SysRoleE
         LambdaQueryWrapper<SysRoleEntity> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.in(SysRoleEntity::getId, roleIds);
         queryWrapper.eq(SysRoleEntity::getRoleStatus, RoleStatusEnum.NORMAL);
-        return count(queryWrapper) == roleIds.size();
+        return baseMapper.selectCount(queryWrapper) == roleIds.size();
     }
 
     /**
-     * 获取主键字段名
+     * 根据角色类型ID查询角色数量
      *
-     * @return 主键字段名
+     * @param roleTypeId 角色类型ID
+     * @return 角色数量
      */
     @Override
-    protected SFunction<SysRoleEntity, ?> getFieldId() {
-        return SysRoleEntity::getId;
+    public long countByRoleTypeId(Long roleTypeId) {
+        LambdaQueryWrapper<SysRoleEntity> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.in(SysRoleEntity::getRoleTypeId, roleTypeId);
+        return baseMapper.selectCount(queryWrapper);
     }
+
 }

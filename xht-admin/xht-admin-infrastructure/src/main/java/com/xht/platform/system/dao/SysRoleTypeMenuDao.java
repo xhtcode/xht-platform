@@ -10,7 +10,7 @@ import java.util.List;
  *
  * @author xht
  **/
-public interface SysRoleTypeMenuDao extends MapperRepository<SysRoleTypeMenuEntity> {
+public interface SysRoleTypeMenuDao extends MapperRepository<SysRoleTypeMenuEntity, Long> {
 
     /**
      * 角色类型菜单绑定（先删后插）
@@ -36,4 +36,12 @@ public interface SysRoleTypeMenuDao extends MapperRepository<SysRoleTypeMenuEnti
      * @return 是否通过校验
      */
     boolean checkMenuIdExist(Long roleTypeId, List<Long> requestMenuIds);
+
+    /**
+     * 校验角色类型菜单关系是否存在
+     *
+     * @param roleTypeId 角色类型ID
+     * @return 是否存在
+     */
+    boolean existsByRoleTypeId(Long roleTypeId);
 }

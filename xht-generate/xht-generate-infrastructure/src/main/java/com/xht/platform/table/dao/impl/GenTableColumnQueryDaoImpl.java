@@ -1,7 +1,6 @@
 package com.xht.platform.table.dao.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.xht.framework.mybatis.repository.impl.MapperRepositoryImpl;
 import com.xht.platform.table.dao.GenTableColumnQueryDao;
 import com.xht.platform.table.dao.mapper.GenTableColumnQueryMapper;
@@ -16,7 +15,7 @@ import java.util.List;
  **/
 @Slf4j
 @Repository
-public class GenTableColumnQueryDaoImpl extends MapperRepositoryImpl<GenTableColumnQueryMapper, GenTableColumnQueryEntity> implements GenTableColumnQueryDao {
+public class GenTableColumnQueryDaoImpl extends MapperRepositoryImpl<GenTableColumnQueryMapper, GenTableColumnQueryEntity, Long> implements GenTableColumnQueryDao {
 
     /**
      * 根据表ID查询字段信息
@@ -30,7 +29,7 @@ public class GenTableColumnQueryDaoImpl extends MapperRepositoryImpl<GenTableCol
         queryWrapper
                 .eq(GenTableColumnQueryEntity::getTableId, tableId)
                 .orderByAsc(GenTableColumnQueryEntity::getSortOrder);
-        return list(queryWrapper);
+        return baseMapper.selectList(queryWrapper);
     }
 
     /**
@@ -45,7 +44,7 @@ public class GenTableColumnQueryDaoImpl extends MapperRepositoryImpl<GenTableCol
         queryWrapper
                 .in(GenTableColumnQueryEntity::getTableId, tableIds)
                 .orderByAsc(GenTableColumnQueryEntity::getSortOrder);
-        return list(queryWrapper);
+        return baseMapper.selectList(queryWrapper);
     }
 
     /**
@@ -57,17 +56,7 @@ public class GenTableColumnQueryDaoImpl extends MapperRepositoryImpl<GenTableCol
     public void deleteByTableId(Long tableId) {
         LambdaQueryWrapper<GenTableColumnQueryEntity> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(GenTableColumnQueryEntity::getTableId, tableId);
-        remove(queryWrapper);
-    }
-
-    /**
-     * 获取主键字段名
-     *
-     * @return 主键字段名
-     */
-    @Override
-    protected SFunction<GenTableColumnQueryEntity, ?> getFieldId() {
-        return GenTableColumnQueryEntity::getId;
+        baseMapper.delete(queryWrapper);
     }
 
 }

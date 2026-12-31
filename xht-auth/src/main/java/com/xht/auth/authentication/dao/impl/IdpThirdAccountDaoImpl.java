@@ -1,7 +1,6 @@
 package com.xht.auth.authentication.dao.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.xht.auth.authentication.dao.IdpThirdAccountDao;
 import com.xht.auth.authentication.dao.mapper.IdpThirdAccountMapper;
 import com.xht.auth.authentication.entity.IdpThirdAccountEntity;
@@ -18,7 +17,7 @@ import org.springframework.stereotype.Repository;
 @Slf4j
 @Repository
 @RequiredArgsConstructor
-public class IdpThirdAccountDaoImpl extends MapperRepositoryImpl<IdpThirdAccountMapper, IdpThirdAccountEntity> implements IdpThirdAccountDao {
+public class IdpThirdAccountDaoImpl extends MapperRepositoryImpl<IdpThirdAccountMapper, IdpThirdAccountEntity, Long> implements IdpThirdAccountDao {
 
     /**
      * 根据openid查询
@@ -30,17 +29,7 @@ public class IdpThirdAccountDaoImpl extends MapperRepositoryImpl<IdpThirdAccount
     public IdpThirdAccountEntity findByOpenid(String openid) {
         LambdaQueryWrapper<IdpThirdAccountEntity> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(IdpThirdAccountEntity::getOpenId, openid);
-        return getOne(queryWrapper);
-    }
-
-    /**
-     * 获取主键字段名
-     *
-     * @return 主键字段名
-     */
-    @Override
-    protected SFunction<IdpThirdAccountEntity, ?> getFieldId() {
-        return IdpThirdAccountEntity::getId;
+        return baseMapper.selectOne(queryWrapper);
     }
 
 }

@@ -3,8 +3,8 @@ package com.xht.platform.type.dao;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.xht.framework.mybatis.repository.MapperRepository;
 import com.xht.platform.type.domain.form.GenTypeMappingForm;
-import com.xht.platform.type.entity.GenTypeMappingEntity;
 import com.xht.platform.type.domain.query.GenTypeMappingQuery;
+import com.xht.platform.type.entity.GenTypeMappingEntity;
 
 
 /**
@@ -12,7 +12,7 @@ import com.xht.platform.type.domain.query.GenTypeMappingQuery;
  *
  * @author xht
  **/
-public interface GenTypeMappingDao extends MapperRepository<GenTypeMappingEntity> {
+public interface GenTypeMappingDao extends MapperRepository<GenTypeMappingEntity, Long> {
 
     /**
      * 更新菜单信息

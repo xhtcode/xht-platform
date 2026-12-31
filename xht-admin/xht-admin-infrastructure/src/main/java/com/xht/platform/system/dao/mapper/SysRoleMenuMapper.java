@@ -1,11 +1,9 @@
 package com.xht.platform.system.dao.mapper;
 
 import com.xht.framework.mybatis.mapper.BaseMapperX;
-import com.xht.platform.system.domain.response.SysMenuResponse;
 import com.xht.platform.system.entity.SysRoleMenuEntity;
 import com.xht.platform.system.enums.MenuStatusEnum;
 import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 
@@ -24,7 +22,7 @@ public interface SysRoleMenuMapper extends BaseMapperX<SysRoleMenuEntity> {
      * @param roleId     角色ID
      * @return 菜单ID集合
      */
-    List<Long> selectMenuIdByRoleId(MenuStatusEnum menuStatus, String roleId);
+    List<Long> selectMenuIdByRoleId(MenuStatusEnum menuStatus, Long roleId);
 
 }
 

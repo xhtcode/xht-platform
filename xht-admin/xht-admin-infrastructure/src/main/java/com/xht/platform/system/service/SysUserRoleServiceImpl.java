@@ -45,7 +45,7 @@ public class SysUserRoleServiceImpl implements ISysUserRoleService {
      */
     @Override
     public void userBindRole(Long userId, List<Long> roleIds) {
-        Boolean userExists = sysUserDao.exists(SysUserEntity::getId, userId);
+        boolean userExists = sysUserDao.existsById(userId);
         AssertUtils.isTrue(userExists, BusinessErrorCode.DATA_NOT_EXIST, "账号未注册或已注销");
         List<SysUserRoleEntity> sysUserRoleEntities = new ArrayList<>();
         if (!CollectionUtils.isEmpty(roleIds)) {

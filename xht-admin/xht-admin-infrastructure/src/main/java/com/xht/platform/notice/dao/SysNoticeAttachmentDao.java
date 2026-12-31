@@ -10,7 +10,7 @@ import java.util.List;
  *
  * @author xht
  **/
-public interface SysNoticeAttachmentDao extends MapperRepository<SysNoticeAttachmentEntity> {
+public interface SysNoticeAttachmentDao extends MapperRepository<SysNoticeAttachmentEntity, Long> {
 
     /**
      * 根据通知id 删除所有附件信息

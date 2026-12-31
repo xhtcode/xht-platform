@@ -2,7 +2,6 @@ package com.xht.platform.notice.dao.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.xht.framework.mybatis.repository.impl.MapperRepositoryImpl;
 import com.xht.platform.notice.dao.SysMessageDao;
@@ -21,7 +20,7 @@ import java.time.LocalDateTime;
  **/
 @Slf4j
 @Repository
-public class SysMessageDaoImpl extends MapperRepositoryImpl<SysMessageMapper, SysMessageEntity> implements SysMessageDao {
+public class SysMessageDaoImpl extends MapperRepositoryImpl<SysMessageMapper, SysMessageEntity, Long> implements SysMessageDao {
 
 
     /**
@@ -32,10 +31,10 @@ public class SysMessageDaoImpl extends MapperRepositoryImpl<SysMessageMapper, Sy
      */
     @Override
     public void updateCancelByMessageId(Long messageId, LocalDateTime cancelTime) {
-        LambdaUpdateWrapper<SysMessageEntity> queryWrapper = new LambdaUpdateWrapper<>();
-        queryWrapper.eq(SysMessageEntity::getId, messageId);
-        queryWrapper.set(SysMessageEntity::getCancelTime, cancelTime);
-        update(queryWrapper);
+        LambdaUpdateWrapper<SysMessageEntity> wrapper = new LambdaUpdateWrapper<>();
+        wrapper.eq(SysMessageEntity::getId, messageId);
+        wrapper.set(SysMessageEntity::getCancelTime, cancelTime);
+        baseMapper.update(wrapper);
     }
 
     /**
@@ -64,17 +63,7 @@ public class SysMessageDaoImpl extends MapperRepositoryImpl<SysMessageMapper, Sy
         queryWrapper.like(condition(query.getSenderName()), SysMessageEntity::getSenderName, query.getSenderName());
         queryWrapper.eq(condition(query.getMessageType()), SysMessageEntity::getMessageType, query.getMessageType());
         queryWrapper.like(condition(query.getMessageTitle()), SysMessageEntity::getMessageTitle, query.getMessageTitle());
-        return page(page, queryWrapper);
-    }
-
-    /**
-     * 获取主键字段名
-     *
-     * @return 主键字段名
-     */
-    @Override
-    protected SFunction<SysMessageEntity, ?> getFieldId() {
-        return SysMessageEntity::getId;
+        return baseMapper.selectPage(page, queryWrapper);
     }
 
 }

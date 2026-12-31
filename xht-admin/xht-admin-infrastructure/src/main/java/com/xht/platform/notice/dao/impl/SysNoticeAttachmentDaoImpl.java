@@ -2,7 +2,6 @@ package com.xht.platform.notice.dao.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.xht.framework.mybatis.repository.impl.MapperRepositoryImpl;
 import com.xht.platform.notice.dao.SysNoticeAttachmentDao;
 import com.xht.platform.notice.dao.mapper.SysNoticeAttachmentMapper;
@@ -19,7 +18,7 @@ import java.util.List;
  **/
 @Slf4j
 @Repository
-public class SysNoticeAttachmentDaoImpl extends MapperRepositoryImpl<SysNoticeAttachmentMapper, SysNoticeAttachmentEntity> implements SysNoticeAttachmentDao {
+public class SysNoticeAttachmentDaoImpl extends MapperRepositoryImpl<SysNoticeAttachmentMapper, SysNoticeAttachmentEntity, Long> implements SysNoticeAttachmentDao {
 
     /**
      * 根据通知id 删除所有附件信息
@@ -30,7 +29,7 @@ public class SysNoticeAttachmentDaoImpl extends MapperRepositoryImpl<SysNoticeAt
     public void removeByNoticeId(Long noticeId) {
         LambdaUpdateWrapper<SysNoticeAttachmentEntity> updateWrapper = new LambdaUpdateWrapper<>();
         updateWrapper.eq(SysNoticeAttachmentEntity::getNoticeId, noticeId);
-        remove(updateWrapper);
+        baseMapper.delete(updateWrapper);
     }
 
     /**
@@ -43,18 +42,7 @@ public class SysNoticeAttachmentDaoImpl extends MapperRepositoryImpl<SysNoticeAt
     public List<SysNoticeAttachmentEntity> findListByNoticeId(Long noticeId) {
         LambdaQueryWrapper<SysNoticeAttachmentEntity> updateWrapper = new LambdaQueryWrapper<>();
         updateWrapper.eq(SysNoticeAttachmentEntity::getNoticeId, noticeId);
-        return list(updateWrapper);
+        return baseMapper.selectList(updateWrapper);
     }
-
-    /**
-     * 获取主键字段名
-     *
-     * @return 主键字段名
-     */
-    @Override
-    protected SFunction<SysNoticeAttachmentEntity, ?> getFieldId() {
-        return SysNoticeAttachmentEntity::getId;
-    }
-
 
 }

@@ -1,7 +1,6 @@
 package com.xht.platform.system.dao.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.xht.framework.mybatis.repository.impl.MapperRepositoryImpl;
 import com.xht.framework.utils.CollectionUtils;
 import com.xht.platform.system.dao.SysRoleMenuDao;
@@ -21,7 +20,7 @@ import java.util.*;
  **/
 @Slf4j
 @Repository
-public class SysRoleMenuDaoImpl extends MapperRepositoryImpl<SysRoleMenuMapper, SysRoleMenuEntity> implements SysRoleMenuDao {
+public class SysRoleMenuDaoImpl extends MapperRepositoryImpl<SysRoleMenuMapper, SysRoleMenuEntity, Long> implements SysRoleMenuDao {
 
     /**
      * 角色菜单绑定
@@ -34,11 +33,11 @@ public class SysRoleMenuDaoImpl extends MapperRepositoryImpl<SysRoleMenuMapper, 
     public void roleMenuBind(Long roleId, List<SysRoleMenuEntity> roleMenuEntities) {
         LambdaQueryWrapper<SysRoleMenuEntity> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(SysRoleMenuEntity::getRoleId, roleId);
-        this.remove(queryWrapper);
+        baseMapper.delete(queryWrapper);
         if (CollectionUtils.isEmpty(roleMenuEntities)) {
             return;
         }
-        saveAll(roleMenuEntities);
+        saveBatch(roleMenuEntities);
     }
 
     /**
@@ -48,7 +47,7 @@ public class SysRoleMenuDaoImpl extends MapperRepositoryImpl<SysRoleMenuMapper, 
      * @return 菜单ID集合
      */
     @Override
-    public List<Long> findMenuIdByRoleId(String roleId) {
+    public List<Long> findMenuIdByRoleId(Long roleId) {
         return baseMapper.selectMenuIdByRoleId(MenuStatusEnum.NORMAL, roleId);
     }
 
@@ -69,19 +68,9 @@ public class SysRoleMenuDaoImpl extends MapperRepositoryImpl<SysRoleMenuMapper, 
             LambdaQueryWrapper<SysRoleMenuEntity> queryWrapper = new LambdaQueryWrapper<>();
             queryWrapper.select(SysRoleMenuEntity::getMenuId);
             queryWrapper.in(SysRoleMenuEntity::getRoleId, batch);
-            list(queryWrapper).forEach(item -> menuIds.add(item.getMenuId()));
+            baseMapper.selectList(queryWrapper).forEach(item -> menuIds.add(item.getMenuId()));
         }
         return menuIds;
     }
 
-
-    /**
-     * 获取主键字段名
-     *
-     * @return 主键字段名
-     */
-    @Override
-    protected SFunction<SysRoleMenuEntity, ?> getFieldId() {
-        return SysRoleMenuEntity::getRoleId;
-    }
 }

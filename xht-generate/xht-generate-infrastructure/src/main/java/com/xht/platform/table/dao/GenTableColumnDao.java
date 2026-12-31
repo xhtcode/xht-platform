@@ -12,7 +12,7 @@ import java.util.List;
  *
  * @author xht
  **/
-public interface GenTableColumnDao extends MapperRepository<GenTableColumnEntity> {
+public interface GenTableColumnDao extends MapperRepository<GenTableColumnEntity, Long> {
 
     /**
      * 根据表ID删除字段信息

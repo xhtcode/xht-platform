@@ -9,7 +9,7 @@ import com.xht.platform.system.entity.SysUserEntity;
  *
  * @author xht
  **/
-public interface SysUserDetailDao extends MapperRepository<SysUserDetailEntity> {
+public interface SysUserDetailDao extends MapperRepository<SysUserDetailEntity, Long> {
 
     /**
      * 保存用户信息

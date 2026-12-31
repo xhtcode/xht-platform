@@ -15,6 +15,7 @@ import com.xht.platform.system.enums.DeptStatusEnum;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,6 +41,7 @@ public class SysDeptServiceImpl implements ISysDeptService {
      * @param form 部门表单请求参数
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void create(SysDeptForm form) {
         String deptCode = form.getDeptCode();
         SysDeptEntity parentDept = sysDeptDao.getDefaultParentDeptByParentId(form.getParentId());
@@ -58,10 +60,11 @@ public class SysDeptServiceImpl implements ISysDeptService {
      * @param deptId 部门ID
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void removeById(Long deptId) {
-        Boolean existsDeptPost = sysDeptDao.exists(SysDeptEntity::getId, deptId);
+        boolean existsDeptPost = sysDeptDao.existsById(deptId);
         AssertUtils.isTrue(existsDeptPost, BusinessErrorCode.DATA_NOT_EXIST, "该部门下已有部门，不能删除");
-        sysDeptDao.removeById(deptId);
+        sysDeptDao.deleteById(deptId);
     }
 
     /**
@@ -71,6 +74,7 @@ public class SysDeptServiceImpl implements ISysDeptService {
      * @param form   部门更新请求参数
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void updateById(Long deptId, SysDeptForm form) {
         // 1.校验部门是否存在
         SysDeptEntity dbDept = sysDeptDao.findById(deptId);
@@ -97,7 +101,7 @@ public class SysDeptServiceImpl implements ISysDeptService {
      */
     @Override
     public void updateStatus(Long deptId, DeptStatusEnum status) {
-        Boolean exists = sysDeptDao.exists(SysDeptEntity::getId, deptId);
+        boolean exists = sysDeptDao.existsById(deptId);
         AssertUtils.isTrue(exists, BusinessErrorCode.DATA_NOT_EXIST, "部门不存在");
         sysDeptDao.updateStatus(deptId, status);
     }

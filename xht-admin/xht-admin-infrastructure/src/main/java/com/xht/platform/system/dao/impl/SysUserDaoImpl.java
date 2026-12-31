@@ -2,9 +2,7 @@ package com.xht.platform.system.dao.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.baomidou.mybatisplus.extension.toolkit.SqlHelper;
 import com.xht.framework.common.enums.UserStatusEnum;
 import com.xht.framework.common.enums.UserTypeEnum;
 import com.xht.framework.mybatis.repository.impl.MapperRepositoryImpl;
@@ -24,7 +22,7 @@ import java.util.Objects;
  **/
 @Slf4j
 @Repository
-public class SysUserDaoImpl extends MapperRepositoryImpl<SysUserMapper, SysUserEntity> implements SysUserDao {
+public class SysUserDaoImpl extends MapperRepositoryImpl<SysUserMapper, SysUserEntity, Long> implements SysUserDao {
 
     /**
      * 更新密码
@@ -38,7 +36,7 @@ public class SysUserDaoImpl extends MapperRepositoryImpl<SysUserMapper, SysUserE
         LambdaUpdateWrapper<SysUserEntity> lambdaUpdateWrapper = new LambdaUpdateWrapper<>();
         lambdaUpdateWrapper.set(SysUserEntity::getPassWord, newPassword);
         lambdaUpdateWrapper.eq(SysUserEntity::getId, userId);
-        update(lambdaUpdateWrapper);
+        baseMapper.update(lambdaUpdateWrapper);
     }
 
     /**
@@ -53,7 +51,7 @@ public class SysUserDaoImpl extends MapperRepositoryImpl<SysUserMapper, SysUserE
         LambdaUpdateWrapper<SysUserEntity> lambdaUpdateWrapper = new LambdaUpdateWrapper<>();
         lambdaUpdateWrapper.set(SysUserEntity::getUserStatus, status);
         lambdaUpdateWrapper.eq(SysUserEntity::getId, userId);
-        update(lambdaUpdateWrapper);
+        baseMapper.update(lambdaUpdateWrapper);
     }
 
     /**
@@ -81,7 +79,7 @@ public class SysUserDaoImpl extends MapperRepositoryImpl<SysUserMapper, SysUserE
         } else {
             queryWrapper.isNull(SysUserEntity::getDeptId);
         }
-        return page(page, queryWrapper);
+        return baseMapper.selectPage(page, queryWrapper);
     }
 
     /**
@@ -111,7 +109,7 @@ public class SysUserDaoImpl extends MapperRepositoryImpl<SysUserMapper, SysUserE
                 .eq(SysUserEntity::getUserPhone, userPhone)
                 .ne(Objects.nonNull(neUserId), SysUserEntity::getId, neUserId);
         // @formatter:on
-        return SqlHelper.retBool(count(queryWrapper));
+        return baseMapper.exists(queryWrapper);
     }
 
     /**
@@ -125,16 +123,7 @@ public class SysUserDaoImpl extends MapperRepositoryImpl<SysUserMapper, SysUserE
         LambdaUpdateWrapper<SysUserEntity> lambdaUpdateWrapper = new LambdaUpdateWrapper<>();
         lambdaUpdateWrapper.set(SysUserEntity::getUserAvatar, userAvatar);
         lambdaUpdateWrapper.eq(SysUserEntity::getId, userId);
-        update(lambdaUpdateWrapper);
+        baseMapper.update(lambdaUpdateWrapper);
     }
 
-    /**
-     * 获取主键字段名
-     *
-     * @return 主键字段名
-     */
-    @Override
-    protected SFunction<SysUserEntity, ?> getFieldId() {
-        return SysUserEntity::getId;
-    }
 }

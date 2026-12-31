@@ -15,7 +15,7 @@ import java.util.List;
  *
  * @author xht
  **/
-public interface SysDictItemDao extends MapperRepository<SysDictItemEntity> {
+public interface SysDictItemDao extends MapperRepository<SysDictItemEntity, Long> {
 
     /**
      * 根据更新请求更新指定ID的字典项实体
@@ -23,9 +23,8 @@ public interface SysDictItemDao extends MapperRepository<SysDictItemEntity> {
      * @param dictId     字典ID
      * @param form       更新请求
      * @param dictEntity 字典实体
-     * @return 更新结果
      */
-    boolean updateFormRequest(Long dictId, SysDictItemForm form, SysDictEntity dictEntity);
+    void updateFormRequest(Long dictId, SysDictItemForm form, SysDictEntity dictEntity);
 
     /**
      * 检查字典项编码是否存在
@@ -55,4 +54,11 @@ public interface SysDictItemDao extends MapperRepository<SysDictItemEntity> {
      */
     List<SysDictItemEntity> findByDictCode(String dictCode, DictStatusEnum dictStatus);
 
+    /**
+     * 根据字典ID统计字典项数量
+     *
+     * @param dictId 字典ID
+     * @return 字典项数量
+     */
+    long countByDictId(Long dictId);
 }

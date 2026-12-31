@@ -3,8 +3,8 @@ package com.xht.platform.template.dao;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.xht.framework.mybatis.repository.MapperRepository;
 import com.xht.platform.template.domain.form.GenTemplateGroupForm;
-import com.xht.platform.template.entity.GenTemplateGroupEntity;
 import com.xht.platform.template.domain.query.GenTemplateGroupQuery;
+import com.xht.platform.template.entity.GenTemplateGroupEntity;
 
 import java.util.List;
 
@@ -14,14 +14,15 @@ import java.util.List;
  *
  * @author xht
  **/
-public interface GenTemplateGroupDao extends MapperRepository<GenTemplateGroupEntity> {
+public interface GenTemplateGroupDao extends MapperRepository<GenTemplateGroupEntity, Long> {
 
     /**
      * 更新菜单信息
      *
+     * @param id 模板分组id
      * @param form 菜单信息
      */
-    void updateFormRequest(GenTemplateGroupForm form);
+    void updateFormRequest(Long id, GenTemplateGroupForm form);
 
     /**
      * 根据提供的查询请求参数分页查询代码生成模板组信息

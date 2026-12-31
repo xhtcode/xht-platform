@@ -10,7 +10,7 @@ import java.util.List;
  *
  * @author xht
  **/
-public interface SysUserRoleDao extends MapperRepository<SysUserRoleEntity> {
+public interface SysUserRoleDao extends MapperRepository<SysUserRoleEntity, Long> {
 
     /**
      * 保存用户角色
@@ -28,4 +28,11 @@ public interface SysUserRoleDao extends MapperRepository<SysUserRoleEntity> {
      */
     List<Long> findBindRoleIds(Long userId);
 
+    /**
+     * 校验角色ID是否存在
+     *
+     * @param roleId 角色ID
+     * @return 是否存在
+     */
+    boolean existsByRoleId(Long roleId);
 }

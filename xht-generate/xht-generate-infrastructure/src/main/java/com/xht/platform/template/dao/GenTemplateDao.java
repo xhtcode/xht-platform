@@ -12,7 +12,7 @@ import java.util.List;
  *
  * @author xht
  **/
-public interface GenTemplateDao extends MapperRepository<GenTemplateEntity> {
+public interface GenTemplateDao extends MapperRepository<GenTemplateEntity, Long> {
 
     /**
      * 更新模板信息
@@ -27,6 +27,6 @@ public interface GenTemplateDao extends MapperRepository<GenTemplateEntity> {
      * @param groupId 分组ID
      * @return 模板信息
      */
-    List<GenTemplateEntity> findByGroupId(String groupId);
+    List<GenTemplateEntity> findByGroupId(Long groupId);
 
 }

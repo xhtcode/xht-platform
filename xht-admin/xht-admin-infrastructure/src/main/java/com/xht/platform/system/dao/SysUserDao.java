@@ -11,7 +11,7 @@ import com.xht.platform.system.entity.SysUserEntity;
 /**
  * @author xht
  **/
-public interface SysUserDao extends MapperRepository<SysUserEntity> {
+public interface SysUserDao extends MapperRepository<SysUserEntity, Long> {
 
     /**
      * 更新密码

@@ -14,7 +14,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Repository;
 
-import java.io.Serializable;
 import java.util.Objects;
 
 /**
@@ -25,7 +24,7 @@ import java.util.Objects;
 @Slf4j
 @Repository
 @RequiredArgsConstructor
-public class SysFileDaoImpl extends MapperRepositoryImpl<SysFileMapper, SysFileEntity> implements SysFileDao {
+public class SysFileDaoImpl extends MapperRepositoryImpl<SysFileMapper, SysFileEntity, Long> implements SysFileDao {
 
     /**
      * 分页查询文件
@@ -43,7 +42,7 @@ public class SysFileDaoImpl extends MapperRepositoryImpl<SysFileMapper, SysFileE
         wrapper.like(condition(query.getFileStorageName()), SysFileEntity::getFileStorageName, query.getFileStorageName());
         wrapper.eq(condition(query.getFileStorageKey()), SysFileEntity::getFileStorageKey, query.getFileStorageKey());
         wrapper.eq(Objects.nonNull(query.getFileStatus()), SysFileEntity::getFileStatus, query.getFileStatus());
-        return page(page, wrapper);
+        return baseMapper.selectPage(page, wrapper);
     }
 
     /**
@@ -58,7 +57,7 @@ public class SysFileDaoImpl extends MapperRepositoryImpl<SysFileMapper, SysFileE
         wrapper.set(SysFileEntity::getFileStatus, fileStatusEnum);
         wrapper.eq(SysFileEntity::getId, fileId);
         wrapper.ne(SysFileEntity::getFileStatus, FileStatusEnum.DELETED);
-        update(wrapper);
+        baseMapper.update(wrapper);
     }
 
     /**
@@ -68,11 +67,11 @@ public class SysFileDaoImpl extends MapperRepositoryImpl<SysFileMapper, SysFileE
      * @return 实体
      */
     @Override
-    public SysFileEntity findById(Serializable id) {
+    public SysFileEntity findById(Long id) {
         LambdaQueryWrapper<SysFileEntity> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(SysFileEntity::getId, id);
         wrapper.ne(SysFileEntity::getFileStatus, FileStatusEnum.DELETED);
-        return super.getOne(wrapper);
+        return baseMapper.selectOne(wrapper);
     }
 
     /**
@@ -82,11 +81,11 @@ public class SysFileDaoImpl extends MapperRepositoryImpl<SysFileMapper, SysFileE
      * @return 是否存在 true:存在 false:不存在
      */
     @Override
-    public boolean existsById(Serializable id) {
+    public boolean existsById(Long id) {
         LambdaQueryWrapper<SysFileEntity> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(SysFileEntity::getId, id);
         wrapper.ne(SysFileEntity::getFileStatus, FileStatusEnum.DELETED);
-        return super.exists(wrapper);
+        return baseMapper.exists(wrapper);
     }
 
     /**
@@ -99,12 +98,7 @@ public class SysFileDaoImpl extends MapperRepositoryImpl<SysFileMapper, SysFileE
     public SysFileEntity findByFileStorageKey(String fileStorageKey) {
         LambdaQueryWrapper<SysFileEntity> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(SysFileEntity::getFileStorageKey, fileStorageKey);
-        return super.getOne(wrapper);
-    }
-
-    @Override
-    protected SFunction<SysFileEntity, ?> getFieldId() {
-        return SysFileEntity::getId;
+        return baseMapper.selectOne(wrapper);
     }
 
 }

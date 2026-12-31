@@ -25,7 +25,7 @@ import java.time.LocalDateTime;
  **/
 @Slf4j
 @Repository
-public class SysMessageInfoDaoImpl extends MapperRepositoryImpl<SysMessageInfoMapper, SysMessageInfoEntity> implements SysMessageInfoDao {
+public class SysMessageInfoDaoImpl extends MapperRepositoryImpl<SysMessageInfoMapper, SysMessageInfoEntity, Long> implements SysMessageInfoDao {
 
     /**
      * 已读站内信（收件人侧）
@@ -41,7 +41,7 @@ public class SysMessageInfoDaoImpl extends MapperRepositoryImpl<SysMessageInfoMa
         updateWrapper.eq(condition(messageId), SysMessageInfoEntity::getMessageId, messageId);
         updateWrapper.eq(SysMessageInfoEntity::getRecipientId, userId);
         updateWrapper.eq(SysMessageInfoEntity::getMessageStatus, MessageStatusEnum.UNREAD);
-        update(updateWrapper);
+        baseMapper.update(updateWrapper);
     }
 
     /**
@@ -57,7 +57,7 @@ public class SysMessageInfoDaoImpl extends MapperRepositoryImpl<SysMessageInfoMa
         updateWrapper.set(SysMessageInfoEntity::getMessageStar, messageStarEnum);
         updateWrapper.eq(SysMessageInfoEntity::getMessageId, messageId);
         updateWrapper.eq(SysMessageInfoEntity::getRecipientId, userId);
-        update(updateWrapper);
+        baseMapper.update(updateWrapper);
     }
 
     /**
@@ -73,7 +73,7 @@ public class SysMessageInfoDaoImpl extends MapperRepositoryImpl<SysMessageInfoMa
         updateWrapper.set(SysMessageInfoEntity::getMessageTop, messageTopEnum);
         updateWrapper.eq(SysMessageInfoEntity::getMessageId, messageId);
         updateWrapper.eq(SysMessageInfoEntity::getRecipientId, userId);
-        update(updateWrapper);
+        baseMapper.update(updateWrapper);
     }
 
     /**
@@ -89,7 +89,7 @@ public class SysMessageInfoDaoImpl extends MapperRepositoryImpl<SysMessageInfoMa
         updateWrapper.set(SysMessageInfoEntity::getRemoveTime, LocalDateTime.now());
         updateWrapper.eq(SysMessageInfoEntity::getMessageId, messageId);
         updateWrapper.eq(SysMessageInfoEntity::getRecipientId, userId);
-        update(updateWrapper);
+        baseMapper.update(updateWrapper);
     }
 
     /**
@@ -104,7 +104,7 @@ public class SysMessageInfoDaoImpl extends MapperRepositoryImpl<SysMessageInfoMa
         updateWrapper.set(SysMessageInfoEntity::getMessageStatus, MessageStatusEnum.CANCEL);
         updateWrapper.set(SysMessageInfoEntity::getCancelTime, cancelTime);
         updateWrapper.eq(SysMessageInfoEntity::getMessageId, messageId);
-        update(updateWrapper);
+        baseMapper.update(updateWrapper);
     }
 
     /**
@@ -118,7 +118,7 @@ public class SysMessageInfoDaoImpl extends MapperRepositoryImpl<SysMessageInfoMa
         updateWrapper.set(SysMessageInfoEntity::getMessageStatus, MessageStatusEnum.CANCEL);
         updateWrapper.set(SysMessageInfoEntity::getCancelTime, LocalDateTime.now());
         updateWrapper.eq(SysMessageInfoEntity::getId, messageInfoId);
-        update(updateWrapper);
+        baseMapper.update(updateWrapper);
     }
 
     /**
@@ -132,7 +132,7 @@ public class SysMessageInfoDaoImpl extends MapperRepositoryImpl<SysMessageInfoMa
     public Page<SysMessageInfoEntity> findAdminSendPageList(Page<SysMessageInfoEntity> page, SysMessageInfoQuery query) {
         LambdaQueryWrapper<SysMessageInfoEntity> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(SysMessageInfoEntity::getMessageId, query.getMessageId());
-        return page(page, queryWrapper);
+        return baseMapper.selectPage(page, queryWrapper);
     }
 
     /**
@@ -157,16 +157,6 @@ public class SysMessageInfoDaoImpl extends MapperRepositoryImpl<SysMessageInfoMa
     @Override
     public MessageInfoVO findInfoByMessageId(Long messageId, Long userId) {
         return baseMapper.findInfoByMessageId(messageId, userId);
-    }
-
-    /**
-     * 获取主键字段名
-     *
-     * @return 主键字段名
-     */
-    @Override
-    protected SFunction<SysMessageInfoEntity, ?> getFieldId() {
-        return SysMessageInfoEntity::getId;
     }
 
 }

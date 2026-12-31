@@ -18,7 +18,6 @@ import com.xht.platform.system.domain.query.SysRoleTypeQuery;
 import com.xht.platform.system.domain.response.RoleSelectedMenuResponse;
 import com.xht.platform.system.domain.response.SysRoleTypeResponse;
 import com.xht.platform.system.entity.SysMenuEntity;
-import com.xht.platform.system.entity.SysRoleEntity;
 import com.xht.platform.system.entity.SysRoleTypeEntity;
 import com.xht.platform.system.entity.SysRoleTypeMenuEntity;
 import com.xht.platform.system.enums.RoleStatusEnum;
@@ -64,7 +63,7 @@ public class SysRoleTypeServiceImpl implements ISysRoleTypeService {
         AssertUtils.isTrue(!exists, BusinessErrorCode.DATA_EXIST, "角色类型编码已存在");
         SysRoleTypeEntity entity = sysRoleTypeConverter.toEntity(form);
         entity.setMaxRoleCount(normalizeMaxRoleCount(entity.getMaxRoleCount()));
-        sysRoleTypeDao.saveTransactional(entity);
+        sysRoleTypeDao.save(entity);
     }
 
     /**
@@ -75,13 +74,13 @@ public class SysRoleTypeServiceImpl implements ISysRoleTypeService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void removeById(Long id) {
-        Boolean exists = sysRoleTypeDao.exists(SysRoleTypeEntity::getId, id);
+        boolean exists = sysRoleTypeDao.existsById(id);
         AssertUtils.isTrue(exists, BusinessErrorCode.DATA_NOT_EXIST, "角色类型不存在");
-        Boolean roleExists = sysRoleDao.exists(SysRoleEntity::getRoleTypeId, id);
+        boolean roleExists = sysRoleDao.countByRoleTypeId(id) > 0;
         AssertUtils.isTrue(!roleExists, BusinessErrorCode.DATA_EXIST, "角色类型已分配角色，禁止删除");
-        Boolean menuExists = sysRoleTypeMenuDao.exists(SysRoleTypeMenuEntity::getRoleTypeId, id);
+        boolean menuExists = sysRoleTypeMenuDao.existsByRoleTypeId(id);
         AssertUtils.isTrue(!menuExists, BusinessErrorCode.DATA_EXIST, "角色类型已绑定菜单，禁止删除");
-        sysRoleTypeDao.removeById(id);
+        sysRoleTypeDao.deleteById(id);
     }
 
     /**
@@ -102,12 +101,12 @@ public class SysRoleTypeServiceImpl implements ISysRoleTypeService {
     public void updateById(Long id, SysRoleTypeForm form) {
         Boolean exists = sysRoleTypeDao.existsTypeCode(id, form.getTypeCode());
         AssertUtils.isTrue(!exists, BusinessErrorCode.DATA_EXIST, "角色类型编码已存在");
-        SysRoleTypeEntity old = sysRoleTypeDao.findOptionalById(id).orElse(null);
+        SysRoleTypeEntity old = sysRoleTypeDao.findByIdOptional(id).orElse(null);
         AssertUtils.notNull(old, BusinessErrorCode.DATA_NOT_EXIST, "角色类型不存在");
         Integer maxRoleCount = normalizeMaxRoleCount(form.getMaxRoleCount());
         form.setMaxRoleCount(maxRoleCount);
         // 查询已绑定的角色数量
-        long roleCount = sysRoleDao.count(SysRoleEntity::getRoleTypeId, id);
+        long roleCount = sysRoleDao.countByRoleTypeId(id);
         if (maxRoleCount < roleCount) {
             AssertUtils.fail(BusinessErrorCode.PARAM_ERROR, String.format("当前类型下已有 %d 个角色，不允许将上限调低至 %d", roleCount, maxRoleCount));
         }
@@ -128,9 +127,9 @@ public class SysRoleTypeServiceImpl implements ISysRoleTypeService {
      */
     @Override
     public SysRoleTypeResponse findById(Long id) {
-        SysRoleTypeEntity entity = sysRoleTypeDao.findOptionalById(id).orElse(null);
+        SysRoleTypeEntity entity = sysRoleTypeDao.findByIdOptional(id).orElse(null);
         SysRoleTypeResponse response = sysRoleTypeConverter.toResponse(entity);
-        long count = sysRoleDao.count(SysRoleEntity::getRoleTypeId, id);
+        long count = sysRoleDao.countByRoleTypeId(id);
         response.setRoleCount((int) count);
         return response;
     }
@@ -165,7 +164,7 @@ public class SysRoleTypeServiceImpl implements ISysRoleTypeService {
     @Override
     public void roleTypeMenuBind(SysRoleTypeMenuBindForm bindRequest) {
         Long roleTypeId = bindRequest.getRoleTypeId();
-        SysRoleTypeEntity roleType = sysRoleTypeDao.findOptionalById(roleTypeId).orElse(null);
+        SysRoleTypeEntity roleType = sysRoleTypeDao.findByIdOptional(roleTypeId).orElse(null);
         AssertUtils.notNull(roleType, BusinessErrorCode.DATA_NOT_EXIST, "角色类型不存在");
         AssertUtils.isTrue(RoleStatusEnum.NORMAL.equals(roleType.getTypeStatus()), BusinessErrorCode.PARAM_ERROR,
                 String.format("角色类型【%s】已停用，不允许绑定菜单", roleType.getTypeName()));

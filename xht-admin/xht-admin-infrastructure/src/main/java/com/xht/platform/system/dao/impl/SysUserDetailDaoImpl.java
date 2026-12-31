@@ -2,7 +2,6 @@ package com.xht.platform.system.dao.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.toolkit.SqlHelper;
 import com.xht.framework.mybatis.repository.impl.MapperRepositoryImpl;
 import com.xht.platform.system.dao.SysUserDetailDao;
@@ -22,7 +21,7 @@ import org.springframework.transaction.annotation.Transactional;
  **/
 @Slf4j
 @Repository
-public class SysUserDetailDaoImpl extends MapperRepositoryImpl<SysUserDetailMapper, SysUserDetailEntity> implements SysUserDetailDao {
+public class SysUserDetailDaoImpl extends MapperRepositoryImpl<SysUserDetailMapper, SysUserDetailEntity, Long> implements SysUserDetailDao {
 
     @Resource
     private SysUserMapper sysUserMapper;
@@ -74,7 +73,7 @@ public class SysUserDetailDaoImpl extends MapperRepositoryImpl<SysUserDetailMapp
                 .set(condition(sysUserDetailEntity.getNation()), SysUserDetailEntity::getNation, sysUserDetailEntity.getNation())
                 .eq(SysUserDetailEntity::getUserId, sysUserEntity.getId());
         //@formatter:on
-        update(userDetailUpdateWrapper);
+        baseMapper.update(userDetailUpdateWrapper);
         sysUserMapper.update(userWrapper);
     }
 
@@ -87,7 +86,7 @@ public class SysUserDetailDaoImpl extends MapperRepositoryImpl<SysUserDetailMapp
     public void removeByUserId(Long userId) {
         LambdaQueryWrapper<SysUserDetailEntity> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(SysUserDetailEntity::getUserId, userId);
-        remove(queryWrapper);
+        baseMapper.delete(queryWrapper);
     }
 
     /**
@@ -102,17 +101,7 @@ public class SysUserDetailDaoImpl extends MapperRepositoryImpl<SysUserDetailMapp
         LambdaQueryWrapper<SysUserDetailEntity> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(SysUserDetailEntity::getUserId, userId);
         queryWrapper.ne(condition(userId), SysUserDetailEntity::getUserId, userId);
-        return SqlHelper.retBool(count(queryWrapper));
-    }
-
-    /**
-     * 获取主键字段名
-     *
-     * @return 主键字段名
-     */
-    @Override
-    protected SFunction<SysUserDetailEntity, ?> getFieldId() {
-        return SysUserDetailEntity::getUserId;
+        return SqlHelper.retBool(baseMapper.selectCount(queryWrapper));
     }
 
 }

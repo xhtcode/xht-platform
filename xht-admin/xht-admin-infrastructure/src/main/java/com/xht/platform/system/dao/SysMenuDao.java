@@ -5,7 +5,6 @@ import com.xht.platform.system.domain.form.SysMenuForm;
 import com.xht.platform.system.domain.query.SysMenuQuery;
 import com.xht.platform.system.entity.SysMenuEntity;
 import com.xht.platform.system.enums.MenuStatusEnum;
-import com.xht.platform.system.enums.MenuTypeEnum;
 
 import java.util.Collection;
 import java.util.List;
@@ -15,7 +14,7 @@ import java.util.List;
  *
  * @author xht
  **/
-public interface SysMenuDao extends MapperRepository<SysMenuEntity> {
+public interface SysMenuDao extends MapperRepository<SysMenuEntity, Long> {
 
     /**
      * 更新菜单信息
@@ -40,14 +39,6 @@ public interface SysMenuDao extends MapperRepository<SysMenuEntity> {
      * @return 是否存在
      */
     Boolean existsNormalMenuIds(List<Long> menuIds);
-
-    /**
-     * 查询菜单类型
-     *
-     * @param menuId 菜单ID
-     * @return 只返回菜单类型
-     */
-    MenuTypeEnum getMenuType(Long menuId);
 
     /**
      * 根据查询条件获取菜单列表
@@ -79,4 +70,19 @@ public interface SysMenuDao extends MapperRepository<SysMenuEntity> {
      */
     List<SysMenuEntity> findRouterMenus(Collection<Long> menuIds);
 
+    /**
+     * 根据菜单上级ID是否存在
+     *
+     * @param parentId 菜单上级ID
+     * @return 子菜单数量
+     */
+    boolean existsByParentId(Long parentId);
+
+    /**
+     * 根据菜单上级ID查询菜单
+     *
+     * @param parentId 菜单上级ID
+     * @return 菜单信息
+     */
+    SysMenuEntity findByParentId(Long parentId);
 }

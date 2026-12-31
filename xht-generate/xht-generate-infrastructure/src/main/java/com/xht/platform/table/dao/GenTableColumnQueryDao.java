@@ -8,7 +8,7 @@ import java.util.List;
 /**
  * @author xht
  **/
-public interface GenTableColumnQueryDao extends MapperRepository<GenTableColumnQueryEntity> {
+public interface GenTableColumnQueryDao extends MapperRepository<GenTableColumnQueryEntity, Long> {
 
     /**
      * 根据表ID查询字段信息

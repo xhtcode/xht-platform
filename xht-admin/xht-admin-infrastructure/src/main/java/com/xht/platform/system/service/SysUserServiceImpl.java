@@ -80,10 +80,11 @@ public class SysUserServiceImpl implements ISysUserService {
      * @param userId 用户ID
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void removeByUserId(Long userId) {
-        Boolean exists = sysUserDao.exists(SysUserEntity::getId, userId);
+        boolean exists = sysUserDao.existsById(userId);
         AssertUtils.isTrue(exists, BusinessErrorCode.DATA_NOT_EXIST, "用户不存在");
-        sysUserDao.removeById(userId);
+        sysUserDao.deleteById(userId);
         sysUserDetailDao.removeByUserId(userId);
     }
 
@@ -94,13 +95,14 @@ public class SysUserServiceImpl implements ISysUserService {
      * @param userForm 用户更新请求对象
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void updateById(Long userId, SysUserForm userForm) {
         SysUserDetailForm detail = userForm.getProfile();
         String idCard = detail.getIdCard();
         String userPhone = userForm.getUserPhone();
-        Boolean userExists = sysUserDao.exists(SysUserEntity::getId, userId);
+        boolean userExists = sysUserDao.existsById(userId);
         AssertUtils.isTrue(userExists, BusinessErrorCode.DATA_NOT_EXIST);
-        Boolean userInfoExists = sysUserDetailDao.exists(SysUserDetailEntity::getUserId, userId);
+        boolean userInfoExists = sysUserDetailDao.existsById(userId);
         AssertUtils.isTrue(userInfoExists, BusinessErrorCode.DATA_NOT_EXIST);
         UserTypeEnum userType = userForm.getUserType();
         if (!SecurityUtils.isAdmin()) {
@@ -126,7 +128,7 @@ public class SysUserServiceImpl implements ISysUserService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void resetPassword(Long userId) {
-        SysUserEntity sysUserEntity = sysUserDao.findOptionalById(userId).orElseThrow(() -> new BusinessException(BusinessErrorCode.DATA_NOT_EXIST, "用户不存在"));
+        SysUserEntity sysUserEntity = sysUserDao.findByIdOptional(userId).orElseThrow(() -> new BusinessException(BusinessErrorCode.DATA_NOT_EXIST, "用户不存在"));
         String password = PassWordUtils.generatePassword();
         sysUserDao.updatePassword(userId,password);
         String userPhone = sysUserEntity.getUserPhone();
@@ -171,7 +173,7 @@ public class SysUserServiceImpl implements ISysUserService {
      */
     @Override
     public void updateStatus(Long userId, UserStatusEnum status) {
-        Boolean exists = sysUserDao.exists(SysUserEntity::getId, userId);
+        boolean exists = sysUserDao.existsById(userId);
         AssertUtils.isTrue(!exists, BusinessErrorCode.DATA_NOT_EXIST, "用户不存在");
         sysUserDao.updateStatus(userId, status);
     }

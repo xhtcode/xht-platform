@@ -17,13 +17,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -54,7 +48,7 @@ public class SysRoleMenuServiceImpl implements ISysRoleMenuService {
     @Override
     public void roleMenuBind(SysRoleMenuBindForm bindRequest) {
         Long roleId = bindRequest.getRoleId();
-        SysRoleEntity role = sysRoleDao.findOptionalById(roleId).orElse(null);
+        SysRoleEntity role = sysRoleDao.findByIdOptional(roleId).orElse(null);
         AssertUtils.isTrue(Objects.nonNull(role), BusinessErrorCode.DATA_NOT_EXIST, "角色不存在");
         List<Long> requestMenuIds = bindRequest.getMenuIds();
         List<SysRoleMenuEntity> roleMenuEntities = new ArrayList<>();
@@ -83,9 +77,9 @@ public class SysRoleMenuServiceImpl implements ISysRoleMenuService {
      * @return {@link RoleSelectedMenuResponse}
      */
     @Override
-    public RoleSelectedMenuResponse selectMenuIdByRoleId(String roleId) {
-        AssertUtils.hasText(roleId, "角色ID不能为空");
-        SysRoleEntity role = sysRoleDao.findOptionalById(roleId).orElse(null);
+    public RoleSelectedMenuResponse selectMenuIdByRoleId(Long roleId) {
+        AssertUtils.notNull(roleId, "角色ID不能为空");
+        SysRoleEntity role = sysRoleDao.findByIdOptional(roleId).orElse(null);
         AssertUtils.isTrue(Objects.nonNull(role), BusinessErrorCode.DATA_NOT_EXIST, "角色不存在");
         RoleSelectedMenuResponse response = new RoleSelectedMenuResponse();
         List<Long> checkedMenuIds = sysRoleMenuDao.findMenuIdByRoleId(roleId);

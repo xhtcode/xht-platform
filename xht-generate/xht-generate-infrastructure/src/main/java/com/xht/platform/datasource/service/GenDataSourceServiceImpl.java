@@ -2,12 +2,12 @@ package com.xht.platform.datasource.service;
 
 import com.xht.framework.exception.core.BusinessErrorCode;
 import com.xht.framework.utils.AssertUtils;
-import com.xht.platform.datasource.domain.form.GenDataSourceForm;
 import com.xht.platform.datasource.converter.GenDataSourceConverter;
 import com.xht.platform.datasource.dao.GenDataSourceDao;
-import com.xht.platform.datasource.entity.GenDataSourceEntity;
+import com.xht.platform.datasource.domain.form.GenDataSourceForm;
 import com.xht.platform.datasource.domain.query.GenDataSourceQuery;
 import com.xht.platform.datasource.domain.response.GenDataSourceResponse;
+import com.xht.platform.datasource.entity.GenDataSourceEntity;
 import com.xht.platform.utils.JDBCConfig;
 import com.xht.platform.utils.JDBCUtils;
 import lombok.RequiredArgsConstructor;
@@ -42,7 +42,7 @@ public class GenDataSourceServiceImpl implements IGenDataSourceService {
     @Override
     public void create(GenDataSourceForm form) {
         GenDataSourceEntity entity = genDataSourceConverter.toEntity(form);
-        genDataSourceDao.saveTransactional(entity);
+        genDataSourceDao.save(entity);
     }
 
 
@@ -53,7 +53,7 @@ public class GenDataSourceServiceImpl implements IGenDataSourceService {
      */
     @Override
     public void removeById(Long id) {
-        genDataSourceDao.removeByIdTransactional(id);
+        genDataSourceDao.deleteById(id);
     }
 
     /**
@@ -63,7 +63,7 @@ public class GenDataSourceServiceImpl implements IGenDataSourceService {
      */
     @Override
     public void updateById(GenDataSourceForm form) {
-        Boolean menuExists = genDataSourceDao.exists(GenDataSourceEntity::getId, form.getId());
+        boolean menuExists = genDataSourceDao.existsById(form.getId());
         AssertUtils.isTrue(menuExists, BusinessErrorCode.DATA_NOT_EXIST, "数据源不存在");
         genDataSourceDao.updateFormRequest(form);
     }

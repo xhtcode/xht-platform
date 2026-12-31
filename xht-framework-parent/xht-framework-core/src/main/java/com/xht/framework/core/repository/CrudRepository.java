@@ -6,116 +6,90 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * 增删改查的Repository接口
+ * 描述：增删改查的Repository接口
  *
  * @author xht
  **/
-@SuppressWarnings("all")
-public interface CrudRepository<T> extends IRepository {
+public interface CrudRepository<T, ID extends Serializable> extends IRepository<T, ID> {
 
     /**
-     * 保存单个实体
+     * 保存单个实体（新增/合并由具体实现策略决定）
      *
-     * @param entity 实体
-     * @return 是否保存成功 true:成功 false:失败
+     * @param entity 待持久化实体
      */
-    boolean save(T entity);
+    void save(T entity);
 
     /**
-     * 批量保存实体列表
+     * 批量保存实体集合
      *
-     * @param entityList 实体列表
-     * @return 是否保存成功 true:成功 false:失败
+     * @param entities 实体集合
      */
-    boolean saveAll(Collection<T> entityList);
+    void saveBatch(Collection<T> entities);
 
     /**
-     * 根据ID删除实体
+     * 根据主键删除实体
      *
-     * @param id 实体ID
-     * @return 是否删除成功 true:成功 false:失败
+     * @param id 主键标识
      */
-    boolean removeById(Serializable id);
+    void deleteById(ID id);
 
     /**
-     * 根据ID列表批量删除实体
-     *
-     * @param idList ID列表
-     * @return 是否删除成功 true:成功 false:失败
+     * 删除所有实体。
      */
-    boolean removeAllById(Collection<? extends Serializable> idList);
+    void deleteAll();
 
     /**
-     * 根据实体列表删除所有实体
+     * 更新实体
      *
-     * @param entityList 实体列表
-     * @return 是否删除成功 true:成功 false:失败
+     * @param entity 待更新实体
      */
-    boolean removeAll(Collection<T> entityList);
+    void updateById(T entity);
 
     /**
-     * 根据ID更新实体
+     * 根据主键判断实体是否存在
      *
-     * @param entity 实体
-     * @return 是否更新成功 true:成功 false:失败
+     * @param id 主键标识
+     * @return 实体是否存在
      */
-    boolean updateById(T entity);
+    boolean existsById(ID id);
 
     /**
-     * 根据ID查找实体
+     * 根据主键查询实体
      *
-     * @param id 实体ID
-     * @return 实体
+     * @param id 主键标识
+     * @return 实体，不存在返回 null
      */
-    T findById(Serializable id);
+    T findById(ID id);
 
     /**
-     * 根据ID查找实体并返回Optional
-     * <p>
-     * 记录不存在（含被逻辑删除）时返回 {@link Optional#empty()}，不会抛出 NullPointerException。
+     * 根据主键查询实体，返回 Optional 包装，规避空指针
      *
-     * @param id 实体ID
-     * @return 实体Optional，不存在时为空
+     * @param id 主键标识
+     * @return 包含实体的 Optional，无数据返回 empty
      */
-    default Optional<T> findOptionalById(Serializable id) {
+    default Optional<T> findByIdOptional(ID id) {
         return Optional.ofNullable(findById(id));
     }
 
     /**
-     * 检查是否存在指定ID的实体
-     *
-     * @param id 实体ID
-     * @return 是否存在 true:存在 false:不存在
-     */
-    boolean existsById(Serializable id);
-
-    /**
-     * 检查是否存在指定ID的实体
-     *
-     * @param ids 实体ID
-     * @return 是否存在 true:存在 false:不存在
-     */
-    boolean existsByIds(Collection<? extends Serializable> ids);
-
-    /**
-     * 根据ID列表查找实体列表
-     *
-     * @param idList 实体ID列表
-     * @return 实体列表
-     */
-    List<T> findAllById(Collection<? extends Serializable> idList);
-
-    /**
-     * 查找所有实体
+     * 查询全部实体
      *
      * @return 实体列表
      */
     List<T> findAll();
 
     /**
-     * 计算实体总数
+     * 返回具有指定 ID 的所有该类型实例。
      *
-     * @return 实体总数
+     * @param ids 主键列表
+     * @return 实体列表
+     */
+    List<T> findByIdIn(Collection<ID> ids);
+
+    /**
+     * 统计实体总记录数
+     *
+     * @return 记录行数
      */
     long count();
 

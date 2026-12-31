@@ -48,6 +48,7 @@ public class IdpRegisteredClientServiceImpl implements IIdpRegisteredClientServi
      * @param form OAuth2客户端信息
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void create(IdpRegisteredClientForm form) {
         validation(form);
         Boolean exists = idpRegisteredClientDao.existsByClientId(form.getClientId(), null);
@@ -55,7 +56,7 @@ public class IdpRegisteredClientServiceImpl implements IIdpRegisteredClientServi
         IdpRegisteredClientEntity entity = idpRegisteredClientConverter.toEntity(form);
         entity.setClientIdIssuedAt(LocalDateTime.now());
         entity.setClientSecret(passwordEncoder.encode(form.getClientSecret()));
-        idpRegisteredClientDao.saveTransactional(entity);
+        idpRegisteredClientDao.save(entity);
     }
 
     /**
@@ -71,7 +72,7 @@ public class IdpRegisteredClientServiceImpl implements IIdpRegisteredClientServi
         }
         for (Long id : ids) {
             IdpRegisteredClientEntity entity = idpRegisteredClientDao.findById(id);
-            idpRegisteredClientDao.removeById(id);
+            idpRegisteredClientDao.deleteById(id);
             if (Objects.nonNull(entity)) {
                 idpRegisteredClientDao.evictClientCache(entity.getClientId());
             }

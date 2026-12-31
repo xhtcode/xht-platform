@@ -7,8 +7,8 @@ import com.xht.framework.exception.BusinessException;
 import com.xht.framework.mybatis.utils.PageTool;
 import com.xht.framework.oauth2.utils.SecurityUtils;
 import com.xht.framework.security.core.userdetails.BasicUserDetails;
-import com.xht.framework.utils.CollectionUtils;
 import com.xht.framework.utils.AssertUtils;
+import com.xht.framework.utils.CollectionUtils;
 import com.xht.platform.notice.converter.SysNoticeAttachmentConverter;
 import com.xht.platform.notice.converter.SysNoticeConverter;
 import com.xht.platform.notice.dao.SysNoticeAttachmentDao;
@@ -21,7 +21,6 @@ import com.xht.platform.notice.domain.response.SysNoticeResponse;
 import com.xht.platform.notice.domain.vo.NoticeVO;
 import com.xht.platform.notice.entity.SysNoticeAttachmentEntity;
 import com.xht.platform.notice.entity.SysNoticeEntity;
-import com.xht.platform.notice.entity.SysNoticeTypeEntity;
 import com.xht.platform.notice.enums.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -67,7 +66,7 @@ public class SysNoticeServiceImpl implements ISysNoticeService {
         // 1、校验上传表单数据
         AssertUtils.notNull(form, "通知详情表单参数不能为空");
         // 校验通知类型是否存在
-        Boolean exists = sysNoticeTypeDao.exists(SysNoticeTypeEntity::getId, form.getNoticeTypeId());
+        boolean exists = sysNoticeTypeDao.existsById(form.getNoticeTypeId());
         AssertUtils.isTrue(exists, "通知类型不存在!");
         // 生成通知ID
         long noticeId = IdUtil.getSnowflakeNextId();
@@ -94,7 +93,7 @@ public class SysNoticeServiceImpl implements ISysNoticeService {
         sysNoticeDao.save(noticeEntity);
         // 4、保存通知附件
         if (!CollectionUtils.isEmpty(attachmentEntityList)) {
-            sysNoticeAttachmentDao.saveAll(attachmentEntityList);
+            sysNoticeAttachmentDao.saveBatch(attachmentEntityList);
         }
     }
 
@@ -115,7 +114,7 @@ public class SysNoticeServiceImpl implements ISysNoticeService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void removeById(Long noticeId) {
-        sysNoticeDao.removeById(noticeId);
+        sysNoticeDao.deleteById(noticeId);
     }
 
     /**
@@ -128,11 +127,11 @@ public class SysNoticeServiceImpl implements ISysNoticeService {
     @Transactional(rollbackFor = Exception.class)
     public void updateById(Long noticeId, SysNoticeForm form) {
         // 检查通知是否存在
-        Boolean existingNotice = sysNoticeDao.exists(SysNoticeEntity::getId, noticeId);
+        boolean existingNotice = sysNoticeDao.existsById(noticeId);
         AssertUtils.isTrue(existingNotice, "通知不存在!");
         // 校验通知类型是否存在
         if (form.getNoticeTypeId() != null) {
-            Boolean exists = sysNoticeTypeDao.exists(SysNoticeTypeEntity::getId, form.getNoticeTypeId());
+            boolean exists = sysNoticeTypeDao.existsById(form.getNoticeTypeId());
             AssertUtils.isTrue(exists, "通知类型不存在!");
         }
         // 处理通知附件
@@ -155,7 +154,7 @@ public class SysNoticeServiceImpl implements ISysNoticeService {
         // 4、删除旧附件并保存新附件
         sysNoticeAttachmentDao.removeByNoticeId(noticeId);
         if (!CollectionUtils.isEmpty(attachmentEntityList)) {
-            sysNoticeAttachmentDao.saveAll(attachmentEntityList);
+            sysNoticeAttachmentDao.saveBatch(attachmentEntityList);
         }
     }
 

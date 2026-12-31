@@ -2,14 +2,13 @@ package com.xht.platform.type.dao.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.xht.framework.mybatis.repository.impl.MapperRepositoryImpl;
-import com.xht.platform.type.domain.form.GenTypeMappingForm;
 import com.xht.platform.type.dao.GenTypeMappingDao;
 import com.xht.platform.type.dao.mapper.GenTypeMappingMapper;
-import com.xht.platform.type.entity.GenTypeMappingEntity;
+import com.xht.platform.type.domain.form.GenTypeMappingForm;
 import com.xht.platform.type.domain.query.GenTypeMappingQuery;
+import com.xht.platform.type.entity.GenTypeMappingEntity;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,7 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
  **/
 @Slf4j
 @Repository
-public class GenTypeMappingDaoImpl extends MapperRepositoryImpl<GenTypeMappingMapper, GenTypeMappingEntity> implements GenTypeMappingDao {
+public class GenTypeMappingDaoImpl extends MapperRepositoryImpl<GenTypeMappingMapper, GenTypeMappingEntity, Long> implements GenTypeMappingDao {
 
     /**
      * 更新菜单信息
@@ -38,7 +37,7 @@ public class GenTypeMappingDaoImpl extends MapperRepositoryImpl<GenTypeMappingMa
         updateWrapper.set(condition(form.getImportPackage()), GenTypeMappingEntity::getImportPackage, form.getImportPackage());
         updateWrapper.set(condition(form.getTsType()), GenTypeMappingEntity::getTsType, form.getTsType());
         updateWrapper.eq(GenTypeMappingEntity::getId, form.getId());
-        update(updateWrapper);
+        baseMapper.update(updateWrapper);
     }
 
     /**
@@ -53,16 +52,7 @@ public class GenTypeMappingDaoImpl extends MapperRepositoryImpl<GenTypeMappingMa
         LambdaQueryWrapper<GenTypeMappingEntity> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(condition(query.getDbType()), GenTypeMappingEntity::getDbType, query.getDbType());
         queryWrapper.eq(condition(query.getDbDataType()), GenTypeMappingEntity::getDbDataType, query.getDbDataType());
-        return page(page, queryWrapper);
+        return baseMapper.selectPage(page, queryWrapper);
     }
 
-    /**
-     * 获取主键字段名
-     *
-     * @return 主键字段名
-     */
-    @Override
-    protected SFunction<GenTypeMappingEntity, ?> getFieldId() {
-        return GenTypeMappingEntity::getId;
-    }
 }

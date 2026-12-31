@@ -19,12 +19,12 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 /**
- * 项目管理
+ * 模板分组管理
  *
  * @author xht
  **/
 @Slf4j
-@Tag(name = "项目管理", description = "项目管理")
+@Tag(name = "模板分组管理", description = "模板分组管理")
 @RestController
 @RequestMapping("/gen/template/group")
 @RequiredArgsConstructor
@@ -34,60 +34,61 @@ public class GenTemplateGroupController {
 
 
     /**
-     * 创建项目
-     * 根据提供的请求参数创建一个新的项目
+     * 创建模板分组
+     * 根据提供的请求参数创建一个新的模板分组
      *
-     * @param form 包含项目创建信息的表单数据，必须通过Create组验证
+     * @param form 包含模板分组创建信息的表单数据，必须通过Create组验证
      * @return 统一响应结果
      */
     @BLog(value = "模板分组管理", description = "创建模板分组")
-    @Operation(summary = "创建项目", description = "根据提供的请求参数创建一个新的项目")
+    @Operation(summary = "创建模板分组", description = "根据提供的请求参数创建一个新的模板分组")
     @PostMapping("/create")
     public R<Void> create(@Validated(value = {Groups.Create.class}) @RequestBody GenTemplateGroupForm form) {
-        // 调用服务层创建项目
+        // 调用服务层创建模板分组
         genTemplateGroupService.create(form);
         return R.ok().build();
     }
 
 
     /**
-     * 根据ID删除项目
+     * 根据ID删除模板分组
      *
-     * @param id 项目ID
+     * @param id 模板分组ID
      * @return 统一响应结果
      */
     @BLog(value = "模板分组管理", description = "删除模板分组")
-    @Operation(summary = "根据ID删除项目", description = "根据提供的项目ID删除项目")
+    @Operation(summary = "根据ID删除模板分组", description = "根据提供的模板分组ID删除模板分组")
     @PostMapping("/remove/{id}")
-    public R<Void> removeById(@PathVariable @Parameter(description = "项目ID", required = true) Long id) {
+    public R<Void> removeById(@PathVariable @Parameter(description = "模板分组ID", required = true) Long id) {
         genTemplateGroupService.removeById(id);
         return R.ok().build();
     }
 
     /**
-     * 根据ID更新项目
+     * 根据ID更新模板分组
      *
-     * @param form 项目更新请求参数
+     * @param id   模板分组id
+     * @param form 模板分组更新请求参数
      * @return 统一响应结果
      */
     @BLog(value = "模板分组管理", description = "修改模板分组")
-    @Operation(summary = "根据ID更新项目", description = "根据提供的项目更新请求参数更新项目")
-    @PostMapping("/update")
-    public R<Void> updateById(@Validated(value = {Groups.Update.class}) @RequestBody GenTemplateGroupForm form) {
-        genTemplateGroupService.updateById(form);
+    @Operation(summary = "根据ID更新模板分组", description = "根据提供的模板分组更新请求参数更新模板分组")
+    @PostMapping("/update/{id}")
+    public R<Void> updateById(@PathVariable Long id, @Validated(value = {Groups.Update.class}) @RequestBody GenTemplateGroupForm form) {
+        genTemplateGroupService.updateById(id, form);
         return R.ok().build();
     }
 
 
     /**
-     * 根据ID查询项目
+     * 根据ID查询模板分组
      *
-     * @param id 项目ID
-     * @return 项目信息
+     * @param id 模板分组ID
+     * @return 模板分组信息
      */
-    @Operation(summary = "根据ID查询项目", description = "根据提供的项目ID查询项目信息")
+    @Operation(summary = "根据ID查询模板分组", description = "根据提供的模板分组ID查询模板分组信息")
     @GetMapping("/get/{id}")
-    public R<GenTemplateGroupResponse> findById(@PathVariable @Parameter(description = "项目ID", required = true) Long id) {
+    public R<GenTemplateGroupResponse> findById(@PathVariable @Parameter(description = "模板分组ID", required = true) Long id) {
         return R.ok().build(genTemplateGroupService.findById(id));
     }
 

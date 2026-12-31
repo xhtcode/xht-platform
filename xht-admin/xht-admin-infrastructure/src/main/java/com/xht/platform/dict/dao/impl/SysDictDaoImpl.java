@@ -2,9 +2,7 @@ package com.xht.platform.dict.dao.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.baomidou.mybatisplus.extension.toolkit.SqlHelper;
 import com.xht.framework.mybatis.repository.impl.MapperRepositoryImpl;
 import com.xht.platform.dict.dao.SysDictDao;
 import com.xht.platform.dict.dao.mapper.SysDictItemMapper;
@@ -29,7 +27,7 @@ import java.util.Objects;
  **/
 @Slf4j
 @Repository
-public class SysDictDaoImpl extends MapperRepositoryImpl<SysDictMapper, SysDictEntity> implements SysDictDao {
+public class SysDictDaoImpl extends MapperRepositoryImpl<SysDictMapper, SysDictEntity, Long> implements SysDictDao {
 
     @Resource
     private SysDictItemMapper sysDictItemMapper;
@@ -63,7 +61,7 @@ public class SysDictDaoImpl extends MapperRepositoryImpl<SysDictMapper, SysDictE
                     .eq(SysDictItemEntity::getDictId, dictId);
             sysDictItemMapper.update(itemEntityWrapper);
         }
-        update(updateWrapper);
+        baseMapper.update(updateWrapper);
     }
 
     /**
@@ -81,7 +79,7 @@ public class SysDictDaoImpl extends MapperRepositoryImpl<SysDictMapper, SysDictE
                 .eq(SysDictEntity::getDictCode, dictCode)
                 .ne(Objects.nonNull(dictId), SysDictEntity::getId, dictId);
         //@formatter:on
-        return SqlHelper.retBool(count(lambdaQueryWrapper));
+        return baseMapper.exists(lambdaQueryWrapper);
     }
 
     /**
@@ -96,7 +94,7 @@ public class SysDictDaoImpl extends MapperRepositoryImpl<SysDictMapper, SysDictE
         queryWrapper.like(condition(query.getDictCode()), SysDictEntity::getDictCode, query.getDictCode());
         queryWrapper.like(condition(query.getDictName()), SysDictEntity::getDictName, query.getDictName());
         queryWrapper.eq(condition(query.getStatus()), SysDictEntity::getStatus, query.getStatus());
-        return page(page, queryWrapper);
+        return baseMapper.selectPage(page, queryWrapper);
     }
 
     /**
@@ -114,16 +112,20 @@ public class SysDictDaoImpl extends MapperRepositoryImpl<SysDictMapper, SysDictE
         );
         queryWrapper.eq(SysDictEntity::getStatus, DictStatusEnum.ENABLE);
         queryWrapper.orderByAsc(SysDictEntity::getSortOrder);
-        return list(queryWrapper);
+        return baseMapper.selectList(queryWrapper);
     }
 
     /**
-     * 获取主键字段名
+     * 根据字典编码查询字典
      *
-     * @return 主键字段名
+     * @param dictCode 字典编码
+     * @return 字典
      */
     @Override
-    protected SFunction<SysDictEntity, ?> getFieldId() {
-        return SysDictEntity::getId;
+    public SysDictEntity findByDictCode(String dictCode) {
+        LambdaQueryWrapper<SysDictEntity> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(SysDictEntity::getDictCode, dictCode);
+        return baseMapper.selectOne(queryWrapper);
     }
+
 }

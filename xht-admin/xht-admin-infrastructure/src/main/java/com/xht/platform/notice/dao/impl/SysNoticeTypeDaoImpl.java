@@ -3,7 +3,6 @@ package com.xht.platform.notice.dao.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.xht.framework.mybatis.repository.impl.MapperRepositoryImpl;
 import com.xht.framework.mybatis.utils.SortTool;
 import com.xht.platform.notice.dao.SysNoticeTypeDao;
@@ -25,7 +24,7 @@ import java.util.Optional;
  **/
 @Slf4j
 @Repository
-public class SysNoticeTypeDaoImpl extends MapperRepositoryImpl<SysNoticeTypeMapper, SysNoticeTypeEntity> implements SysNoticeTypeDao {
+public class SysNoticeTypeDaoImpl extends MapperRepositoryImpl<SysNoticeTypeMapper, SysNoticeTypeEntity, Long> implements SysNoticeTypeDao {
 
     /**
      * 更新通知类型
@@ -39,7 +38,7 @@ public class SysNoticeTypeDaoImpl extends MapperRepositoryImpl<SysNoticeTypeMapp
         updateWrapper.set(SysNoticeTypeEntity::getNoticeTypeName, form.getNoticeTypeName());
         updateWrapper.set(SysNoticeTypeEntity::getNoticeTypeSort, form.getNoticeTypeSort());
         updateWrapper.eq(SysNoticeTypeEntity::getId, noticeTypeId);
-        update(updateWrapper);
+        baseMapper.update(updateWrapper);
     }
 
     /**
@@ -54,7 +53,7 @@ public class SysNoticeTypeDaoImpl extends MapperRepositoryImpl<SysNoticeTypeMapp
         queryWrapper.like(condition(query.getNoticeTypeName()), "notice_type_name", query.getNoticeTypeName());
         queryWrapper.eq(condition(query.getNoticeTypeStatus()), "notice_type_status", query.getNoticeTypeStatus());
         SortTool.sort(queryWrapper, query);
-        return list(queryWrapper);
+        return baseMapper.selectList(queryWrapper);
     }
 
     /**
@@ -68,7 +67,7 @@ public class SysNoticeTypeDaoImpl extends MapperRepositoryImpl<SysNoticeTypeMapp
         queryWrapper.select(SysNoticeTypeEntity::getId, SysNoticeTypeEntity::getNoticeTypeName);
         queryWrapper.eq(SysNoticeTypeEntity::getNoticeTypeStatus, NoticeTypeStatusEnum.ENABLE);
         queryWrapper.orderByDesc(SysNoticeTypeEntity::getNoticeTypeSort);
-        return list(queryWrapper);
+        return baseMapper.selectList(queryWrapper);
     }
 
     /**
@@ -82,17 +81,7 @@ public class SysNoticeTypeDaoImpl extends MapperRepositoryImpl<SysNoticeTypeMapp
         LambdaQueryWrapper<SysNoticeTypeEntity> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.select(SysNoticeTypeEntity::getNoticeTypeName);
         queryWrapper.eq(SysNoticeTypeEntity::getId, typeId);
-        return Optional.ofNullable(getOne(queryWrapper)).map(SysNoticeTypeEntity::getNoticeTypeName).orElse(null);
-    }
-
-    /**
-     * 获取主键字段名
-     *
-     * @return 主键字段名
-     */
-    @Override
-    protected SFunction<SysNoticeTypeEntity, ?> getFieldId() {
-        return SysNoticeTypeEntity::getId;
+        return Optional.ofNullable(baseMapper.selectOne(queryWrapper)).map(SysNoticeTypeEntity::getNoticeTypeName).orElse(null);
     }
 
 }

@@ -47,6 +47,6 @@ public interface IGenTemplateService {
      * @param groupId 模板组ID
      * @return 模板响应列表
      */
-    List<GenTemplateResponse> listByGroupId(String groupId);
+    List<GenTemplateResponse> listByGroupId(Long groupId);
 
 }

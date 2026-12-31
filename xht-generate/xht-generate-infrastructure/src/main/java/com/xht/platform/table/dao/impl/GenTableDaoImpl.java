@@ -3,14 +3,13 @@ package com.xht.platform.table.dao.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
-import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.xht.framework.mybatis.repository.impl.MapperRepositoryImpl;
-import com.xht.platform.table.domain.form.GenTableInfoForm;
 import com.xht.platform.table.dao.GenTableDao;
 import com.xht.platform.table.dao.mapper.GenTableMapper;
-import com.xht.platform.table.entity.GenTableEntity;
+import com.xht.platform.table.domain.form.GenTableInfoForm;
 import com.xht.platform.table.domain.query.GenTableInfoQuery;
+import com.xht.platform.table.entity.GenTableEntity;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Repository;
 
@@ -24,7 +23,7 @@ import java.util.List;
  **/
 @Slf4j
 @Repository
-public class GenTableDaoImpl extends MapperRepositoryImpl<GenTableMapper, GenTableEntity> implements GenTableDao {
+public class GenTableDaoImpl extends MapperRepositoryImpl<GenTableMapper, GenTableEntity, Long> implements GenTableDao {
 
     /**
      * 更新菜单信息
@@ -53,7 +52,7 @@ public class GenTableDaoImpl extends MapperRepositoryImpl<GenTableMapper, GenTab
         updateWrapper.set(condition(form.getPageStyleWidth()), GenTableEntity::getPageStyleWidth, form.getPageStyleWidth());
         updateWrapper.set(condition(form.getFromNumber()), GenTableEntity::getFromNumber, form.getFromNumber());
         updateWrapper.eq(GenTableEntity::getId, form.getId());
-        update(updateWrapper);
+        baseMapper.update(updateWrapper);
     }
 
     /**
@@ -69,7 +68,7 @@ public class GenTableDaoImpl extends MapperRepositoryImpl<GenTableMapper, GenTab
         queryWrapper.eq(condition(query.getGroupId()), GenTableEntity::getGroupId, query.getGroupId());
         queryWrapper.eq(condition(query.getDataSourceId()), GenTableEntity::getDataSourceId, query.getDataSourceId());
         queryWrapper.like(condition(query.getTableName()), GenTableEntity::getTableName, query.getTableName());
-        return page(page, queryWrapper);
+        return baseMapper.selectPage(page, queryWrapper);
     }
 
     /**
@@ -83,20 +82,11 @@ public class GenTableDaoImpl extends MapperRepositoryImpl<GenTableMapper, GenTab
         LambdaQueryWrapper<GenTableEntity> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.select(GenTableEntity::getTableName);
         queryWrapper.eq(GenTableEntity::getDataSourceId, dataSourceId);
-        List<GenTableEntity> list = list(queryWrapper);
+        List<GenTableEntity> list = baseMapper.selectList(queryWrapper);
         if (CollectionUtils.isEmpty(list)) {
             return Collections.emptyList();
         }
         return list.stream().map(GenTableEntity::getTableName).toList();
     }
 
-    /**
-     * 获取主键字段名
-     *
-     * @return 主键字段名
-     */
-    @Override
-    protected SFunction<GenTableEntity, ?> getFieldId() {
-        return GenTableEntity::getId;
-    }
 }

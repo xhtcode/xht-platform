@@ -20,7 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.Objects;
 
-import static  com.xht.platform.system.MenuConstant.DEFAULT_PARENT_ID;
+import static com.xht.platform.system.MenuConstant.DEFAULT_PARENT_ID;
 
 /**
  * 菜单管理Service实现
@@ -47,7 +47,7 @@ public class SysMenuServiceImpl implements ISysMenuService {
         MenuValidationFormat.validationFormat(form);
         checkExitsParentMenu(form);
         SysMenuEntity entity = sysMenuConverter.toEntity(form);
-        sysMenuDao.saveTransactional(entity);
+        sysMenuDao.save(entity);
     }
 
     /**
@@ -59,9 +59,9 @@ public class SysMenuServiceImpl implements ISysMenuService {
         if (Objects.equals(DEFAULT_PARENT_ID, form.getParentId())) {
             MenuValidationFormat.checkParentType(MenuTypeEnum.M, form.getMenuType());
         } else {
-            MenuTypeEnum parentMenuType = sysMenuDao.getMenuType(form.getParentId());
+            SysMenuEntity parentMenuType = sysMenuDao.findByParentId(form.getParentId());
             AssertUtils.isTrue(Objects.nonNull(parentMenuType), BusinessErrorCode.DATA_NOT_EXIST, "上级菜单不存在");
-            MenuValidationFormat.checkParentType(parentMenuType, form.getMenuType());
+            MenuValidationFormat.checkParentType(parentMenuType.getMenuType(), form.getMenuType());
         }
     }
 
@@ -73,9 +73,9 @@ public class SysMenuServiceImpl implements ISysMenuService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void removeById(Long menuId) {
-        Boolean exists = sysMenuDao.exists(SysMenuEntity::getParentId, menuId);
+        boolean exists = sysMenuDao.existsByParentId(menuId);
         AssertUtils.isTrue(!exists, BusinessErrorCode.DATA_EXIST, "菜单下存在子菜单，不能删除");
-        sysMenuDao.removeByIdTransactional(menuId);
+        sysMenuDao.deleteById(menuId);
     }
 
     /**
@@ -89,7 +89,7 @@ public class SysMenuServiceImpl implements ISysMenuService {
     public void updateById(Long menuId, SysMenuForm form) {
         MenuValidationFormat.validationFormat(form);
         checkExitsParentMenu(form);
-        Boolean menuExists = sysMenuDao.exists(SysMenuEntity::getId, menuId);
+        boolean menuExists = sysMenuDao.existsById(menuId);
         AssertUtils.isTrue(menuExists, BusinessErrorCode.DATA_NOT_EXIST, "菜单不存在");
         sysMenuDao.updateFormRequest(menuId, form);
     }
@@ -97,12 +97,12 @@ public class SysMenuServiceImpl implements ISysMenuService {
     /**
      * 更新菜单状态
      *
-     * @param menuId     菜单ID
+     * @param menuId 菜单ID
      * @param status 菜单状态
      */
     @Override
     public void updateStatus(Long menuId, MenuStatusEnum status) {
-        Boolean exists = sysMenuDao.exists(SysMenuEntity::getId, menuId);
+        boolean exists = sysMenuDao.existsById(menuId);
         AssertUtils.isTrue(exists, BusinessErrorCode.DATA_NOT_EXIST, "菜单不存在");
         sysMenuDao.updateStatus(menuId, status);
     }

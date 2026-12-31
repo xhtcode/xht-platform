@@ -15,7 +15,6 @@ import com.xht.platform.dict.domain.form.SysDictForm;
 import com.xht.platform.dict.domain.query.SysDictQuery;
 import com.xht.platform.dict.domain.response.SysDictResponse;
 import com.xht.platform.dict.entity.SysDictEntity;
-import com.xht.platform.dict.entity.SysDictItemEntity;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -50,7 +49,7 @@ public class SysDictServiceImpl implements ISysDictService {
         Boolean checkDictCode = sysDictDao.checkDictCode(null, form.getDictCode());
         AssertUtils.isTrue(!checkDictCode, BusinessErrorCode.DICT_CODE_EXIST);
         SysDictEntity entity = sysDictConverter.toEntity(form);
-        sysDictDao.saveTransactional(entity);
+        sysDictDao.save(entity);
         redisRepository.delete(Keys.createKey(DictConstant.DICT_CACHE_PREFIX, entity.getDictCode()));
     }
 
@@ -63,9 +62,9 @@ public class SysDictServiceImpl implements ISysDictService {
     public void removeById(Long dictId) {
         AssertUtils.notNull(dictId, BusinessErrorCode.PARAM_ERROR);
         SysDictEntity sysDictEntity = validateDictId(dictId);
-        long dictItemCount = sysDictItemDao.count(SysDictItemEntity::getDictId, dictId);
+        long dictItemCount = sysDictItemDao.countByDictId(dictId);
         AssertUtils.isTrue(dictItemCount < 0, BusinessErrorCode.DICT_EXIST_DICT_ITEM);
-        sysDictDao.removeById(dictId);
+        sysDictDao.deleteById(dictId);
         redisRepository.delete(Keys.createKey(DictConstant.DICT_CACHE_PREFIX, sysDictEntity.getDictCode()));
     }
 

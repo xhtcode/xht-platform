@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 
+import java.io.Serializable;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
@@ -16,6 +17,14 @@ import java.util.Optional;
  **/
 @SuppressWarnings("unused")
 public interface BaseMapperX<T> extends BaseMapper<T> {
+
+    /**
+     * 根据id查询对象是否存在
+     *
+     * @param id id
+     * @return 是否存在
+     */
+    boolean existsById(Serializable id);
 
     /**
      * 查询一个

@@ -1,7 +1,6 @@
 package com.xht.platform.audit.dao.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.xht.framework.mybatis.repository.impl.MapperRepositoryImpl;
 import com.xht.platform.audit.dao.BLogDao;
@@ -18,7 +17,7 @@ import org.springframework.stereotype.Repository;
  **/
 @Slf4j
 @Repository
-public class BLogDaoImpl extends MapperRepositoryImpl<BLogMapper, BLogEntity> implements BLogDao {
+public class BLogDaoImpl extends MapperRepositoryImpl<BLogMapper, BLogEntity, Long> implements BLogDao {
 
     /**
      * 分页查询系统日志
@@ -47,16 +46,7 @@ public class BLogDaoImpl extends MapperRepositoryImpl<BLogMapper, BLogEntity> im
         queryWrapper.like(condition(query.getLogDesc()), BLogEntity::getLogDesc, query.getLogDesc());
         queryWrapper.like(condition(query.getServiceName()), BLogEntity::getServiceName, query.getServiceName());
         queryWrapper.eq(condition(query.getExecuteStatus()), BLogEntity::getExecuteStatus, query.getExecuteStatus());
-        return page(page, queryWrapper);
+        return baseMapper.selectPage(page, queryWrapper);
     }
 
-    /**
-     * 获取主键字段名
-     *
-     * @return 主键字段名
-     */
-    @Override
-    protected SFunction<BLogEntity, ?> getFieldId() {
-        return BLogEntity::getId;
-    }
 }

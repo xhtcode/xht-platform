@@ -2,7 +2,6 @@ package com.xht.platform.dict.dao.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.toolkit.SqlHelper;
 import com.xht.framework.mybatis.repository.impl.MapperRepositoryImpl;
@@ -27,19 +26,18 @@ import java.util.Objects;
  **/
 @Slf4j
 @Repository
-public class SysDictItemDaoImpl extends MapperRepositoryImpl<SysDictItemMapper, SysDictItemEntity> implements SysDictItemDao {
+public class SysDictItemDaoImpl extends MapperRepositoryImpl<SysDictItemMapper, SysDictItemEntity, Long> implements SysDictItemDao {
 
     /**
      * 根据更新请求更新指定ID的字典项实体
      *
-     * @param dictItemId     字典ID
+     * @param dictItemId 字典ID
      * @param form       更新请求
      * @param dictEntity 字典实体
-     * @return 更新结果
      */
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public boolean updateFormRequest(Long dictItemId, SysDictItemForm form, SysDictEntity dictEntity) {
+    public void updateFormRequest(Long dictItemId, SysDictItemForm form, SysDictEntity dictEntity) {
         // @formatter:off
         LambdaUpdateWrapper<SysDictItemEntity> lambdaUpdateWrapper = new LambdaUpdateWrapper<>();
         lambdaUpdateWrapper
@@ -51,7 +49,7 @@ public class SysDictItemDaoImpl extends MapperRepositoryImpl<SysDictItemMapper, 
                 .set(condition(form.getStatus()), SysDictItemEntity::getStatus, form.getStatus());
         lambdaUpdateWrapper.eq(SysDictItemEntity::getId, dictItemId);
         // @formatter:on
-        return update(lambdaUpdateWrapper);
+        baseMapper.update(lambdaUpdateWrapper);
     }
 
     /**
@@ -71,7 +69,7 @@ public class SysDictItemDaoImpl extends MapperRepositoryImpl<SysDictItemMapper, 
                 .ne(Objects.nonNull(id), SysDictItemEntity::getId, id)
         ;
         // @formatter:on
-        return SqlHelper.retBool(count(lambdaQueryWrapper));
+        return SqlHelper.retBool(baseMapper.selectCount(lambdaQueryWrapper));
     }
 
     /**
@@ -89,7 +87,7 @@ public class SysDictItemDaoImpl extends MapperRepositoryImpl<SysDictItemMapper, 
         queryWrapper.like(condition(query.getItemValue()), SysDictItemEntity::getItemValue, query.getItemValue());
         queryWrapper.eq(condition(query.getStatus()), SysDictItemEntity::getStatus, query.getStatus());
         queryWrapper.eq(condition(query.getDictId()), SysDictItemEntity::getDictId, query.getDictId());
-        return page(page, queryWrapper);
+        return baseMapper.selectPage(page, queryWrapper);
     }
 
     /**
@@ -105,17 +103,20 @@ public class SysDictItemDaoImpl extends MapperRepositoryImpl<SysDictItemMapper, 
         queryWrapper.eq(SysDictItemEntity::getDictCode, dictCode);
         queryWrapper.eq(condition(dictStatus), SysDictItemEntity::getStatus, DictStatusEnum.ENABLE);
         queryWrapper.orderByAsc(SysDictItemEntity::getSortOrder);
-        return list(queryWrapper);
+        return baseMapper.selectList(queryWrapper);
     }
-
 
     /**
-     * 获取主键字段名
+     * 根据字典ID统计字典项数量
      *
-     * @return 主键字段名
+     * @param dictId 字典ID
+     * @return 字典项数量
      */
     @Override
-    protected SFunction<SysDictItemEntity, ?> getFieldId() {
-        return SysDictItemEntity::getId;
+    public long countByDictId(Long dictId) {
+        LambdaQueryWrapper<SysDictItemEntity> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(SysDictItemEntity::getDictId, dictId);
+        return baseMapper.selectCount(queryWrapper);
     }
+
 }

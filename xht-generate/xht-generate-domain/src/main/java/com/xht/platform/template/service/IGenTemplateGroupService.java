@@ -8,7 +8,7 @@ import com.xht.platform.template.domain.response.GenTemplateGroupResponse;
 import java.util.List;
 
 /**
- * 项目管理Service接口
+ * 模板分组管理Service接口
  *
  * @author xht
  **/
@@ -16,31 +16,32 @@ public interface IGenTemplateGroupService {
 
 
     /**
-     * 创建项目
+     * 创建模板分组
      *
-     * @param form 项目表单请求参数
+     * @param form 模板分组表单请求参数
      */
     void create(GenTemplateGroupForm form);
 
     /**
-     * 根据ID删除项目
+     * 根据ID删除模板分组
      *
-     * @param id 项目ID
+     * @param id 模板分组ID
      */
     void removeById(Long id);
 
     /**
-     * 根据ID更新项目
+     * 根据ID更新模板分组
      *
-     * @param form 项目更新请求参数
+     * @param id 模板分组id
+     * @param form 模板分组更新请求参数
      */
-    void updateById(GenTemplateGroupForm form);
+    void updateById(Long id, GenTemplateGroupForm form);
 
     /**
-     * 根据ID查询项目
+     * 根据ID查询模板分组
      *
-     * @param id 项目ID
-     * @return 项目信息
+     * @param id 模板分组ID
+     * @return 模板分组信息
      */
     GenTemplateGroupResponse findById(Long id);
 

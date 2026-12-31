@@ -3,8 +3,8 @@ package com.xht.platform.table.dao;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.xht.framework.mybatis.repository.MapperRepository;
 import com.xht.platform.table.domain.form.GenTableInfoForm;
-import com.xht.platform.table.entity.GenTableEntity;
 import com.xht.platform.table.domain.query.GenTableInfoQuery;
+import com.xht.platform.table.entity.GenTableEntity;
 
 import java.util.List;
 
@@ -14,7 +14,7 @@ import java.util.List;
  *
  * @author xht
  **/
-public interface GenTableDao extends MapperRepository<GenTableEntity> {
+public interface GenTableDao extends MapperRepository<GenTableEntity, Long> {
 
     /**
      * 更新菜单信息

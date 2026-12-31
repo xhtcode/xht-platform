@@ -1,7 +1,6 @@
 package com.xht.platform.system.dao.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.xht.framework.mybatis.repository.impl.MapperRepositoryImpl;
 import com.xht.framework.utils.CollectionUtils;
 import com.xht.platform.system.dao.SysRoleTypeMenuDao;
@@ -21,7 +20,7 @@ import java.util.List;
  **/
 @Slf4j
 @Repository
-public class SysRoleTypeMenuDaoImpl extends MapperRepositoryImpl<SysRoleTypeMenuMapper, SysRoleTypeMenuEntity> implements SysRoleTypeMenuDao {
+public class SysRoleTypeMenuDaoImpl extends MapperRepositoryImpl<SysRoleTypeMenuMapper, SysRoleTypeMenuEntity, Long> implements SysRoleTypeMenuDao {
 
     /**
      * 角色类型菜单绑定（先删后插）
@@ -34,11 +33,11 @@ public class SysRoleTypeMenuDaoImpl extends MapperRepositoryImpl<SysRoleTypeMenu
     public void roleTypeMenuBind(Long roleTypeId, List<SysRoleTypeMenuEntity> roleTypeMenuEntities) {
         LambdaQueryWrapper<SysRoleTypeMenuEntity> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(SysRoleTypeMenuEntity::getRoleTypeId, roleTypeId);
-        this.remove(queryWrapper);
+        baseMapper.delete(queryWrapper);
         if (CollectionUtils.isEmpty(roleTypeMenuEntities)) {
             return;
         }
-        saveAll(roleTypeMenuEntities);
+        saveBatch(roleTypeMenuEntities);
     }
 
     /**
@@ -60,7 +59,7 @@ public class SysRoleTypeMenuDaoImpl extends MapperRepositoryImpl<SysRoleTypeMenu
      */
     @Override
     public boolean checkMenuIdExist(Long roleTypeId, List<Long> requestMenuIds) {
-        long count = count(SysRoleTypeMenuEntity::getRoleTypeId, roleTypeId);
+        long count = baseMapper.selectCount(SysRoleTypeMenuEntity::getRoleTypeId, roleTypeId);
         if (count == 0) {
             return false;
         }
@@ -70,17 +69,21 @@ public class SysRoleTypeMenuDaoImpl extends MapperRepositoryImpl<SysRoleTypeMenu
         LambdaQueryWrapper<SysRoleTypeMenuEntity> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.in(SysRoleTypeMenuEntity::getMenuId, requestMenuIds);
         queryWrapper.eq(SysRoleTypeMenuEntity::getRoleTypeId, roleTypeId);
-        count = count(queryWrapper);
+        count = baseMapper.selectCount(queryWrapper);
         return count == requestMenuIds.size();
     }
 
     /**
-     * 获取主键字段名
+     * 校验角色类型菜单关系是否存在
      *
-     * @return 主键字段名
+     * @param roleTypeId 角色类型ID
+     * @return 是否存在
      */
     @Override
-    protected SFunction<SysRoleTypeMenuEntity, ?> getFieldId() {
-        return SysRoleTypeMenuEntity::getRoleTypeId;
+    public boolean existsByRoleTypeId(Long roleTypeId) {
+        LambdaQueryWrapper<SysRoleTypeMenuEntity> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(SysRoleTypeMenuEntity::getRoleTypeId, roleTypeId);
+        return baseMapper.exists(queryWrapper);
     }
+
 }

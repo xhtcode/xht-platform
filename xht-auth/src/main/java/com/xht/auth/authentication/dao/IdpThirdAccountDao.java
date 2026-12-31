@@ -8,7 +8,7 @@ import com.xht.framework.mybatis.repository.MapperRepository;
  *
  * @author xht
  **/
-public interface IdpThirdAccountDao extends MapperRepository<IdpThirdAccountEntity> {
+public interface IdpThirdAccountDao extends MapperRepository<IdpThirdAccountEntity, Long> {
 
     /**
      * 根据openid查询

@@ -11,7 +11,7 @@ import com.xht.framework.mybatis.repository.MapperRepository;
  *
  * @author xht
  **/
-public interface IdpRegisteredClientDao extends MapperRepository<IdpRegisteredClientEntity> {
+public interface IdpRegisteredClientDao extends MapperRepository<IdpRegisteredClientEntity, Long> {
 
     /**
      * 根据客户端id查询客户端信息

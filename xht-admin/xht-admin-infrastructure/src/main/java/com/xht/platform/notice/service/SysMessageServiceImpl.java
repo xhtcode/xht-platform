@@ -95,7 +95,7 @@ public class SysMessageServiceImpl implements ISysMessageService {
             try {
                 sysMessageDao.save(entity);
                 if (!CollectionUtils.isEmpty(messageInfoEntities)) {
-                    sysMessageInfoDao.saveAll(messageInfoEntities);
+                    sysMessageInfoDao.saveBatch(messageInfoEntities);
                 }
                 return Boolean.TRUE;
             } catch (Exception e) {

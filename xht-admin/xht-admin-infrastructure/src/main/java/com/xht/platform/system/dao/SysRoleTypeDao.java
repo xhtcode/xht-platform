@@ -15,7 +15,7 @@ import java.util.List;
  *
  * @author xht
  **/
-public interface SysRoleTypeDao extends MapperRepository<SysRoleTypeEntity> {
+public interface SysRoleTypeDao extends MapperRepository<SysRoleTypeEntity, Long> {
 
     /**
      * 更新角色类型信息

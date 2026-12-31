@@ -2,11 +2,10 @@ package com.xht.platform.table.dao.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.xht.framework.mybatis.repository.impl.MapperRepositoryImpl;
-import com.xht.platform.table.domain.form.GenColumnInfoForm;
 import com.xht.platform.table.dao.GenTableColumnDao;
 import com.xht.platform.table.dao.mapper.GenTableColumnMapper;
+import com.xht.platform.table.domain.form.GenColumnInfoForm;
 import com.xht.platform.table.entity.GenTableColumnEntity;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Repository;
@@ -20,7 +19,7 @@ import java.util.List;
  **/
 @Slf4j
 @Repository
-public class GenTableColumnDaoImpl extends MapperRepositoryImpl<GenTableColumnMapper, GenTableColumnEntity> implements GenTableColumnDao {
+public class GenTableColumnDaoImpl extends MapperRepositoryImpl<GenTableColumnMapper, GenTableColumnEntity, Long> implements GenTableColumnDao {
 
     /**
      * 根据表ID删除字段信息
@@ -31,7 +30,7 @@ public class GenTableColumnDaoImpl extends MapperRepositoryImpl<GenTableColumnMa
     public void deleteByTableId(Long tableId) {
         LambdaQueryWrapper<GenTableColumnEntity> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(GenTableColumnEntity::getTableId, tableId);
-        remove(queryWrapper);
+        baseMapper.delete(queryWrapper);
     }
 
     /**
@@ -66,7 +65,7 @@ public class GenTableColumnDaoImpl extends MapperRepositoryImpl<GenTableColumnMa
         ;
         // @formatter:on
         updateWrapper.eq(GenTableColumnEntity::getId, column.getId());
-        update(updateWrapper);
+        baseMapper.update(updateWrapper);
     }
 
     /**
@@ -80,18 +79,7 @@ public class GenTableColumnDaoImpl extends MapperRepositoryImpl<GenTableColumnMa
         LambdaQueryWrapper<GenTableColumnEntity> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(GenTableColumnEntity::getTableId, tableId)
                 .orderByAsc(GenTableColumnEntity::getSortOrder);
-        return list(queryWrapper);
+        return baseMapper.selectList(queryWrapper);
     }
-
-    /**
-     * 获取主键字段名
-     *
-     * @return 主键字段名
-     */
-    @Override
-    protected SFunction<GenTableColumnEntity, ?> getFieldId() {
-        return GenTableColumnEntity::getId;
-    }
-
 
 }

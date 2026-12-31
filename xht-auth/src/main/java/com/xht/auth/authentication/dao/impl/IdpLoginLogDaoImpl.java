@@ -1,7 +1,6 @@
 package com.xht.auth.authentication.dao.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.xht.auth.authentication.dao.IdpLoginLogDao;
 import com.xht.auth.authentication.dao.mapper.IdpLoginLogMapper;
@@ -19,7 +18,7 @@ import org.springframework.stereotype.Repository;
 @Slf4j
 @Repository
 @RequiredArgsConstructor
-public class IdpLoginLogDaoImpl extends MapperRepositoryImpl<IdpLoginLogMapper, IdpLoginLogEntity> implements IdpLoginLogDao {
+public class IdpLoginLogDaoImpl extends MapperRepositoryImpl<IdpLoginLogMapper, IdpLoginLogEntity, Long> implements IdpLoginLogDao {
 
     /**
      * 根据用户名查询登录日志
@@ -32,17 +31,7 @@ public class IdpLoginLogDaoImpl extends MapperRepositoryImpl<IdpLoginLogMapper, 
         LambdaQueryWrapper<IdpLoginLogEntity> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(IdpLoginLogEntity::getUserName, userName);
         queryWrapper.orderByDesc(IdpLoginLogEntity::getLoginTime);
-        return page(page, queryWrapper);
-    }
-
-    /**
-     * 获取主键字段名
-     *
-     * @return 主键字段名
-     */
-    @Override
-    protected SFunction<IdpLoginLogEntity, ?> getFieldId() {
-        return IdpLoginLogEntity::getId;
+        return baseMapper.selectPage(page, queryWrapper);
     }
 
 }

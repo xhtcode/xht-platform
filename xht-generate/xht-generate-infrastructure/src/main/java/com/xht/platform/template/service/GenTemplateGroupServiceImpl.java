@@ -5,14 +5,13 @@ import com.xht.framework.common.domain.response.PageResponse;
 import com.xht.framework.exception.core.BusinessErrorCode;
 import com.xht.framework.mybatis.utils.PageTool;
 import com.xht.framework.utils.AssertUtils;
-import com.xht.platform.template.domain.form.GenTemplateGroupForm;
 import com.xht.platform.template.converter.GenTemplateGroupConverter;
 import com.xht.platform.template.dao.GenTemplateDao;
 import com.xht.platform.template.dao.GenTemplateGroupDao;
-import com.xht.platform.template.entity.GenTemplateEntity;
-import com.xht.platform.template.entity.GenTemplateGroupEntity;
+import com.xht.platform.template.domain.form.GenTemplateGroupForm;
 import com.xht.platform.template.domain.query.GenTemplateGroupQuery;
 import com.xht.platform.template.domain.response.GenTemplateGroupResponse;
+import com.xht.platform.template.entity.GenTemplateGroupEntity;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -45,7 +44,7 @@ public class GenTemplateGroupServiceImpl implements IGenTemplateGroupService {
     public void create(GenTemplateGroupForm form) {
         GenTemplateGroupEntity entity = genTemplateGroupConverter.toEntity(form);
         entity.setTemplateCount(0);
-        genTemplateGroupDao.saveTransactional(entity);
+        genTemplateGroupDao.save(entity);
     }
 
 
@@ -56,21 +55,22 @@ public class GenTemplateGroupServiceImpl implements IGenTemplateGroupService {
      */
     @Override
     public void removeById(Long id) {
-        Boolean exists = genTemplateDao.exists(GenTemplateEntity::getGroupId, id);
+        boolean exists = genTemplateDao.existsById(id);
         AssertUtils.isTrue(!exists, BusinessErrorCode.DATA_EXIST, "项目下存在模板，不能删除");
-        genTemplateGroupDao.removeByIdTransactional(id);
+        genTemplateGroupDao.deleteById(id);
     }
 
     /**
      * 根据ID更新项目
      *
+     * @param id   模板分组id
      * @param form 项目更新请求参数
      */
     @Override
-    public void updateById(GenTemplateGroupForm form) {
-        Boolean menuExists = genTemplateGroupDao.exists(GenTemplateGroupEntity::getId, form.getId());
+    public void updateById(Long id, GenTemplateGroupForm form) {
+        boolean menuExists = genTemplateGroupDao.existsById(id);
         AssertUtils.isTrue(menuExists, BusinessErrorCode.DATA_NOT_EXIST, "项目不存在");
-        genTemplateGroupDao.updateFormRequest(form);
+        genTemplateGroupDao.updateFormRequest(id, form);
     }
 
     /**

@@ -2,7 +2,6 @@ package com.xht.platform.system.dao.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.xht.framework.mybatis.repository.impl.MapperRepositoryImpl;
 import com.xht.framework.utils.CollectionUtils;
 import com.xht.platform.system.dao.SysMenuDao;
@@ -25,7 +24,7 @@ import java.util.*;
  **/
 @Slf4j
 @Repository
-public class SysMenuDaoImpl extends MapperRepositoryImpl<SysMenuMapper, SysMenuEntity> implements SysMenuDao {
+public class SysMenuDaoImpl extends MapperRepositoryImpl<SysMenuMapper, SysMenuEntity, Long> implements SysMenuDao {
 
     /**
      * 更新菜单信息
@@ -55,7 +54,7 @@ public class SysMenuDaoImpl extends MapperRepositoryImpl<SysMenuMapper, SysMenuE
                 .set(SysMenuEntity::getFrameFlag, form.getFrameFlag())
                 .eq(SysMenuEntity::getId, menuId);
         // @formatter:on
-        update(updateWrapper);
+        baseMapper.update(updateWrapper);
     }
 
     /**
@@ -70,7 +69,7 @@ public class SysMenuDaoImpl extends MapperRepositoryImpl<SysMenuMapper, SysMenuE
         LambdaUpdateWrapper<SysMenuEntity> updateWrapper = new LambdaUpdateWrapper<>();
         updateWrapper.set(SysMenuEntity::getMenuStatus, status);
         updateWrapper.eq(SysMenuEntity::getId, id);
-        update(updateWrapper);
+        baseMapper.update(updateWrapper);
     }
 
     /**
@@ -83,22 +82,8 @@ public class SysMenuDaoImpl extends MapperRepositoryImpl<SysMenuMapper, SysMenuE
     public Boolean existsNormalMenuIds(List<Long> menuIds) {
         LambdaQueryWrapper<SysMenuEntity> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.in(SysMenuEntity::getId, menuIds);
-        queryWrapper.eq(SysMenuEntity::getMenuStatus,MenuStatusEnum.NORMAL);
-        return exists(queryWrapper);
-    }
-
-    /**
-     * 查询菜单类型
-     *
-     * @param menuId 菜单ID
-     * @return 只返回菜单类型
-     */
-    @Override
-    public MenuTypeEnum getMenuType(Long menuId) {
-        LambdaQueryWrapper<SysMenuEntity> queryWrapper = new LambdaQueryWrapper<>();
-        queryWrapper.select(SysMenuEntity::getMenuType);
-        queryWrapper.eq(SysMenuEntity::getId, menuId);
-        return getOneOpt(queryWrapper).map(SysMenuEntity::getMenuType).orElse(null);
+        queryWrapper.eq(SysMenuEntity::getMenuStatus, MenuStatusEnum.NORMAL);
+        return baseMapper.exists(queryWrapper);
     }
 
     /**
@@ -132,7 +117,7 @@ public class SysMenuDaoImpl extends MapperRepositoryImpl<SysMenuMapper, SysMenuE
                 .like(condition(query.getMenuName()), SysMenuEntity::getMenuName, query.getMenuName());
         // @formatter:on
         lambdaQueryWrapper.orderByAsc(SysMenuEntity::getMenuSort);
-        return list(lambdaQueryWrapper);
+        return baseMapper.selectList(lambdaQueryWrapper);
     }
 
     /**
@@ -161,7 +146,7 @@ public class SysMenuDaoImpl extends MapperRepositoryImpl<SysMenuMapper, SysMenuE
                 .eq(SysMenuEntity::getMenuStatus, MenuStatusEnum.NORMAL);
         // @formatter:on
         lambdaQueryWrapper.orderByAsc(SysMenuEntity::getMenuSort);
-        return list(lambdaQueryWrapper);
+        return baseMapper.selectList(lambdaQueryWrapper);
     }
 
     /**
@@ -174,7 +159,7 @@ public class SysMenuDaoImpl extends MapperRepositoryImpl<SysMenuMapper, SysMenuE
         LambdaQueryWrapper<SysMenuEntity> lambdaQueryWrapper = new LambdaQueryWrapper<>();
         lambdaQueryWrapper.ne(SysMenuEntity::getMenuType, MenuTypeEnum.B);
         lambdaQueryWrapper.eq(SysMenuEntity::getMenuStatus, MenuStatusEnum.NORMAL);
-        return list(lambdaQueryWrapper);
+        return baseMapper.selectList(lambdaQueryWrapper);
     }
 
     /**
@@ -198,7 +183,7 @@ public class SysMenuDaoImpl extends MapperRepositoryImpl<SysMenuMapper, SysMenuE
                     .eq(SysMenuEntity::getMenuStatus, MenuStatusEnum.NORMAL)
                     .orderByDesc(SysMenuEntity::getMenuSort);
             // @formatter:on
-            menuList.addAll(list(lambdaQueryWrapper));
+            menuList.addAll(baseMapper.selectList(lambdaQueryWrapper));
         }
         // 分批结果合并后统一排序，保证与单次查询 order by menu_sort desc 的顺序一致（空值排最后）
         menuList.sort(Comparator.comparing(SysMenuEntity::getMenuSort, Comparator.nullsLast(Comparator.reverseOrder())));
@@ -206,12 +191,29 @@ public class SysMenuDaoImpl extends MapperRepositoryImpl<SysMenuMapper, SysMenuE
     }
 
     /**
-     * 获取主键字段名
+     * 根据菜单上级ID是否存在
      *
-     * @return 主键字段名
+     * @param parentId 菜单上级ID
+     * @return 子菜单数量
      */
     @Override
-    protected SFunction<SysMenuEntity, ?> getFieldId() {
-        return SysMenuEntity::getId;
+    public boolean existsByParentId(Long parentId) {
+        LambdaQueryWrapper<SysMenuEntity> lambdaQueryWrapper = new LambdaQueryWrapper<>();
+        lambdaQueryWrapper.eq(SysMenuEntity::getParentId, parentId);
+        return baseMapper.exists(lambdaQueryWrapper);
     }
+
+    /**
+     * 根据菜单上级ID查询菜单
+     *
+     * @param parentId 菜单上级ID
+     * @return 菜单信息
+     */
+    @Override
+    public SysMenuEntity findByParentId(Long parentId) {
+        LambdaQueryWrapper<SysMenuEntity> lambdaQueryWrapper = new LambdaQueryWrapper<>();
+        lambdaQueryWrapper.eq(SysMenuEntity::getParentId, parentId);
+        return baseMapper.selectOne(lambdaQueryWrapper);
+    }
+
 }

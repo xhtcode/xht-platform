@@ -2,7 +2,6 @@ package com.xht.platform.notice.dao.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.xht.framework.mybatis.repository.impl.MapperRepositoryImpl;
 import com.xht.framework.utils.AssertUtils;
@@ -31,7 +30,7 @@ import java.util.stream.Collectors;
  **/
 @Slf4j
 @Repository
-public class SysNoticeDaoImpl extends MapperRepositoryImpl<SysNoticeMapper, SysNoticeEntity> implements SysNoticeDao {
+public class SysNoticeDaoImpl extends MapperRepositoryImpl<SysNoticeMapper, SysNoticeEntity, Long> implements SysNoticeDao {
 
     /**
      * 根据主键`id`更新系统管理-通知详情
@@ -55,7 +54,7 @@ public class SysNoticeDaoImpl extends MapperRepositoryImpl<SysNoticeMapper, SysN
         updateWrapper.set(condition(form.getNoticeJumpUrl()), SysNoticeEntity::getNoticeJumpUrl, form.getNoticeJumpUrl());
         updateWrapper.set(condition(form.getNoticeRemark()), SysNoticeEntity::getNoticeRemark, form.getNoticeRemark());
         updateWrapper.eq(SysNoticeEntity::getId, noticeId);
-        update(updateWrapper);
+        baseMapper.update(updateWrapper);
     }
     /**
      * 根据通知id 修改状态
@@ -66,13 +65,13 @@ public class SysNoticeDaoImpl extends MapperRepositoryImpl<SysNoticeMapper, SysN
     @Override
     public void updateStatusById(Long noticeId, NoticeStatusEnum noticeStatus) {
         AssertUtils.isTrue(!Objects.equals(noticeStatus, NoticeStatusEnum.NOT_PUBLISH), "请选择正确的状态！");
-        LambdaUpdateWrapper<SysNoticeEntity> queryWrapper = new LambdaUpdateWrapper<>();
-        queryWrapper.set(SysNoticeEntity::getNoticeStatus, noticeStatus);
-        queryWrapper.set(Objects.equals(noticeStatus, NoticeStatusEnum.PUBLISH), SysNoticeEntity::getNoticePublishTime, LocalDateTime.now());
-        queryWrapper.set(Objects.equals(noticeStatus, NoticeStatusEnum.UNDER_SHELVE), SysNoticeEntity::getNoticeOfflineTime, LocalDateTime.now());
-        queryWrapper.set(Objects.equals(noticeStatus, NoticeStatusEnum.EXPIRED), SysNoticeEntity::getNoticeExpireTime, LocalDateTime.now());
-        queryWrapper.eq(SysNoticeEntity::getId, noticeId);
-        update(queryWrapper);
+        LambdaUpdateWrapper<SysNoticeEntity> wrapper = new LambdaUpdateWrapper<>();
+        wrapper.set(SysNoticeEntity::getNoticeStatus, noticeStatus);
+        wrapper.set(Objects.equals(noticeStatus, NoticeStatusEnum.PUBLISH), SysNoticeEntity::getNoticePublishTime, LocalDateTime.now());
+        wrapper.set(Objects.equals(noticeStatus, NoticeStatusEnum.UNDER_SHELVE), SysNoticeEntity::getNoticeOfflineTime, LocalDateTime.now());
+        wrapper.set(Objects.equals(noticeStatus, NoticeStatusEnum.EXPIRED), SysNoticeEntity::getNoticeExpireTime, LocalDateTime.now());
+        wrapper.eq(SysNoticeEntity::getId, noticeId);
+        baseMapper.update(wrapper);
     }
 
     /**
@@ -83,10 +82,10 @@ public class SysNoticeDaoImpl extends MapperRepositoryImpl<SysNoticeMapper, SysN
      */
     @Override
     public void updateIsTopById(Long noticeId, NoticeTopEnum isTop) {
-        LambdaUpdateWrapper<SysNoticeEntity> queryWrapper = new LambdaUpdateWrapper<>();
-        queryWrapper.set(SysNoticeEntity::getNoticeTop, isTop);
-        queryWrapper.eq(SysNoticeEntity::getId, noticeId);
-        update(queryWrapper);
+        LambdaUpdateWrapper<SysNoticeEntity> wrapper = new LambdaUpdateWrapper<>();
+        wrapper.set(SysNoticeEntity::getNoticeTop, isTop);
+        wrapper.eq(SysNoticeEntity::getId, noticeId);
+        baseMapper.update(wrapper);
     }
 
     /**
@@ -96,10 +95,10 @@ public class SysNoticeDaoImpl extends MapperRepositoryImpl<SysNoticeMapper, SysN
      */
     @Override
     public void updateReadNumById(Long noticeId) {
-        LambdaUpdateWrapper<SysNoticeEntity> queryWrapper = new LambdaUpdateWrapper<>();
-        queryWrapper.setIncrBy(SysNoticeEntity::getNoticeReadCount, 1);
-        queryWrapper.eq(SysNoticeEntity::getId, noticeId);
-        update(queryWrapper);
+        LambdaUpdateWrapper<SysNoticeEntity> wrapper = new LambdaUpdateWrapper<>();
+        wrapper.setIncrBy(SysNoticeEntity::getNoticeReadCount, 1);
+        wrapper.eq(SysNoticeEntity::getId, noticeId);
+        baseMapper.update(wrapper);
     }
 
     /**
@@ -109,10 +108,10 @@ public class SysNoticeDaoImpl extends MapperRepositoryImpl<SysNoticeMapper, SysN
      */
     @Override
     public void updateClickNumById(Long noticeId) {
-        LambdaUpdateWrapper<SysNoticeEntity> queryWrapper = new LambdaUpdateWrapper<>();
-        queryWrapper.setIncrBy(SysNoticeEntity::getNoticeClickCount, 1);
-        queryWrapper.eq(SysNoticeEntity::getId, noticeId);
-        update(queryWrapper);
+        LambdaUpdateWrapper<SysNoticeEntity> wrapper = new LambdaUpdateWrapper<>();
+        wrapper.setIncrBy(SysNoticeEntity::getNoticeClickCount, 1);
+        wrapper.eq(SysNoticeEntity::getId, noticeId);
+        baseMapper.update(wrapper);
     }
 
     /**
@@ -128,7 +127,7 @@ public class SysNoticeDaoImpl extends MapperRepositoryImpl<SysNoticeMapper, SysN
         queryWrapper.eq(SysNoticeEntity::getNoticeStatus, NoticeStatusEnum.NOT_PUBLISH);
         queryWrapper.eq(SysNoticeEntity::getNoticeTimedPublish, NoticeTimedPublishEnum.PUBLISH);
         queryWrapper.ge(SysNoticeEntity::getNoticePublishTime, LocalDateTime.now());
-        return list(queryWrapper).stream().map(SysNoticeEntity::getId).collect(Collectors.toList());
+        return baseMapper.selectList(queryWrapper).stream().map(SysNoticeEntity::getId).collect(Collectors.toList());
     }
 
     /**
@@ -141,16 +140,6 @@ public class SysNoticeDaoImpl extends MapperRepositoryImpl<SysNoticeMapper, SysN
     @Override
     public Page<SysNoticeResponse> findPageList(Page<SysNoticeEntity> page, SysNoticeQuery noticeQuery) {
         return baseMapper.findPageList(page, noticeQuery);
-    }
-
-    /**
-     * 获取主键字段名
-     *
-     * @return 主键字段名
-     */
-    @Override
-    protected SFunction<SysNoticeEntity, ?> getFieldId() {
-        return SysNoticeEntity::getId;
     }
 
 }

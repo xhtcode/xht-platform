@@ -25,6 +25,6 @@ public interface IGenTableColumnService {
      * @param tableId 表id
      * @return 字段信息分页信息
      */
-    List<GenTableColumnResponse> listByTableId(String tableId);
+    List<GenTableColumnResponse> listByTableId(Long tableId);
 
 }

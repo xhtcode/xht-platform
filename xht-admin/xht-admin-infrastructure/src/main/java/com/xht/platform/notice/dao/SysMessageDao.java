@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
  *
  * @author xht
  **/
-public interface SysMessageDao extends MapperRepository<SysMessageEntity> {
+public interface SysMessageDao extends MapperRepository<SysMessageEntity, Long> {
 
     /**
      * 撤回站内信（全部）

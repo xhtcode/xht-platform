@@ -2,7 +2,6 @@ package com.xht.auth.authentication.dao.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.toolkit.SqlHelper;
 import com.xht.auth.authentication.dao.IdpRegisteredClientDao;
@@ -33,7 +32,7 @@ import static com.xht.framework.mybatis.constant.MapperConstant.JACKSON_TYPE_HAN
 @Slf4j
 @Repository
 @RequiredArgsConstructor
-public class IdpRegisteredClientDaoImpl extends MapperRepositoryImpl<IdpRegisteredClientMapper, IdpRegisteredClientEntity> implements IdpRegisteredClientDao {
+public class IdpRegisteredClientDaoImpl extends MapperRepositoryImpl<IdpRegisteredClientMapper, IdpRegisteredClientEntity, Long> implements IdpRegisteredClientDao {
 
     private final RedisRepository redisRepository;
 
@@ -51,7 +50,7 @@ public class IdpRegisteredClientDaoImpl extends MapperRepositoryImpl<IdpRegister
         if (Objects.isNull(entity)) {
             LambdaQueryWrapper<IdpRegisteredClientEntity> queryWrapper = new LambdaQueryWrapper<>();
             queryWrapper.eq(IdpRegisteredClientEntity::getClientId, clientId);
-            entity = getOne(queryWrapper);
+            entity = baseMapper.selectOne(queryWrapper);
         }
         if (Objects.nonNull(entity)) {
             redisRepository.set(key, entity, Keys.randomExpire(100, 300), TimeUnit.SECONDS);
@@ -83,7 +82,7 @@ public class IdpRegisteredClientDaoImpl extends MapperRepositoryImpl<IdpRegister
                 .set(IdpRegisteredClientEntity::getRemark, form.getRemark());
         // @formatter:on
         updateWrapper.eq(IdpRegisteredClientEntity::getId, oauth2Id);
-        update(updateWrapper);
+        baseMapper.update(updateWrapper);
     }
 
     /**
@@ -97,7 +96,7 @@ public class IdpRegisteredClientDaoImpl extends MapperRepositoryImpl<IdpRegister
         LambdaUpdateWrapper<IdpRegisteredClientEntity> updateWrapper = new LambdaUpdateWrapper<>();
         updateWrapper.set(IdpRegisteredClientEntity::getClientSecret, clientSecret);
         updateWrapper.eq(IdpRegisteredClientEntity::getId, id);
-        update(updateWrapper);
+        baseMapper.update(updateWrapper);
     }
 
     /**
@@ -112,7 +111,7 @@ public class IdpRegisteredClientDaoImpl extends MapperRepositoryImpl<IdpRegister
         LambdaQueryWrapper<IdpRegisteredClientEntity> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(IdpRegisteredClientEntity::getClientId, clientId);
         queryWrapper.ne(Objects.nonNull(id), IdpRegisteredClientEntity::getId, id);
-        return SqlHelper.retBool(count(queryWrapper));
+        return SqlHelper.retBool(baseMapper.selectCount(queryWrapper));
     }
 
     /**
@@ -145,7 +144,7 @@ public class IdpRegisteredClientDaoImpl extends MapperRepositoryImpl<IdpRegister
         // @formatter:on
         queryWrapper.like(condition(query.getClientId()), IdpRegisteredClientEntity::getClientId, query.getClientId());
         queryWrapper.like(condition(query.getClientName()), IdpRegisteredClientEntity::getClientName, query.getClientName());
-        return page(page, queryWrapper);
+        return baseMapper.selectPage(page, queryWrapper);
     }
 
     /**
@@ -160,16 +159,6 @@ public class IdpRegisteredClientDaoImpl extends MapperRepositoryImpl<IdpRegister
         }
         String key = Keys.createKey(AuthorizationConstant.OAUTH2_CLIENT_KEY_PREFIX, clientId);
         redisRepository.delete(key);
-    }
-
-    /**
-     * 获取主键字段名
-     *
-     * @return 主键字段名
-     */
-    @Override
-    protected SFunction<IdpRegisteredClientEntity, ?> getFieldId() {
-        return IdpRegisteredClientEntity::getId;
     }
 
 }

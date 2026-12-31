@@ -5,13 +5,13 @@ import com.xht.framework.exception.BusinessException;
 import com.xht.framework.exception.core.BusinessErrorCode;
 import com.xht.framework.utils.AssertUtils;
 import com.xht.platform.constant.GenConstant;
-import com.xht.platform.template.domain.form.GenTemplateForm;
 import com.xht.platform.template.converter.GenTemplateConverter;
 import com.xht.platform.template.dao.GenTemplateDao;
 import com.xht.platform.template.dao.GenTemplateGroupDao;
+import com.xht.platform.template.domain.form.GenTemplateForm;
+import com.xht.platform.template.domain.response.GenTemplateResponse;
 import com.xht.platform.template.entity.GenTemplateEntity;
 import com.xht.platform.template.entity.GenTemplateGroupEntity;
-import com.xht.platform.template.domain.response.GenTemplateResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -46,7 +46,7 @@ public class GenTemplateServiceImpl implements IGenTemplateService {
     @Transactional(rollbackFor = Exception.class)
     public Long create(GenTemplateForm form) {
         formatTemplate(form);
-        GenTemplateGroupEntity groupEntity = genTemplateGroupDao.findOneOptional(GenTemplateGroupEntity::getId, form.getGroupId()).orElseThrow(() -> new BusinessException("模板组不存在"));
+        GenTemplateGroupEntity groupEntity = genTemplateGroupDao.findByIdOptional(form.getGroupId()).orElseThrow(() -> new BusinessException("模板组不存在"));
         GenTemplateEntity entity = genTemplateConverter.toEntity(form);
         genTemplateDao.save(entity);
         genTemplateGroupDao.updateTemplateCountById(groupEntity.getId(), groupEntity.getTemplateCount(), groupEntity.getTemplateCount() + 1);
@@ -64,8 +64,10 @@ public class GenTemplateServiceImpl implements IGenTemplateService {
     public void removeById(Long id) {
         GenTemplateEntity genTemplate = genTemplateDao.findById(id);
         if (Objects.nonNull(genTemplate)) {
-            GenTemplateGroupEntity groupEntity = genTemplateGroupDao.findOneOptional(GenTemplateGroupEntity::getId, genTemplate.getGroupId()).orElseThrow(() -> new BusinessException("模板组不存在"));
-            genTemplateDao.removeById(id);
+            GenTemplateGroupEntity groupEntity = genTemplateGroupDao
+                    .findByIdOptional(genTemplate.getGroupId())
+                    .orElseThrow(() -> new BusinessException("模板组不存在"));
+            genTemplateDao.deleteById(id);
             genTemplateGroupDao.updateTemplateCountById(groupEntity.getId(), groupEntity.getTemplateCount(), groupEntity.getTemplateCount() - 1);
         }
     }
@@ -79,9 +81,9 @@ public class GenTemplateServiceImpl implements IGenTemplateService {
     @Transactional(rollbackFor = Exception.class)
     public void updateById(GenTemplateForm form) {
         formatTemplate(form);
-        Boolean exists = genTemplateGroupDao.exists(GenTemplateGroupEntity::getId, form.getGroupId());
+        boolean exists = genTemplateGroupDao.existsById(form.getGroupId());
         AssertUtils.isTrue(exists, BusinessErrorCode.DATA_NOT_EXIST, "模板组不存在");
-        Boolean menuExists = genTemplateDao.exists(GenTemplateEntity::getId, form.getId());
+        boolean menuExists = genTemplateDao.existsById(form.getId());
         AssertUtils.isTrue(menuExists, BusinessErrorCode.DATA_NOT_EXIST, "模板不存在");
         genTemplateDao.updateFormRequest(form);
     }
@@ -111,7 +113,7 @@ public class GenTemplateServiceImpl implements IGenTemplateService {
      * @return 模板响应列表
      */
     @Override
-    public List<GenTemplateResponse> listByGroupId(String groupId) {
+    public List<GenTemplateResponse> listByGroupId(Long groupId) {
         return genTemplateConverter.toResponse(genTemplateDao.findByGroupId(groupId));
     }
 

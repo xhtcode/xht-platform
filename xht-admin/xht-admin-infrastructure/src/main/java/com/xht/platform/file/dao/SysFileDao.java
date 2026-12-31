@@ -11,7 +11,7 @@ import com.xht.platform.file.entity.SysFileEntity;
  *
  * @author xht
  **/
-public interface SysFileDao extends MapperRepository<SysFileEntity> {
+public interface SysFileDao extends MapperRepository<SysFileEntity, Long> {
 
     /**
      * 分页查询文件

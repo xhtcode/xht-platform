@@ -2,7 +2,6 @@ package com.xht.platform.area.dao.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.xht.framework.mybatis.repository.impl.MapperRepositoryImpl;
 import com.xht.platform.area.dao.SysAreaDao;
 import com.xht.platform.area.dao.mapper.SysAreaMapper;
@@ -22,7 +21,7 @@ import java.util.Objects;
  **/
 @Slf4j
 @Repository
-public class SysAreaDaoImpl extends MapperRepositoryImpl<SysAreaMapper, SysAreaEntity> implements SysAreaDao {
+public class SysAreaDaoImpl extends MapperRepositoryImpl<SysAreaMapper, SysAreaEntity, Long> implements SysAreaDao {
 
     /**
      * 修改节点 hasChild属性
@@ -35,7 +34,7 @@ public class SysAreaDaoImpl extends MapperRepositoryImpl<SysAreaMapper, SysAreaE
         LambdaUpdateWrapper<SysAreaEntity> updateWrapper = new LambdaUpdateWrapper<>();
         updateWrapper.set(SysAreaEntity::getHasChild, Objects.requireNonNullElse(hasChild, AreaHasChildEnum.NO_CHILD));
         updateWrapper.eq(SysAreaEntity::getAreaCode, areaCode);
-        update(updateWrapper);
+        baseMapper.update(updateWrapper);
     }
 
     /**
@@ -55,7 +54,7 @@ public class SysAreaDaoImpl extends MapperRepositoryImpl<SysAreaMapper, SysAreaE
         updateWrapper.set(condition(form.getAreaLatitude()), SysAreaEntity::getAreaLatitude, form.getAreaLatitude());
         updateWrapper.set(condition(form.getAreaSort()), SysAreaEntity::getAreaSort, form.getAreaSort());
         updateWrapper.eq(SysAreaEntity::getId, areaId);
-        update(updateWrapper);
+        baseMapper.update(updateWrapper);
     }
 
     /**
@@ -68,7 +67,7 @@ public class SysAreaDaoImpl extends MapperRepositoryImpl<SysAreaMapper, SysAreaE
     public boolean existsChild(String parentAreaCode) {
         LambdaQueryWrapper<SysAreaEntity> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(SysAreaEntity::getParentAreaCode, parentAreaCode);
-        return exists(queryWrapper);
+        return baseMapper.exists(queryWrapper);
     }
 
     /**
@@ -83,7 +82,7 @@ public class SysAreaDaoImpl extends MapperRepositoryImpl<SysAreaMapper, SysAreaE
         LambdaQueryWrapper<SysAreaEntity> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(SysAreaEntity::getAreaCode, areaCode);
         queryWrapper.ne(condition(id), SysAreaEntity::getId, id);
-        return exists(queryWrapper);
+        return baseMapper.exists(queryWrapper);
     }
 
     /**
@@ -97,18 +96,7 @@ public class SysAreaDaoImpl extends MapperRepositoryImpl<SysAreaMapper, SysAreaE
         LambdaQueryWrapper<SysAreaEntity> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(SysAreaEntity::getParentAreaCode, parentAreaCode);
         queryWrapper.orderByAsc(SysAreaEntity::getAreaCode);
-        return list(queryWrapper);
-    }
-
-
-    /**
-     * 获取主键字段名
-     *
-     * @return 主键字段名
-     */
-    @Override
-    protected SFunction<SysAreaEntity, ?> getFieldId() {
-        return SysAreaEntity::getId;
+        return baseMapper.selectList(queryWrapper);
     }
 
 }

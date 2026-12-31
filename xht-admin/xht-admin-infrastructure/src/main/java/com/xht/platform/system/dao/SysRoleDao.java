@@ -15,7 +15,7 @@ import java.util.List;
  *
  * @author xht
  **/
-public interface SysRoleDao extends MapperRepository<SysRoleEntity> {
+public interface SysRoleDao extends MapperRepository<SysRoleEntity, Long> {
 
     /**
      * 更新角色信息
@@ -67,4 +67,11 @@ public interface SysRoleDao extends MapperRepository<SysRoleEntity> {
      */
     boolean existsAllNormalRoleByIds(List<Long> roleIds);
 
+    /**
+     * 根据角色类型ID查询角色数量
+     *
+     * @param roleTypeId 角色类型ID
+     * @return 角色数量
+     */
+    long countByRoleTypeId(Long roleTypeId);
 }
